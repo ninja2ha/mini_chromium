@@ -1,0 +1,700 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src\cr_base\base_export.h" />
+    <ClInclude Include="..\..\..\src\cr_base\debug\alias.h">
+      <Filter>debug</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\compiler_platform.h" />
+    <ClInclude Include="..\..\..\src\cr_base\compiler_specific.h" />
+    <ClInclude Include="..\..\..\src\cr_base\debug\immediate_crash.h">
+      <Filter>debug</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\no_destructor.h">
+      <Filter>memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\util\scoped_clear_last_error.h">
+      <Filter>util</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\logging\logging_types.h">
+      <Filter>logging</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\logging\logging_strerror.h">
+      <Filter>logging</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\logging\logging.h">
+      <Filter>logging</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\auto_reset.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_local_storage.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_types.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\lock.h">
+      <Filter>synchronization</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\lock_impl.h">
+      <Filter>synchronization</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_local_internal.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_local.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_checker_impl.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomic_sequence_num.h">
+      <Filter>atomic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\internal\task_runner_handle_tls.h">
+      <Filter>threading\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_checker.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\ref_counted.h">
+      <Filter>memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\char_traits.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_piece.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\icu\icu_utf.h">
+      <Filter>third_party\icu</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\utf_string_conversions.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\utf_string_conversion_utils.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_util.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\stl_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_util_internal.h">
+      <Filter>strings\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\internal\template_util.h">
+      <Filter>internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\optional.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\span.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\ptr_util.h">
+      <Filter>memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\strcat.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\strcat_internal.h">
+      <Filter>strings\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_split.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_split_internal.h">
+      <Filter>strings\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\stringprintf.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\checked_math.h">
+      <Filter>numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\clamped_math.h">
+      <Filter>numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\safe_conversions.h">
+      <Filter>numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\safe_math.h">
+      <Filter>numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\checked_math_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\clamped_math_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_conversions_arm_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_conversions_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_arm_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_clang_gcc_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_shared_impl.h">
+      <Filter>numerics\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_number_conversions.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_number_conversions_internal.h">
+      <Filter>strings\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum-dtoa.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\cached-powers.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\diy-fp.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\double-conversion.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\double-to-string.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fast-dtoa.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fixed-dtoa.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\ieee.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\string-to-double.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\strtod.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\utils.h">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\sequence_token.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\platform_thread_types.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomicops.h">
+      <Filter>atomic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomicops_internals_atomicword_compat.h">
+      <Filter>atomic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomicops_internals_portable.h">
+      <Filter>atomic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_collision_warner.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\internal\atomic_ref_count.h">
+      <Filter>memory\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\sequence_checker_impl.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\sequence_checker.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\ref_ptr.h">
+      <Filter>memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\weak_ptr.h">
+      <Filter>memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\atomic_flag.h">
+      <Filter>synchronization</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\scoped_blocking_call.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\location.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_restrictions.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\system\cpu_info.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\time\elapsed_timer.h">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\time\time.h">
+      <Filter>time</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\nspr\prtime.h">
+      <Filter>third_party\nspr</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\bind.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\bind_internal.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback_forward.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback_helpers.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback_internal.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\functional\cancelable_callback.h">
+      <Filter>functional</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\json\json_reader.h">
+      <Filter>json</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\json\json_writer.h">
+      <Filter>json</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\json\internal\json_common.h">
+      <Filter>json\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\json\internal\json_parser.h">
+      <Filter>json\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\json\internal\string_escape.h">
+      <Filter>json\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\value_iterators.h" />
+    <ClInclude Include="..\..\..\src\cr_base\values.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\checked_iterators.h">
+      <Filter>containers\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\checked_range.h">
+      <Filter>containers\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\contiguous_iterator.h">
+      <Filter>containers\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\vector_buffer.h">
+      <Filter>containers\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\circular_deque.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\flat_map.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\flat_set.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\flat_tree.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\queue.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\stack.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\bit_cast.h" />
+    <ClInclude Include="..\..\..\src\cr_base\random\rand_util.h">
+      <Filter>random</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_id_name_manager.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.h">
+      <Filter>memory\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\at_exit.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\platform_thread.h">
+      <Filter>threading</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\singleton.h">
+      <Filter>memory</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\files\file_path.h">
+      <Filter>files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\util\scoped_generic.h">
+      <Filter>util</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\waitable_event.h">
+      <Filter>synchronization</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\scoped_handle.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\condition_variable.h">
+      <Filter>synchronization</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\files\platform_file.h">
+      <Filter>files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\files\scoped_file.h">
+      <Filter>files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\files\file.h">
+      <Filter>files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\sys_string_conversions.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\files\file_enumerator.h">
+      <Filter>files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\files\file_util.h">
+      <Filter>files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\random\guid.h">
+      <Filter>random</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc">
+      <Filter>debug</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\debug\immediate_crash.cc">
+      <Filter>debug</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\util\scoped_clear_last_error.cc">
+      <Filter>util</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\logging\logging_strerror.cc">
+      <Filter>logging</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\logging\logging.cc">
+      <Filter>logging</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_local_storage.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\lock.cc">
+      <Filter>synchronization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\win\lock_impl_win.cc">
+      <Filter>synchronization\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\win\thread_local_storage_win.cc">
+      <Filter>threading\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_checker_impl.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\internal\task_runner_handle_tls.cc">
+      <Filter>threading\internal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\memory\ref_counted.cc">
+      <Filter>memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_piece.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\utf_string_conversions.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\utf_string_conversion_utils.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_util.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_util_constants.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\memory\ptr_util.cc">
+      <Filter>memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\strcat.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_split.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\stringprintf.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_number_conversions.cc">
+      <Filter>strings</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum-dtoa.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\cached-powers.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\double-to-string.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fast-dtoa.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fixed-dtoa.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\string-to-double.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\strtod.cc">
+      <Filter>third_party\double_conversion\double-conversion</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\sequence_token.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\platform_thread_types.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_collision_warner.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\sequence_checker_impl.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\memory\weak_ptr.cc">
+      <Filter>memory</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\atomic_flag.cc">
+      <Filter>synchronization</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\scoped_blocking_call.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\location.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_restrictions.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\system\cpu_info.cc">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\time\elapsed_timer.cc">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\time\time.cc">
+      <Filter>time</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\time\win\time_win.cc">
+      <Filter>time\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\nspr\prtime.cc">
+      <Filter>third_party\nspr</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\functional\callback_helpers.cc">
+      <Filter>functional</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\functional\callback_internal.cc">
+      <Filter>functional</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\json\json_reader.cc">
+      <Filter>json</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\json\json_writer.cc">
+      <Filter>json</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\json\internal\json_parser.cc">
+      <Filter>json\internal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\json\internal\string_escape.cc">
+      <Filter>json\internal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\value_iterators.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\values.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\random\rand_util.cc">
+      <Filter>random</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_id_name_manager.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.cc">
+      <Filter>memory\internal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\at_exit.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\platform_thread.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\file_path.cc">
+      <Filter>files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\file_path_constants.cc">
+      <Filter>files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\win\condition_variable_win.cc">
+      <Filter>synchronization\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\win\waitable_event_win.cc">
+      <Filter>synchronization\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\scoped_handle.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\scoped_file.cc">
+      <Filter>files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\file.cc">
+      <Filter>files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\win\file_win.cc">
+      <Filter>files\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\strings\win\sys_string_conversions_win.cc">
+      <Filter>strings\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\file_enumerator.cc">
+      <Filter>files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\win\file_enumerator_win.cc">
+      <Filter>files\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\win\platform_thread_win.cc">
+      <Filter>threading\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\file_util.cc">
+      <Filter>files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\files\win\file_util_win.cc">
+      <Filter>files\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\random\guid.cc">
+      <Filter>random</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="debug">
+      <UniqueIdentifier>{ef801c61-1d38-47c4-8c41-6b24aac223f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="logging">
+      <UniqueIdentifier>{8626a752-56ca-4c89-bc0d-4e1cd50527b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="memory">
+      <UniqueIdentifier>{9d1050d4-9249-4cad-add4-e1454aa9e834}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="util">
+      <UniqueIdentifier>{3c802456-7d7a-4c0b-be2d-296a3ad365af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="threading">
+      <UniqueIdentifier>{f5193d06-bbb5-4bfc-8eb8-eb058549d687}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="threading\win">
+      <UniqueIdentifier>{3a66df75-c10e-488e-aaac-01a6a1363b42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="platform">
+      <UniqueIdentifier>{63ee1760-41bf-46e3-8662-8f167eb93203}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="platform\win">
+      <UniqueIdentifier>{3e765c7e-2cc9-4c72-975d-e5a8387134a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="synchronization">
+      <UniqueIdentifier>{15c6f8cb-3ed8-4d7c-ac05-04aadd719059}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="synchronization\win">
+      <UniqueIdentifier>{a63b5efa-5ecc-42f5-b0ff-30373628e8fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="atomic">
+      <UniqueIdentifier>{3a6afa03-5f53-4d22-820c-68c16cb26516}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="threading\internal">
+      <UniqueIdentifier>{6935a891-be5b-456a-92a5-89d90ec8ce38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="strings">
+      <UniqueIdentifier>{b7bc7ee3-5bfa-4010-8698-1cb13e7b1b27}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party">
+      <UniqueIdentifier>{3c275f1e-a309-45f5-b975-92ff270eb180}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\icu">
+      <UniqueIdentifier>{ad844e36-ebaf-4a11-a304-fd6d76f4afb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="strings\internal">
+      <UniqueIdentifier>{67cd898d-5326-4deb-bb2d-f22844328605}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="internal">
+      <UniqueIdentifier>{583d2853-d3db-496e-9318-529a3432e663}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="containers">
+      <UniqueIdentifier>{aa58cbbd-20c1-4a36-b3b8-5cea10d6db0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="numerics">
+      <UniqueIdentifier>{bd88f90e-f867-4406-b59f-d1361484cc07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="numerics\internal">
+      <UniqueIdentifier>{134c978a-d5f6-4bbb-b3a7-47ded6b551c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\double_conversion">
+      <UniqueIdentifier>{b5b78c07-c28e-4ff8-808d-7d19632a9374}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\double_conversion\double-conversion">
+      <UniqueIdentifier>{b770e338-9e92-48a4-a411-93a5aa520d09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="memory\internal">
+      <UniqueIdentifier>{6b0882e1-f47e-48e8-a3b4-71a8a5814932}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="system">
+      <UniqueIdentifier>{b3253c55-665a-4726-ad94-538f146606c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="time">
+      <UniqueIdentifier>{71d39931-371f-4cec-b64f-26023cd3a795}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="time\win">
+      <UniqueIdentifier>{2b1cb86f-6a1a-4f03-bd6e-bf929744e374}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\nspr">
+      <UniqueIdentifier>{a0f6f4b0-8484-436f-ab20-65cea6679442}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="functional">
+      <UniqueIdentifier>{4b9d11b6-1136-4777-b120-ffd788928cef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="json">
+      <UniqueIdentifier>{dd96618b-7256-495b-ad2b-17196daac98e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="json\internal">
+      <UniqueIdentifier>{40229bbe-38b2-41f1-a946-88d6b9fdc760}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="containers\internal">
+      <UniqueIdentifier>{7c8badb6-9fad-46a7-807a-4330df402bb7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="random">
+      <UniqueIdentifier>{e52229a3-7ab5-4efc-91c4-9ddfb7596064}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="files">
+      <UniqueIdentifier>{c662cc35-7a9e-45d1-a34d-a10f0108b895}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="files\win">
+      <UniqueIdentifier>{75cfe452-3465-44c9-9c18-644992af7af0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="strings\win">
+      <UniqueIdentifier>{dfefeceb-ede0-4e52-8cbe-871dd8f872a3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE">
+      <Filter>third_party\icu</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\third_party\icu\README.chromium">
+      <Filter>third_party\icu</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\third_party\double_conversion\LICENSE">
+      <Filter>third_party\double_conversion</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\third_party\double_conversion\README.chromium">
+      <Filter>third_party\double_conversion</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\third_party\nspr\LICENSE">
+      <Filter>third_party\nspr</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\src\cr_base\CMakeLists.txt" />
+  </ItemGroup>
+</Project>

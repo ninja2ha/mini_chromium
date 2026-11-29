@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>crbase</RootNamespace>
+    <WindowsTargetPlatformVersion>7.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
+    <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crbase</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
+    <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crbase</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
+    <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crbase</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
+    <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crbase</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\src\;</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\src\;</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\src\;</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\..\src\;</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>winmm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomicops.h" />
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomicops_internals_atomicword_compat.h" />
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomicops_internals_portable.h" />
+    <ClInclude Include="..\..\..\src\cr_base\atomic\atomic_sequence_num.h" />
+    <ClInclude Include="..\..\..\src\cr_base\at_exit.h" />
+    <ClInclude Include="..\..\..\src\cr_base\auto_reset.h" />
+    <ClInclude Include="..\..\..\src\cr_base\base_export.h" />
+    <ClInclude Include="..\..\..\src\cr_base\bit_cast.h" />
+    <ClInclude Include="..\..\..\src\cr_base\compiler_platform.h" />
+    <ClInclude Include="..\..\..\src\cr_base\compiler_specific.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\circular_deque.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\flat_map.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\flat_set.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\flat_tree.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\checked_iterators.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\checked_range.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\contiguous_iterator.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\internal\vector_buffer.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\optional.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\queue.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\span.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\stack.h" />
+    <ClInclude Include="..\..\..\src\cr_base\debug\alias.h" />
+    <ClInclude Include="..\..\..\src\cr_base\debug\immediate_crash.h" />
+    <ClInclude Include="..\..\..\src\cr_base\files\file.h" />
+    <ClInclude Include="..\..\..\src\cr_base\files\file_enumerator.h" />
+    <ClInclude Include="..\..\..\src\cr_base\files\file_path.h" />
+    <ClInclude Include="..\..\..\src\cr_base\files\file_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\files\platform_file.h" />
+    <ClInclude Include="..\..\..\src\cr_base\files\scoped_file.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\bind.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\bind_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback_forward.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback_helpers.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\callback_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\functional\cancelable_callback.h" />
+    <ClInclude Include="..\..\..\src\cr_base\internal\template_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\json\internal\json_common.h" />
+    <ClInclude Include="..\..\..\src\cr_base\json\internal\json_parser.h" />
+    <ClInclude Include="..\..\..\src\cr_base\json\internal\string_escape.h" />
+    <ClInclude Include="..\..\..\src\cr_base\json\json_reader.h" />
+    <ClInclude Include="..\..\..\src\cr_base\json\json_writer.h" />
+    <ClInclude Include="..\..\..\src\cr_base\location.h" />
+    <ClInclude Include="..\..\..\src\cr_base\logging\logging.h" />
+    <ClInclude Include="..\..\..\src\cr_base\logging\logging_strerror.h" />
+    <ClInclude Include="..\..\..\src\cr_base\logging\logging_types.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\internal\atomic_ref_count.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\no_destructor.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\ptr_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\ref_counted.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\ref_ptr.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\singleton.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\weak_ptr.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\checked_math.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\clamped_math.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\checked_math_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\clamped_math_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_conversions_arm_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_conversions_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_arm_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_clang_gcc_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_shared_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\safe_conversions.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\safe_math.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\scoped_handle.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_types.h" />
+    <ClInclude Include="..\..\..\src\cr_base\random\guid.h" />
+    <ClInclude Include="..\..\..\src\cr_base\random\rand_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\stl_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\strcat_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_number_conversions_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_split_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_util_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\strcat.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\stringprintf.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_number_conversions.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_split.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\char_traits.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_piece.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\sys_string_conversions.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\utf_string_conversions.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\utf_string_conversion_utils.h" />
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\atomic_flag.h" />
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\condition_variable.h" />
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\lock.h" />
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\lock_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\synchronization\waitable_event.h" />
+    <ClInclude Include="..\..\..\src\cr_base\system\cpu_info.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum-dtoa.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\cached-powers.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\diy-fp.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\double-conversion.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\double-to-string.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fast-dtoa.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fixed-dtoa.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\ieee.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\string-to-double.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\strtod.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\utils.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\icu\icu_utf.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\nspr\prtime.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\internal\task_runner_handle_tls.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\platform_thread.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\platform_thread_types.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\scoped_blocking_call.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\sequence_checker.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\sequence_checker_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\sequence_token.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_checker.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_checker_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_collision_warner.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_id_name_manager.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_local.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_local_internal.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_local_storage.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_restrictions.h" />
+    <ClInclude Include="..\..\..\src\cr_base\time\elapsed_timer.h" />
+    <ClInclude Include="..\..\..\src\cr_base\time\time.h" />
+    <ClInclude Include="..\..\..\src\cr_base\util\scoped_clear_last_error.h" />
+    <ClInclude Include="..\..\..\src\cr_base\util\scoped_generic.h" />
+    <ClInclude Include="..\..\..\src\cr_base\values.h" />
+    <ClInclude Include="..\..\..\src\cr_base\value_iterators.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src\cr_base\at_exit.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\debug\immediate_crash.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\file.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\file_enumerator.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\file_path.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\file_path_constants.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\file_util.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\scoped_file.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\win\file_enumerator_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\win\file_util_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\files\win\file_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\functional\callback_helpers.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\functional\callback_internal.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\json\internal\json_parser.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\json\internal\string_escape.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\json\json_reader.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\json\json_writer.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\location.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\logging\logging.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\logging\logging_strerror.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\memory\ptr_util.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\memory\ref_counted.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\memory\weak_ptr.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\scoped_handle.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\random\guid.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\random\rand_util.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\strcat.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\stringprintf.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_number_conversions.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_split.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_util.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_piece.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\string_util_constants.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\utf_string_conversions.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\utf_string_conversion_utils.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\strings\win\sys_string_conversions_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\atomic_flag.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\lock.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\win\condition_variable_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\win\lock_impl_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\synchronization\win\waitable_event_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\system\cpu_info.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum-dtoa.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\cached-powers.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\double-to-string.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fast-dtoa.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\fixed-dtoa.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\string-to-double.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\strtod.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\nspr\prtime.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\internal\task_runner_handle_tls.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\platform_thread.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\platform_thread_types.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\scoped_blocking_call.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\sequence_checker_impl.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\sequence_token.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_checker_impl.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_collision_warner.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_id_name_manager.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_local_storage.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_restrictions.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\win\platform_thread_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\win\thread_local_storage_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\time\elapsed_timer.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\time\time.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\time\win\time_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\util\scoped_clear_last_error.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\values.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\value_iterators.cc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\src\cr_base\third_party\double_conversion\LICENSE" />
+    <None Include="..\..\..\src\cr_base\third_party\double_conversion\README.chromium" />
+    <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE" />
+    <None Include="..\..\..\src\cr_base\third_party\icu\README.chromium" />
+    <None Include="..\..\..\src\cr_base\third_party\nspr\LICENSE" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\src\cr_base\CMakeLists.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

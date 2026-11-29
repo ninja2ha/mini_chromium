@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.12.0)
+project(mini_chromium)
+
+set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
+  set(MINI_CHROMIUM_OS_WIN ON)
+  set(MINI_CHROMIUM_OS "win")
+elseif (CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+  set(MINI_CHROMIUM_OS_MAC ON)
+  set(MINI_CHROMIUM_OS_POSIX ON)
+  set(MINI_CHROMIUM_OS_APPLE ON)
+  set(MINI_CHROMIUM_OS "mac")
+elseif (CMAKE_SYSTEM_NAME STREQUAL "LINUX")
+  set(MINI_CHROMIUM_OS_LINUX ON)
+  set(MINI_CHROMIUM_OS_POSIX ON)
+  set(MINI_CHROMIUM_OS "linux")
+else()
+  message(FATAL_ERROR "Unsupported platform.")
+endif()
+
+set(MINI_CHROMIUM_PROJECT_DIR ${CMAKE_CURRENT_LIST_DIR})
+set(MINI_CHROMIUM_SOURCE_DIR ${MINI_CHROMIUM_PROJECT_DIR}/src)
+
+add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_base)
+
+if(MINI_CHROMIUM_OS_WIN)
+  add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_wincore)
+endif()

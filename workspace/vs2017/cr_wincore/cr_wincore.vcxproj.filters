@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src\cr_wincore\hook.cc" />
+    <ClCompile Include="..\..\..\src\cr_wincore\third_party\minhook\src\buffer.c">
+      <Filter>third_party\minhook</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_wincore\third_party\minhook\src\minhook.c">
+      <Filter>third_party\minhook</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_wincore\third_party\minhook\src\trampoline.c">
+      <Filter>third_party\minhook</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\hde32.c">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\hde64.c">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\src\cr_wincore\hook.h" />
+    <ClInclude Include="..\..\..\src\cr_wincore\wincore_export.h" />
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\buffer.h">
+      <Filter>third_party\minhook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\minhook.h">
+      <Filter>third_party\minhook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\trampoline.h">
+      <Filter>third_party\minhook</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\hde32.h">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\hde64.h">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\pstdint.h">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\table32.h">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_wincore\third_party\minhook\src\HDE\table64.h">
+      <Filter>third_party\minhook\hde</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="third_party">
+      <UniqueIdentifier>{22bc974a-f710-4993-8e53-b8f03567785f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\minhook">
+      <UniqueIdentifier>{413627d0-1859-460e-88d3-c6841f5dddd3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\minhook\hde">
+      <UniqueIdentifier>{20beae4c-9f81-4a53-b4b1-45ef61ff0a51}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\src\cr_wincore\CMakeLists.txt" />
+  </ItemGroup>
+</Project>

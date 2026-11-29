@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="win">
+      <UniqueIdentifier>{b384355c-cc6e-47ce-8608-d687b39244c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="apple">
+      <UniqueIdentifier>{73cb3c09-3129-4f55-b814-6a98b04a7d2d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="files">
+      <UniqueIdentifier>{ab1e3838-fa7d-4690-b635-8025c2b7ac14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="process">
+      <UniqueIdentifier>{c9284e7a-1dfa-4eec-8af3-f04510b7419f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="threading">
+      <UniqueIdentifier>{0700734c-51f7-4e17-b8ed-15c95c45a962}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
