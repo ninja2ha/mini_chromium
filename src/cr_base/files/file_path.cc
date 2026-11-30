@@ -419,9 +419,9 @@ FilePath FilePath::InsertBeforeExtension(StringPieceType suffix) const {
 FilePath FilePath::InsertBeforeExtensionASCII(StringPiece suffix)
     const {
   CR_DCHECK(IsStringASCII(suffix));
-#if defined(MINI_CHROMIUM_S_WIN)
+#if defined(MINI_CHROMIUM_OS_WIN)
   return InsertBeforeExtension(UTF8ToWide(suffix));
-#elif defined(MINI_CHROMIUM_OS_POSIX) || defined(OS_FUCHSIA)
+#elif defined(MINI_CHROMIUM_OS_POSIX)
   return InsertBeforeExtension(suffix);
 #endif
 }

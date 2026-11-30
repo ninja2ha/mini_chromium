@@ -188,8 +188,8 @@ bool ReadStreamToStringWithMaxSize(FILE* stream,
   // Many files have incorrect size (proc files etc). Hence, the file is read
   // sequentially as opposed to a one-shot read, using file size as a hint for
   // chunk size if available.
-  constexpr int64_t kDefaultChunkSize = 1 << 16;
-  int64_t chunk_size = kDefaultChunkSize - 1;
+  constexpr size_t kDefaultChunkSize = 1 << 16;
+  size_t chunk_size = kDefaultChunkSize - 1;
   ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
@@ -202,7 +202,7 @@ bool ReadStreamToStringWithMaxSize(FILE* stream,
     size.HighPart = file_info.nFileSizeHigh;
     size.LowPart = file_info.nFileSizeLow;
     if (size.QuadPart > 0)
-      chunk_size = size.QuadPart;
+      chunk_size = CheckedCast<size_t>(size.QuadPart);
   }
 #else   // defined(MINI_CHROMIUM_OS_WIN)
   stat_wrapper_t file_info = {};
@@ -211,7 +211,7 @@ bool ReadStreamToStringWithMaxSize(FILE* stream,
 #endif  // defined(MINI_CHROMIUM_OS_WIN)
   // We need to attempt to read at EOF for feof flag to be set so here we
   // use |chunk_size| + 1.
-  chunk_size = std::min<uint64_t>(chunk_size, max_size) + 1;
+  chunk_size = std::min<size_t>(chunk_size, max_size) + 1;
   size_t bytes_read_this_pass;
   size_t bytes_read_so_far = 0;
   bool read_status = true;

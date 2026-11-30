@@ -1,15 +1,16 @@
 // Copyright (c) 2012 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-// * VERSION: 91.0.4472.169
 
 #include "cr_base/files/file_util.h"
 
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
-typedef struct IUnknown IUnknown;
+typedef struct IUnknown IUnknown; // fixs bugs in vs2017_xp
 #include <windows.h>
+#include <io.h>
+#include <psapi.h>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -21,24 +22,34 @@ typedef struct IUnknown IUnknown;
 #pragma warning(pop)
 #endif
 
+#include <stddef.h>
+#include <stdint.h>
+#include <time.h>
+
+#include <algorithm>
+#include <limits>
+#include <string>
+
 #include "cr_base/logging/logging.h"
 #include "cr_base/debug/alias.h"
+#include "cr_base/files/file_enumerator.h"
+#include "cr_base/files/file_path.h"
+#include "cr_base/numerics/safe_conversions.h"
 #include "cr_base/random/guid.h"
 #include "cr_base/random/rand_util.h"
-#include "cr_base/strings/string_util.h"
+#include "cr_base/stl_util.h"
+#include "cr_base/strings/strcat.h"
 #include "cr_base/strings/string_number_conversions.h"
+#include "cr_base/strings/string_piece.h"
+#include "cr_base/strings/string_util.h"
 #include "cr_base/strings/utf_string_conversions.h"
-#include "cr_base/files/file_enumerator.h"
 #include "cr_base/threading/scoped_blocking_call.h"
+#include "cr_base/time/time.h"
 #include "cr_base/platform/win/scoped_handle.h"
-#include "cr_base/compiler_specific.h"
-#include "cr_base/compiler_platform.h"
 
+#undef RemoveDirectory
+#undef CreateDirectory
 #undef DeleteFile
-#undef ReplaceFile
-#undef CopyFile
-#undef GetCurrentDirectory
-#undef SetCurrentDirectory
 
 namespace cr {
 
@@ -63,9 +74,9 @@ DWORD ReturnLastErrorOrSuccessOnNotFound() {
 // Returns ERROR_SUCCESS on success or the Windows error code corresponding to
 // the first error encountered. ERROR_FILE_NOT_FOUND and ERROR_PATH_NOT_FOUND
 // are considered success conditions, and are therefore never returned.
-DWORD DoDeleteFileRecursive(const FilePath& path,
-                            const FilePath::StringType& pattern,
-                            bool recursive) {
+DWORD DeleteFileRecursive(const FilePath& path,
+                          const FilePath::StringType& pattern,
+                          bool recursive) {
   FileEnumerator traversal(path, false,
                            FileEnumerator::FILES | FileEnumerator::DIRECTORIES,
                            pattern);
@@ -84,7 +95,7 @@ DWORD DoDeleteFileRecursive(const FilePath& path,
     DWORD this_result = ERROR_SUCCESS;
     if (info.IsDirectory()) {
       if (recursive) {
-        this_result = DoDeleteFileRecursive(current, pattern, true);
+        this_result = DeleteFileRecursive(current, pattern, true);
         CR_DCHECK(static_cast<LONG>(this_result) != ERROR_FILE_NOT_FOUND);
         CR_DCHECK(static_cast<LONG>(this_result) != ERROR_PATH_NOT_FOUND);
         if (this_result == ERROR_SUCCESS &&
@@ -101,12 +112,19 @@ DWORD DoDeleteFileRecursive(const FilePath& path,
   return result;
 }
 
+// Appends |mode_char| to |mode| before the optional character set encoding; see
+// https://msdn.microsoft.com/library/yeby3zcb.aspx for details.
+void AppendModeCharacter(wchar_t mode_char, std::wstring* mode) {
+  size_t comma_pos = mode->find(L',');
+  mode->insert(comma_pos == std::wstring::npos ? mode->length() : comma_pos, 1,
+               mode_char);
+}
+
 bool DoCopyFile(const FilePath& from_path,
                 const FilePath& to_path,
                 bool fail_if_exists) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
-
   if (from_path.ReferencesParent() || to_path.ReferencesParent())
     return false;
 
@@ -116,6 +134,10 @@ bool DoCopyFile(const FilePath& from_path,
       to_path.value().length() >= MAX_PATH) {
     return false;
   }
+
+  // Mitigate the issues caused by loading DLLs on a background thread
+  // (http://crbug/973868).
+  ///SCOPED_MAY_LOAD_LIBRARY_AT_BACKGROUND_PRIORITY();
 
   // Unlike the posix implementation that copies the file manually and discards
   // the ACL bits, CopyFile() copies the complete SECURITY_DESCRIPTOR and access
@@ -140,7 +162,12 @@ bool DoCopyDirectory(const FilePath& from_path,
                      const FilePath& to_path,
                      bool recursive,
                      bool fail_if_exists) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  // NOTE(maruel): Previous version of this function used to call
+  // SHFileOperation().  This used to copy the file attributes and extended
+  // attributes, OLE structured storage, NTFS file system alternate data
+  // streams, SECURITY_DESCRIPTOR. In practice, this is not what we want, we
+  // want the containing directory to propagate its SECURITY_DESCRIPTOR.
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   // NOTE: I suspect we could support longer paths, but that would involve
@@ -224,7 +251,7 @@ bool DoCopyDirectory(const FilePath& from_path,
 
 // Returns ERROR_SUCCESS on success, or a Windows error code on failure.
 DWORD DoDeleteFile(const FilePath& path, bool recursive) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   if (path.empty())
@@ -236,9 +263,8 @@ DWORD DoDeleteFile(const FilePath& path, bool recursive) {
   // Handle any path with wildcards.
   if (path.BaseName().value().find_first_of(FILE_PATH_LITERAL("*?")) !=
       FilePath::StringType::npos) {
-    const DWORD error_code = DoDeleteFileRecursive(path.DirName(), 
-                                                   path.BaseName().value(),
-                                                   recursive);
+    const DWORD error_code =
+        DeleteFileRecursive(path.DirName(), path.BaseName().value(), recursive);
     CR_DCHECK(static_cast<LONG>(error_code) != ERROR_FILE_NOT_FOUND);
     CR_DCHECK(static_cast<LONG>(error_code) != ERROR_PATH_NOT_FOUND);
     return error_code;
@@ -266,7 +292,7 @@ DWORD DoDeleteFile(const FilePath& path, bool recursive) {
 
   if (recursive) {
     const DWORD error_code =
-        DoDeleteFileRecursive(path, FILE_PATH_LITERAL("*"), true);
+        DeleteFileRecursive(path, FILE_PATH_LITERAL("*"), true);
     CR_DCHECK(static_cast<LONG>(error_code) != ERROR_FILE_NOT_FOUND);
     CR_DCHECK(static_cast<LONG>(error_code) != ERROR_PATH_NOT_FOUND);
     if (error_code != ERROR_SUCCESS)
@@ -277,36 +303,34 @@ DWORD DoDeleteFile(const FilePath& path, bool recursive) {
              : ReturnLastErrorOrSuccessOnNotFound();
 }
 
-bool DoPathHasAccess(const FilePath& path,
-                     DWORD dir_desired_access,
-                     DWORD file_desired_access) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+// Deletes the file/directory at |path| (recursively if |recursive| and |path|
+// names a directory), returning true on success. Sets the Windows last-error
+// code and returns false on failure.
+bool DeleteFileAndRecordMetrics(const FilePath& path, bool recursive) {
+  static constexpr char kRecursive[] = "DeleteFile.Recursive";
+  static constexpr char kNonRecursive[] = "DeleteFile.NonRecursive";
+  const StringPiece operation(recursive ? kRecursive : kNonRecursive);
+
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
-  const wchar_t* const path_str = path.value().c_str();
-  DWORD fileattr = ::GetFileAttributesW(path_str);
-  if (fileattr == INVALID_FILE_ATTRIBUTES)
-    return false;
+  // Metrics for delete failures tracked in https://crbug.com/599084. Delete may
+  // fail for a number of reasons. Log some metrics relating to failures in the
+  // current code so that any improvements or regressions resulting from
+  // subsequent code changes can be detected.
+  const DWORD error = DoDeleteFile(path, recursive);
+  if (error == ERROR_SUCCESS)
+    return true;
 
-  bool is_directory = fileattr & FILE_ATTRIBUTE_DIRECTORY;
-  DWORD desired_access =
-      is_directory ? dir_desired_access : file_desired_access;
-  DWORD flags_and_attrs =
-      is_directory ? FILE_FLAG_BACKUP_SEMANTICS : FILE_ATTRIBUTE_NORMAL;
-
-  win::ScopedHandle file(::CreateFileW(path_str, desired_access, kFileShareAll,
-                                       nullptr, OPEN_EXISTING, flags_and_attrs,
-                                       nullptr));
-
-  return file.IsValid();
+  ::SetLastError(error);
+  return false;
 }
 
 }  // namespace
 
 FilePath MakeAbsoluteFilePath(const FilePath& input) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
-
   wchar_t file_path[MAX_PATH];
   if (!_wfullpath(file_path, input.value().c_str(), MAX_PATH))
     return FilePath();
@@ -314,16 +338,15 @@ FilePath MakeAbsoluteFilePath(const FilePath& input) {
 }
 
 bool DeleteFile(const FilePath& path) {
-  return DoDeleteFile(path, /*recursive=*/false);
+  return DeleteFileAndRecordMetrics(path, /*recursive=*/false);
 }
 
 bool DeletePathRecursively(const FilePath& path) {
-  return DoDeleteFile(path, /*recursive=*/true);
+  return DeleteFileAndRecordMetrics(path, /*recursive=*/true);
 }
 
 bool DeleteFileAfterReboot(const FilePath& path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
-                                          BlockingType::MAY_BLOCK);
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, BlockingType::MAY_BLOCK);
 
   if (path.value().length() >= MAX_PATH)
     return false;
@@ -332,46 +355,10 @@ bool DeleteFileAfterReboot(const FilePath& path) {
                        MOVEFILE_DELAY_UNTIL_REBOOT);
 }
 
-bool Move(const FilePath& from_path, const FilePath& to_path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
-                                          BlockingType::MAY_BLOCK);
-
-  // NOTE: I suspect we could support longer paths, but that would involve
-  // analyzing all our usage of files.
-  if (from_path.value().length() >= MAX_PATH ||
-      to_path.value().length() >= MAX_PATH) {
-    return false;
-  }
-  if (::MoveFileExW(from_path.value().c_str(), to_path.value().c_str(),
-                    MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING) != 0)
-    return true;
-
-  // Keep the last error value from MoveFileEx around in case the below
-  // fails.
-  bool ret = false;
-  DWORD last_error = ::GetLastError();
-
-  if (DirectoryExists(from_path)) {
-    // MoveFileEx fails if moving directory across volumes. We will simulate
-    // the move by using Copy and Delete. Ideally we could check whether
-    // from_path and to_path are indeed in different volumes.
-    ret = (CopyDirectory(from_path, to_path, true) && 
-           DeletePathRecursively(from_path));
-  }
-
-  if (!ret) {
-    // Leave a clue about what went wrong so that it can be (at least) picked
-    // up by a PLOG entry.
-    ::SetLastError(last_error);
-  }
-
-  return ret;
-}
-
 bool ReplaceFile(const FilePath& from_path,
                  const FilePath& to_path,
                  File::Error* error) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   // Alias paths for investigation of shutdown hangs. crbug.com/1054164
@@ -409,10 +396,6 @@ bool ReplaceFile(const FilePath& from_path,
   return false;
 }
 
-bool CopyFile(const FilePath& from_path, const FilePath& to_path) {
-  return DoCopyFile(from_path, to_path, false);
-}
-
 bool CopyDirectory(const FilePath& from_path,
                    const FilePath& to_path,
                    bool recursive) {
@@ -426,22 +409,50 @@ bool CopyDirectoryExcl(const FilePath& from_path,
 }
 
 bool PathExists(const FilePath& path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
-  return 
-      (::GetFileAttributesW(path.value().c_str()) != INVALID_FILE_ATTRIBUTES);
+  return (::GetFileAttributesW(path.value().c_str()) !=
+          INVALID_FILE_ATTRIBUTES);
 }
 
+namespace {
+
+bool PathHasAccess(const FilePath& path,
+                   DWORD dir_desired_access,
+                   DWORD file_desired_access) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+
+  const wchar_t* const path_str = path.value().c_str();
+  DWORD fileattr = ::GetFileAttributesW(path_str);
+  if (fileattr == INVALID_FILE_ATTRIBUTES)
+    return false;
+
+  bool is_directory = fileattr & FILE_ATTRIBUTE_DIRECTORY;
+  DWORD desired_access =
+      is_directory ? dir_desired_access : file_desired_access;
+  DWORD flags_and_attrs =
+      is_directory ? FILE_FLAG_BACKUP_SEMANTICS : FILE_ATTRIBUTE_NORMAL;
+
+  win::ScopedHandle file(::CreateFileW(path_str, desired_access, kFileShareAll,
+                                       nullptr, OPEN_EXISTING, flags_and_attrs,
+                                       nullptr));
+
+  return file.IsValid();
+}
+
+}  // namespace
+
 bool PathIsReadable(const FilePath& path) {
-  return DoPathHasAccess(path, FILE_LIST_DIRECTORY, GENERIC_READ);
+  return PathHasAccess(path, FILE_LIST_DIRECTORY, GENERIC_READ);
 }
 
 bool PathIsWritable(const FilePath& path) {
-  return DoPathHasAccess(path, FILE_ADD_FILE, GENERIC_WRITE);
+  return PathHasAccess(path, FILE_ADD_FILE, GENERIC_WRITE);
 }
 
 bool DirectoryExists(const FilePath& path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
   DWORD fileattr = ::GetFileAttributesW(path.value().c_str());
   if (fileattr != INVALID_FILE_ATTRIBUTES)
@@ -463,7 +474,7 @@ bool GetTempDir(FilePath* path) {
 
 FilePath GetHomeDir() {
   wchar_t result[MAX_PATH];
-  if (SUCCEEDED(::SHGetFolderPathW(NULL, CSIDL_PROFILE, NULL, 
+  if (SUCCEEDED(::SHGetFolderPathW(NULL, CSIDL_PROFILE, NULL,
                                    SHGFP_TYPE_CURRENT, result)) &&
       result[0]) {
     return FilePath(result);
@@ -478,9 +489,114 @@ FilePath GetHomeDir() {
   return FilePath(FILE_PATH_LITERAL("C:\\"));
 }
 
+File CreateAndOpenTemporaryFileInDir(const FilePath& dir, FilePath* temp_file) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+
+  // Open the file with exclusive r/w/d access, and allow the caller to decide
+  // to mark it for deletion upon close after the fact.
+  constexpr uint32_t kFlags = File::FLAG_CREATE | File::FLAG_READ |
+                              File::FLAG_WRITE | File::FLAG_EXCLUSIVE_READ |
+                              File::FLAG_EXCLUSIVE_WRITE |
+                              File::FLAG_CAN_DELETE_ON_CLOSE;
+
+  // Use GUID instead of ::GetTempFileName() to generate unique file names.
+  // "Due to the algorithm used to generate file names, GetTempFileName can
+  // perform poorly when creating a large number of files with the same prefix.
+  // In such cases, it is recommended that you construct unique file names based
+  // on GUIDs."
+  // https://msdn.microsoft.com/library/windows/desktop/aa364991.aspx
+
+  FilePath temp_name;
+  File file;
+
+  // Although it is nearly impossible to get a duplicate name with GUID, we
+  // still use a loop here in case it happens.
+  for (int i = 0; i < 100; ++i) {
+    temp_name = dir.Append(FormatTemporaryFileName(UTF8ToWide(GenerateGUID())));
+    file.Initialize(temp_name, kFlags);
+    if (file.IsValid())
+      break;
+  }
+
+  if (!file.IsValid()) {
+    CR_DPLOG(Warning) << "Failed to get temporary file name in " << dir.value();
+    return file;
+  }
+
+  wchar_t long_temp_name[MAX_PATH + 1];
+  const DWORD long_name_len =
+      ::GetLongPathNameW(temp_name.value().c_str(), long_temp_name, MAX_PATH);
+  if (long_name_len != 0 && long_name_len <= MAX_PATH) {
+    *temp_file =
+        FilePath(FilePath::StringPieceType(long_temp_name, long_name_len));
+  } else {
+    // GetLongPathName() failed, but we still have a temporary file.
+    *temp_file = std::move(temp_name);
+  }
+
+  return file;
+}
+
+bool CreateTemporaryFileInDir(const FilePath& dir, FilePath* temp_file) {
+  return CreateAndOpenTemporaryFileInDir(dir, temp_file).IsValid();
+}
+
+FilePath FormatTemporaryFileName(FilePath::StringPieceType identifier) {
+  return FilePath(StrCat({identifier, FILE_PATH_LITERAL(".tmp")}));
+}
+
+ScopedFILE CreateAndOpenTemporaryStreamInDir(const FilePath& dir,
+                                             FilePath* path) {
+  // Open file in binary mode, to avoid problems with fwrite. On Windows
+  // it replaces \n's with \r\n's, which may surprise you.
+  // Reference: http://msdn.microsoft.com/en-us/library/h9t88zwz(VS.71).aspx
+  return ScopedFILE(
+      FileToFILE(CreateAndOpenTemporaryFileInDir(dir, path), "wb+"));
+}
+
+bool CreateTemporaryDirInDir(const FilePath& base_dir,
+                             const FilePath::StringType& prefix,
+                             FilePath* new_dir) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+
+  FilePath path_to_create;
+
+  for (int count = 0; count < 50; ++count) {
+    // Try create a new temporary directory with random generated name. If
+    // the one exists, keep trying another path name until we reach some limit.
+    std::wstring new_dir_name;
+    new_dir_name.assign(prefix);
+    new_dir_name.append(AsWString(NumberToString16(::GetCurrentProcessId())));
+    new_dir_name.push_back('_');
+    new_dir_name.append(AsWString(
+        NumberToString16(RandInt(0, std::numeric_limits<int32_t>::max()))));
+
+    path_to_create = base_dir.Append(new_dir_name);
+    if (::CreateDirectoryW(path_to_create.value().c_str(), NULL)) {
+      *new_dir = path_to_create;
+      return true;
+    }
+  }
+
+  return false;
+}
+
+bool CreateNewTempDirectory(const FilePath::StringType& prefix,
+                            FilePath* new_temp_path) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                         BlockingType::MAY_BLOCK);
+  FilePath system_temp_dir;
+  if (!GetTempDir(&system_temp_dir))
+    return false;
+
+  return CreateTemporaryDirInDir(system_temp_dir, prefix, new_temp_path);
+}
+
 bool CreateDirectoryAndGetError(const FilePath& full_path,
                                 File::Error* error) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   // If the path exists, we've succeeded if it's a directory, failed otherwise.
@@ -534,85 +650,8 @@ bool CreateDirectoryAndGetError(const FilePath& full_path,
   return false;
 }
 
-File CreateAndOpenTemporaryFileInDir(const FilePath& dir, FilePath* temp_file) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
-                                          BlockingType::MAY_BLOCK);
-
-  // Open the file with exclusive r/w/d access, and allow the caller to decide
-  // to mark it for deletion upon close after the fact.
-  constexpr uint32_t kFlags = File::FLAG_CREATE | File::FLAG_READ |
-                              File::FLAG_WRITE | File::FLAG_EXCLUSIVE_READ |
-                              File::FLAG_EXCLUSIVE_WRITE |
-                              File::FLAG_CAN_DELETE_ON_CLOSE;
-
-  // Use GUID instead of ::GetTempFileName() to generate unique file names.
-  // "Due to the algorithm used to generate file names, GetTempFileName can
-  // perform poorly when creating a large number of files with the same prefix.
-  // In such cases, it is recommended that you construct unique file names based
-  // on GUIDs."
-  // https://msdn.microsoft.com/library/windows/desktop/aa364991.aspx
-
-  FilePath temp_name;
-  File file;
-
-  // Although it is nearly impossible to get a duplicate name with GUID, we
-  // still use a loop here in case it happens.
-  for (int i = 0; i < 100; ++i) {
-    temp_name = dir.Append(FormatTemporaryFileName(UTF8ToWide(GenerateGUID())));
-    file.Initialize(temp_name, kFlags);
-    if (file.IsValid())
-      break;
-  }
-
-  if (!file.IsValid()) {
-    CR_DPLOG(Warning) << "Failed to get temporary file name in " << dir.value();
-    return file;
-  }
-
-  wchar_t long_temp_name[MAX_PATH + 1];
-  const DWORD long_name_len =
-      ::GetLongPathNameW(temp_name.value().c_str(), long_temp_name, MAX_PATH);
-  if (long_name_len != 0 && long_name_len <= MAX_PATH) {
-    *temp_file =
-        FilePath(FilePath::StringPieceType(long_temp_name, long_name_len));
-  } else {
-    // GetLongPathName() failed, but we still have a temporary file.
-    *temp_file = std::move(temp_name);
-  }
-
-  return file;
-}
-
-bool CreateTemporaryDirInDir(const FilePath& base_dir,
-                             const FilePath::StringType& prefix,
-                             FilePath* new_dir) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
-                                          BlockingType::MAY_BLOCK);
-
-  FilePath path_to_create;
-
-  for (int count = 0; count < 50; ++count) {
-    // Try create a new temporary directory with random generated name. If
-    // the one exists, keep trying another path name until we reach some limit.
-    std::wstring new_dir_name;
-    new_dir_name.assign(prefix);
-    new_dir_name.append(AsWString(NumberToString16(::GetCurrentProcessId())));
-    new_dir_name.push_back('_');
-    new_dir_name.append(AsWString(
-        NumberToString16(RandInt(0, std::numeric_limits<int32_t>::max()))));
-
-    path_to_create = base_dir.Append(new_dir_name);
-    if (::CreateDirectoryW(path_to_create.value().c_str(), NULL)) {
-      *new_dir = path_to_create;
-      return true;
-    }
-  }
-
-  return false;
-}
-
 bool NormalizeFilePath(const FilePath& path, FilePath* real_path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
   File file(path, File::FLAG_OPEN | File::FLAG_READ | File::FLAG_SHARE_DELETE);
   if (!file.IsValid())
@@ -641,7 +680,7 @@ bool NormalizeFilePath(const FilePath& path, FilePath* real_path) {
 
 bool DevicePathToDriveLetterPath(const FilePath& nt_device_path,
                                  FilePath* out_drive_letter_path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   // Get the mapping of drive letters to device paths.
@@ -686,7 +725,7 @@ bool DevicePathToDriveLetterPath(const FilePath& nt_device_path,
 }
 
 FilePath MakeLongFilePath(const FilePath& input) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   DWORD path_long_len = ::GetLongPathNameW(input.value().c_str(), nullptr, 0);
@@ -704,15 +743,20 @@ FilePath MakeLongFilePath(const FilePath& input) {
 }
 
 bool CreateWinHardLink(const FilePath& to_file, const FilePath& from_file) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
   return ::CreateHardLinkW(to_file.value().c_str(), from_file.value().c_str(),
                            nullptr);
 }
 
+// TODO(rkc): Work out if we want to handle NTFS junctions here or not, handle
+// them if we do decide to.
+bool IsLink(const FilePath& file_path) {
+  return false;
+}
+
 bool GetFileInfo(const FilePath& file_path, File::Info* results) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
-                                          BlockingType::MAY_BLOCK);
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, BlockingType::MAY_BLOCK);
 
   WIN32_FILE_ATTRIBUTE_DATA attr;
   if (!GetFileAttributesExW(file_path.value().c_str(), GetFileExInfoStandard,
@@ -734,8 +778,59 @@ bool GetFileInfo(const FilePath& file_path, File::Info* results) {
   return true;
 }
 
+FILE* OpenFile(const FilePath& filename, const char* mode) {
+  // 'N' is unconditionally added below, so be sure there is not one already
+  // present before a comma in |mode|.
+  CR_DCHECK(
+      strchr(mode, 'N') == nullptr ||
+      (strchr(mode, ',') != nullptr && strchr(mode, 'N') > strchr(mode, ',')));
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+  std::wstring w_mode = UTF8ToWide(mode);
+  AppendModeCharacter(L'N', &w_mode);
+  return _wfsopen(filename.value().c_str(), w_mode.c_str(), _SH_DENYNO);
+}
+
+FILE* FileToFILE(File file, const char* mode) {
+  CR_DCHECK(!file.async());
+  if (!file.IsValid())
+    return NULL;
+  int fd =
+      _open_osfhandle(reinterpret_cast<intptr_t>(file.GetPlatformFile()), 0);
+  if (fd < 0)
+    return NULL;
+  file.TakePlatformFile();
+  FILE* stream = _fdopen(fd, mode);
+  if (!stream)
+    _close(fd);
+  return stream;
+}
+
+File FILEToFile(FILE* file_stream) {
+  if (!file_stream)
+    return File();
+
+  int fd = _fileno(file_stream);
+  CR_DCHECK(fd >= 0);
+  intptr_t file_handle = _get_osfhandle(fd);
+  CR_DCHECK(file_handle != reinterpret_cast<intptr_t>(INVALID_HANDLE_VALUE));
+
+  HANDLE other_handle = nullptr;
+  if (!::DuplicateHandle(
+          /*hSourceProcessHandle=*/GetCurrentProcess(),
+          reinterpret_cast<HANDLE>(file_handle),
+          /*hTargetProcessHandle=*/GetCurrentProcess(), &other_handle,
+          /*dwDesiredAccess=*/0,
+          /*bInheritHandle=*/FALSE,
+          /*dwOptions=*/DUPLICATE_SAME_ACCESS)) {
+    return File(File::GetLastFileError());
+  }
+
+  return File(ScopedPlatformFile(other_handle));
+}
+
 int ReadFile(const FilePath& filename, char* data, int max_size) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
   win::ScopedHandle file(::CreateFileW(filename.value().c_str(), GENERIC_READ,
                                        FILE_SHARE_READ | FILE_SHARE_WRITE, NULL,
@@ -752,10 +847,10 @@ int ReadFile(const FilePath& filename, char* data, int max_size) {
 }
 
 int WriteFile(const FilePath& filename, const char* data, int size) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
-  win::ScopedHandle file(::CreateFileW(filename.value().c_str(), GENERIC_WRITE, 
-                                       0, NULL, CREATE_ALWAYS, 
+  win::ScopedHandle file(::CreateFileW(filename.value().c_str(), GENERIC_WRITE,
+                                       0, NULL, CREATE_ALWAYS,
                                        FILE_ATTRIBUTE_NORMAL, NULL));
   if (!file.IsValid()) {
     CR_DPLOG(Warning) << "CreateFile failed for path " << filename.value();
@@ -772,20 +867,20 @@ int WriteFile(const FilePath& filename, const char* data, int size) {
     CR_DPLOG(Warning) << "writing file " << filename.value() << " failed";
   } else {
     // Didn't write all the bytes.
-    CR_DLOG(Warning) << "wrote" << written << " bytes to " << filename.value()
-                     << " expected " << size;
+    CR_DPLOG(Warning) << "wrote" << written << " bytes to " << filename.value()
+                      << " expected " << size;
   }
   return -1;
 }
 
 bool AppendToFile(const FilePath& filename, const char* data, int size) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
-  win::ScopedHandle file(::CreateFileW(filename.value().c_str(), 
-                                       FILE_APPEND_DATA, 0, NULL, 
-                                       OPEN_EXISTING, 0, NULL));
+  win::ScopedHandle file(::CreateFileW(filename.value().c_str(),
+                                       FILE_APPEND_DATA, 0, NULL, OPEN_EXISTING,
+                                       0, NULL));
   if (!file.IsValid()) {
-    CR_DPLOG(Warning) << "CreateFile failed for path " << filename.value();
+    CR_DPLOG(Error) << "CreateFile failed for path " << filename.value();
     return false;
   }
 
@@ -796,18 +891,17 @@ bool AppendToFile(const FilePath& filename, const char* data, int size) {
 
   if (!result) {
     // WriteFile failed.
-    CR_DPLOG(Warning) << "Writing file " << filename.value() << " failed";
+    CR_DPLOG(Error) << "Writing file " << filename.value() << " failed";
   } else {
     // Didn't write all the bytes.
-    CR_DPLOG(Warning) << "Only wrote " << written << " out of " << size 
-                      << " byte(s) to " << filename.value();
+    CR_DPLOG(Error) << "Only wrote " << written << " out of " << size
+                    << " byte(s) to " << filename.value();
   }
   return false;
 }
 
-// Gets the current working directory for the process.
-bool GetCurrentDirectory(FilePath* path) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+bool GetCurrentDirectory(FilePath* dir) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
 
   wchar_t system_buffer[MAX_PATH];
@@ -818,16 +912,99 @@ bool GetCurrentDirectory(FilePath* path) {
   // TODO(evanm): the old behavior of this function was to always strip the
   // trailing slash.  We duplicate this here, but it shouldn't be necessary
   // when everyone is using the appropriate FilePath APIs.
-  *path = FilePath(FilePath::StringPieceType(system_buffer))
-              .StripTrailingSeparators();
+  *dir = FilePath(FilePath::StringPieceType(system_buffer))
+             .StripTrailingSeparators();
   return true;
 }
 
-// Sets the current working directory for the process.
 bool SetCurrentDirectory(const FilePath& directory) {
-  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE, 
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
                                           BlockingType::MAY_BLOCK);
   return ::SetCurrentDirectoryW(directory.value().c_str()) != 0;
 }
 
-}  // namesapce cr
+int GetMaximumPathComponentLength(const FilePath& path) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+
+  wchar_t volume_path[MAX_PATH];
+  if (!GetVolumePathNameW(path.NormalizePathSeparators().value().c_str(),
+                          volume_path, size(volume_path))) {
+    return -1;
+  }
+
+  DWORD max_length = 0;
+  if (!GetVolumeInformationW(volume_path, NULL, 0, NULL, &max_length, NULL,
+                             NULL, 0)) {
+    return -1;
+  }
+
+  // Length of |path| with path separator appended.
+  size_t prefix = path.StripTrailingSeparators().value().size() + 1;
+  // The whole path string must be shorter than MAX_PATH. That is, it must be
+  // prefix + component_length < MAX_PATH (or equivalently, <= MAX_PATH - 1).
+  int whole_path_limit = std::max(0, MAX_PATH - 1 - static_cast<int>(prefix));
+  return std::min(whole_path_limit, static_cast<int>(max_length));
+}
+
+bool CopyFile(const FilePath& from_path, const FilePath& to_path) {
+  return DoCopyFile(from_path, to_path, false);
+}
+
+// -----------------------------------------------------------------------------
+
+namespace internal {
+
+bool MoveUnsafe(const FilePath& from_path, const FilePath& to_path) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+
+  // NOTE: I suspect we could support longer paths, but that would involve
+  // analyzing all our usage of files.
+  if (from_path.value().length() >= MAX_PATH ||
+      to_path.value().length() >= MAX_PATH) {
+    return false;
+  }
+  if (::MoveFileExW(from_path.value().c_str(), to_path.value().c_str(),
+                    MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING) != 0)
+    return true;
+
+  // Keep the last error value from MoveFileEx around in case the below
+  // fails.
+  bool ret = false;
+  DWORD last_error = ::GetLastError();
+
+  if (DirectoryExists(from_path)) {
+    // MoveFileEx fails if moving directory across volumes. We will simulate
+    // the move by using Copy and Delete. Ideally we could check whether
+    // from_path and to_path are indeed in different volumes.
+    ret = internal::CopyAndDeleteDirectory(from_path, to_path);
+  }
+
+  if (!ret) {
+    // Leave a clue about what went wrong so that it can be (at least) picked
+    // up by a PLOG entry.
+    ::SetLastError(last_error);
+  }
+
+  return ret;
+}
+
+bool CopyAndDeleteDirectory(const FilePath& from_path,
+                            const FilePath& to_path) {
+  ScopedBlockingCall scoped_blocking_call(CR_FROM_HERE,
+                                          BlockingType::MAY_BLOCK);
+  if (CopyDirectory(from_path, to_path, true)) {
+    if (DeletePathRecursively(from_path))
+      return true;
+
+    // Like Move, this function is not transactional, so we just
+    // leave the copied bits behind if deleting from_path fails.
+    // If to_path exists previously then we have already overwritten
+    // it by now, we don't get better off by deleting the new bits.
+  }
+  return false;
+}
+
+}  // namespace internal
+}  // namespace cr

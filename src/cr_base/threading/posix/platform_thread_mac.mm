@@ -17,7 +17,7 @@
 #include "cr_base/logging/logging.h"
 #include "cr_base/logging/apple/logging_apple.h"
 #include "cr_base/threading/thread_id_name_manager.h"
-#include "cr_base/platform/apple/cftype_util.h"
+#include "cr_base/platform/apple/foundation_util.h"
 
 namespace cr {
 

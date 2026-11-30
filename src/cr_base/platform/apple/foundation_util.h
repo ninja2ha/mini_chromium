@@ -2,12 +2,18 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_CFTYPE_UTIL_H_
-#define MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_CFTYPE_UTIL_H_
+#ifndef MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_FOUNDATION_UTIL_H_
+#define MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_FOUNDATION_UTIL_H_
 
 #include <CoreFoundation/CoreFoundation.h>
 
+#include "cr_base/base_export.h"
 #include "cr_base/logging/logging.h"
+
+
+#if defined(__OBJC__)
+#import <Foundation/Foundation.h>
+#endif
 
 #if !defined(__OBJC__)
 #define OBJC_CPP_CLASS_DECL(x) class x;
@@ -16,7 +22,19 @@
 #endif  // __OBJC__
 
 namespace cr {
+class FilePath;
+
 namespace apple {
+
+  
+// Returns the base bundle ID, which can be set by SetBaseBundleID but
+// defaults to a reasonable string. This never returns NULL. BaseBundleID
+// returns a pointer to static storage that must not be freed.
+CRBASE_EXPORT const char* BaseBundleID();
+
+// Sets the base bundle ID to override the default. The implementation will
+// make its own copy of new_base_bundle_id.
+CRBASE_EXPORT void SetBaseBundleID(const char* new_base_bundle_id);
 
 #if defined(__OBJC__)
 
@@ -59,7 +77,25 @@ T* ObjCCastStrict(id objc_val) {
 
 #endif  // defined(__OBJC__)
 
+
+#if defined(__OBJC__)
+
+// Converts |path| to an autoreleased NSURL. Returns nil if |path| is empty.
+CRBASE_EXPORT NSURL* FilePathToNSURL(const FilePath& path);
+
+// Converts |path| to an autoreleased NSString. Returns nil if |path| is empty.
+CRBASE_EXPORT NSString* FilePathToNSString(const FilePath& path);
+
+// Converts |str| to a FilePath. Returns an empty path if |str| is nil.
+CRBASE_EXPORT FilePath NSStringToFilePath(NSString* str);
+
+// Converts |url| to a FilePath. Returns an empty path if |url| is nil or if
+// |url| is not of scheme "file".
+CRBASE_EXPORT FilePath NSURLToFilePath(NSURL* url);
+
+#endif  // __OBJC__
+
 }  // namespace apple 
 }  // namespace cr
 
-#endif  // MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_CFTYPE_UTIL_H_
+#endif  // MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_FOUNDATION_UTIL_H_

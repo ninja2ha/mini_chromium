@@ -359,6 +359,21 @@
     <ClInclude Include="..\..\..\src\cr_base\random\guid.h">
       <Filter>random</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\environment.h" />
+    <ClInclude Include="..\..\..\src\cr_base\command_line.h" />
+    <ClInclude Include="..\..\..\src\cr_base\version.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\registry.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\process\process_handle.h">
+      <Filter>process</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\process\posix\internal_linux.h">
+      <Filter>process\posix</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\process\process.h">
+      <Filter>process</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc">
@@ -366,9 +381,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src\cr_base\debug\immediate_crash.cc">
       <Filter>debug</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src\cr_base\util\scoped_clear_last_error.cc">
-      <Filter>util</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src\cr_base\logging\logging_strerror.cc">
       <Filter>logging</Filter>
@@ -569,6 +581,36 @@
     <ClCompile Include="..\..\..\src\cr_base\random\guid.cc">
       <Filter>random</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\environment.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\util\scoped_clear_last_error_win.cc">
+      <Filter>util</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\command_line.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\version.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\registry.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\process_handle.cc">
+      <Filter>process</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\win\process_handle_win.cc">
+      <Filter>process\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_posix.cc">
+      <Filter>process\posix</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_linux.cc">
+      <Filter>process\posix</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\posix\internal_linux.cc">
+      <Filter>process\posix</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_apple.cc">
+      <Filter>process\posix</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\win\process_win.cc">
+      <Filter>process\win</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="debug">
@@ -675,6 +717,15 @@
     </Filter>
     <Filter Include="strings\win">
       <UniqueIdentifier>{dfefeceb-ede0-4e52-8cbe-871dd8f872a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="process">
+      <UniqueIdentifier>{09950717-cbd0-4e66-aa33-f2083f57df94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="process\win">
+      <UniqueIdentifier>{3eb67fad-9754-4b38-babc-bf0dce0a8df1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="process\posix">
+      <UniqueIdentifier>{7d8ad375-1496-4a0d-8189-e6701809925c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

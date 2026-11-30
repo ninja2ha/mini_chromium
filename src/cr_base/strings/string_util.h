@@ -460,7 +460,7 @@ constexpr inline bool IsAsciiDigit(Char c) {
 }
 
 template <typename Char>
-constexpr inline bool IsAsciiHex(Char c) {
+constexpr inline bool IsAsciiHexDigit(Char c) {
   return (c >= '0' && c <= '9') || 
          (c >= 'a' && c <= 'f') || 
          (c >= 'A' && c <= 'F');

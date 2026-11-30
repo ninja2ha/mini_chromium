@@ -69,7 +69,7 @@ constexpr uint32_t kUnicodeReplacementPoint = 0xFFFD;
 // permitted.
 bool UnprefixedHexStringToInt(StringPiece input, int* output) {
   for (size_t i = 0; i < input.size(); i++) {
-    if (!IsAsciiHex(input[i])) {
+    if (!IsAsciiHexDigit(input[i])) {
       return false;
     }
   }

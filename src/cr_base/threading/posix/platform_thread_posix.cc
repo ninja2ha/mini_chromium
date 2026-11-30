@@ -169,7 +169,7 @@ bool CreateNonJoinableWithPriority(size_t stack_size,
 }
 
 // static
-void PlatformThread::Join(PlatformThreadHandle thread_handle) {
+void Join(PlatformThreadHandle thread_handle) {
   // Joining another thread may block the current thread for a long time, since
   // the thread referred to by |thread_handle| may still be running long-lived /
   // blocking tasks.
@@ -179,7 +179,7 @@ void PlatformThread::Join(PlatformThreadHandle thread_handle) {
 }
 
 // static
-void PlatformThread::Detach(PlatformThreadHandle thread_handle) {
+void Detach(PlatformThreadHandle thread_handle) {
   CR_CHECK(0 == pthread_detach(thread_handle.platform_handle()));
 }
 
@@ -199,7 +199,7 @@ bool CanIncreaseThreadPriority(ThreadPriority priority) {
 }
 
 // static
-void PlatformThread::SetCurrentThreadPriorityImpl(ThreadPriority priority) {
+void SetCurrentThreadPriorityImpl(ThreadPriority priority) {
   if (internal::SetCurrentThreadPriorityForPlatform(priority))
     return;
 
@@ -240,7 +240,7 @@ ThreadPriority GetCurrentThreadPriority() {
 #endif  // !defined(MINI_CHROMIUM_OS_APPLE)
 
 // static
-size_t PlatformThread::GetDefaultThreadStackSize() {
+size_t GetDefaultThreadStackSize() {
   pthread_attr_t attributes;
   pthread_attr_init(&attributes);
   return cr::GetDefaultThreadStackSize(attributes);

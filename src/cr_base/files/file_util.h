@@ -33,7 +33,7 @@
 #include "cr_base/platform/win/windows_types.h"
 #elif defined(MINI_CHROMIUM_OS_POSIX)
 ///#include "ce_base/file_descriptor_posix.h"
-#include "ce_base/platform/posix/eintr_wrapper.h"
+#include "cr_base/platform/posix/eintr_wrapper.h"
 #endif
 
 namespace cr {
@@ -487,6 +487,11 @@ CRBASE_EXPORT FilePath GetUniquePath(const FilePath& path);
 
 #if defined(MINI_CHROMIUM_OS_POSIX)
 
+// Sets the given |fd| to non-blocking mode.
+// Returns true if it was able to set it in the non-blocking mode, otherwise
+// false.
+CRBASE_EXPORT bool SetNonBlocking(int fd);
+
 // Creates a pipe. Returns true on success, otherwise false.
 // On success, |read_fd| will be set to the fd of the read side, and
 // |write_fd| will be set to the one of write side. If |non_blocking|
@@ -532,7 +537,7 @@ CRBASE_EXPORT bool VerifyPathControlledByUser(const FilePath& base,
 // the filesystem, are owned by the superuser, controlled by the group
 // "admin", are not writable by all users, and contain no symbolic links.
 // Will return false if |path| does not exist.
-CRBASE_EXPORT bool VerifyPathControlledByAdmin(const base::FilePath& path);
+CRBASE_EXPORT bool VerifyPathControlledByAdmin(const FilePath& path);
 #endif  // defined(MINI_CHROMIUM_OS_MAC)
 
 // Returns the maximum length of path component on the volume containing

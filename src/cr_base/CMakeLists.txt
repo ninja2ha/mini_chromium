@@ -11,8 +11,12 @@ set(CRBASE_SOURCES
   ${CRBASE_SOURCE_DIR}/auto_reset.h
   ${CRBASE_SOURCE_DIR}/base_export.h
   ${CRBASE_SOURCE_DIR}/bit_cast.h
+  ${CRBASE_SOURCE_DIR}/command_line.cc
+  ${CRBASE_SOURCE_DIR}/command_line.h
   ${CRBASE_SOURCE_DIR}/compiler_platform.h
   ${CRBASE_SOURCE_DIR}/compiler_specific.h
+  ${CRBASE_SOURCE_DIR}/environment.cc
+  ${CRBASE_SOURCE_DIR}/environment.h
   ${CRBASE_SOURCE_DIR}/location.cc
   ${CRBASE_SOURCE_DIR}/location.h
   ${CRBASE_SOURCE_DIR}/main.cc
@@ -21,6 +25,8 @@ set(CRBASE_SOURCES
   ${CRBASE_SOURCE_DIR}/value_iterators.h
   ${CRBASE_SOURCE_DIR}/values.cc
   ${CRBASE_SOURCE_DIR}/values.h
+  ${CRBASE_SOURCE_DIR}/version.cc
+  ${CRBASE_SOURCE_DIR}/version.h
 )
 
 # atomic
@@ -155,15 +161,60 @@ set(CRBASE_GROUP_SOURCES
 source_group("memory\\internal" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
+# process
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/process/process.h
+  ${CRBASE_SOURCE_DIR}/process/process_handle.cc
+  ${CRBASE_SOURCE_DIR}/process/process_handle.h
+)
+source_group("process" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# process\\win
+if (MINI_CHROMIUM_OS_WIN)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/process/win/process_handle_win.cc
+  )
+  source_group("process\\win" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+endif()
+
+# process\\posix
+if (MINI_CHROMIUM_OS_POSIX)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/process/posix/process_handle_posix.cc
+    ${CRBASE_SOURCE_DIR}/process/posix/process_posix.cc
+  )
+
+  if(MINI_CHROMIUM_OS_APPLE)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/process/posix/process_handle_apple.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_apple.cc
+	)
+  elseif(MINI_CHROMIUM_OS_LINUX)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/process/posix/internal_linux.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/internal_linux.h
+      ${CRBASE_SOURCE_DIR}/process/posix/process_handle_linux.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_linux.cc
+	)
+  endif()
+
+  source_group("process\\posix" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+endif()
+
 # files
 set(CRBASE_GROUP_SOURCES
-  ${CRBASE_SOURCE_DIR}/files/file.cc
-  ${CRBASE_SOURCE_DIR}/files/file.h
   ${CRBASE_SOURCE_DIR}/files/file_enumerator.cc
   ${CRBASE_SOURCE_DIR}/files/file_enumerator.h
+  ${CRBASE_SOURCE_DIR}/files/file_path_constants.cc
   ${CRBASE_SOURCE_DIR}/files/file_path.cc
   ${CRBASE_SOURCE_DIR}/files/file_path.h
-  ${CRBASE_SOURCE_DIR}/files/file_path_constants.cc
+  ${CRBASE_SOURCE_DIR}/files/file_util.cc
+  ${CRBASE_SOURCE_DIR}/files/file_util.h
+  ${CRBASE_SOURCE_DIR}/files/file.cc
+  ${CRBASE_SOURCE_DIR}/files/file.h
   ${CRBASE_SOURCE_DIR}/files/platform_file.h
   ${CRBASE_SOURCE_DIR}/files/scoped_file.cc
   ${CRBASE_SOURCE_DIR}/files/scoped_file.h
@@ -185,13 +236,26 @@ elseif(MINI_CHROMIUM_OS_POSIX)
   set(CRBASE_GROUP_SOURCES
     ${CRBASE_SOURCE_DIR}/files/posix/file_enumerator_posix.cc
     ${CRBASE_SOURCE_DIR}/files/posix/file_posix.cc
+    ${CRBASE_SOURCE_DIR}/files/posix/file_util_posix.cc
   )
+
+  if(MINI_CHROMIUM_OS_APPLE)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/files/posix/file_util_apple.mm
+    )
+  elseif(MINI_CHROMIUM_OS_LINUX)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/files/posix/file_util_linux.cc
+    )
+  endif()
+
   source_group("files\\posix" FILES ${CRBASE_GROUP_SOURCES})
   list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 endif()
 
 # numerics
 set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/numerics/bits.h
   ${CRBASE_SOURCE_DIR}/numerics/checked_math.h
   ${CRBASE_SOURCE_DIR}/numerics/clamped_math.h
   ${CRBASE_SOURCE_DIR}/numerics/safe_conversions.h
@@ -215,26 +279,45 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 # platform\\win
 if (MINI_CHROMIUM_OS_WIN)
-set(CRBASE_GROUP_SOURCES
-  ${CRBASE_SOURCE_DIR}/platform/win/scoped_handle.cc
-  ${CRBASE_SOURCE_DIR}/platform/win/scoped_handle.h
-  ${CRBASE_SOURCE_DIR}/platform/win/windows_types.h
-)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/platform/win/registry.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/registry.h
+    ${CRBASE_SOURCE_DIR}/platform/win/scoped_handle.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/scoped_handle.h
+    ${CRBASE_SOURCE_DIR}/platform/win/windows_types.h
+  )
 source_group("platform\\win" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 # platform\\apple
 elseif(MINI_CHROMIUM_OS_APPLE)
-set(CRBASE_GROUP_SOURCES
-  ${CRBASE_SOURCE_DIR}/platform/apple/cftype_util.h
-  ${CRBASE_SOURCE_DIR}/platform/apple/scoped_cftyperef.h
-  ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.cc
-  ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.h
-  ${CRBASE_SOURCE_DIR}/platform/apple/scoped_typeref.h
-)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/platform/apple/foundation_util.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/foundation_util.mm
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_cftyperef.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.cc
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_typeref.h
+  )
 source_group("platform\\apple" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# platform\\linux
+elseif(MINI_CHROMIUM_OS_LINUX)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/platform/posix/can_lower_nice_to.cc
+    ${CRBASE_SOURCE_DIR}/platform/posix/can_lower_nice_to.h
+  )
+  source_group("platform\\apple" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 endif()
+
+# platform\\common
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/platform/posix/eintr_wrapper.h
+)
+source_group("platform\\posix" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 # random
 set(CRBASE_GROUP_SOURCES
@@ -463,9 +546,13 @@ endif()
 
 # util
 set(CRBASE_GROUP_SOURCES
-  ${CRBASE_SOURCE_DIR}/util/scoped_clear_last_error.cc
   ${CRBASE_SOURCE_DIR}/util/scoped_clear_last_error.h
 )
+if(MINI_CHROMIUM_OS_WIN)
+  set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+    ${CRBASE_SOURCE_DIR}/util/scoped_clear_last_error_win.cc
+  )
+endif()
 source_group("util" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
