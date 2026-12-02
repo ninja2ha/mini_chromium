@@ -1,0 +1,39 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// * VERSION: 91.0.4472.169
+
+#ifndef MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_MACH_MSG_DESTROY_H_
+#define MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_MACH_MSG_DESTROY_H_
+
+#include <mach/message.h>
+
+namespace cr {
+namespace apple {
+
+// Calls mach_msg_destroy on the specified message when the object goes out
+// of scope.
+class ScopedMachMsgDestroy {
+ public:
+  ScopedMachMsgDestroy(const ScopedMachMsgDestroy&) = delete;
+  ScopedMachMsgDestroy& operator=(const ScopedMachMsgDestroy&) = delete;
+
+  explicit ScopedMachMsgDestroy(mach_msg_header_t* header) : header_(header) {}
+
+  ~ScopedMachMsgDestroy() {
+    if (header_) {
+      mach_msg_destroy(header_);
+    }
+  }
+
+  // Prevents the message from being destroyed when it goes out of scope.
+  void Disarm() { header_ = nullptr; }
+
+ private:
+  mach_msg_header_t* header_;
+};
+
+}  // namespace apple
+}  // namespace cr
+
+#endif  // MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_MACH_MSG_DESTROY_H_

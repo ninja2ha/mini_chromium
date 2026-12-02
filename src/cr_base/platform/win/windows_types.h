@@ -85,7 +85,25 @@ struct CR_ALIGNAS(8) CR_CRITICAL_SECTION {
   HANDLE LockSemaphore;
   ULONG_PTR SpinCount;        // force size on 64-bit systems when packed
 };
+
+struct CR_PROCESSENTRY {
+  DWORD   dwSize;
+  DWORD   cntUsage;
+  DWORD   th32ProcessID;          // this process
+  ULONG_PTR th32DefaultHeapID;
+  DWORD   th32ModuleID;           // associated exe
+  DWORD   cntThreads;
+  DWORD   th32ParentProcessID;    // this process's parent process
+  LONG    pcPriClassBase;         // Base priority of process's threads
+  DWORD   dwFlags;
+  WCHAR   szExeFile[MAX_PATH];    // Path
+};
+
+// Use WIN32_FIND_DATAW when you just need a forward declaration. Use
+// CR_WIN32_FIND_DATA when you need a concrete declaration to reserve
+// space.
 typedef struct _RTL_CRITICAL_SECTION RTL_CRITICAL_SECTION;
+typedef struct tagPROCESSENTRY32W PROCESSENTRY32W;
 typedef struct _FILETIME FILETIME;
 
 // _WIN32_FIND_DATAW is 592 bytes and the largest built-in type in it is a
@@ -118,6 +136,10 @@ inline WIN32_FIND_DATAW* ToNativeType(CR_WIN32_FIND_DATAW* ptr) {
 
 inline const WIN32_FIND_DATAW* ToNativeType(const CR_WIN32_FIND_DATAW* ptr) {
   return reinterpret_cast<const WIN32_FIND_DATAW*>(ptr);
+}
+
+inline PROCESSENTRY32W* ToNativeType(CR_PROCESSENTRY* ptr) {
+  return reinterpret_cast<PROCESSENTRY32W*>(ptr);
 }
 
 }  // namespace win

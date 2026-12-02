@@ -1,7 +1,9 @@
 // Copyright 2013 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-//
+// * VERSION: 91.0.4472.169
+
+
 // This file defines utility functions for working with strings.
 #ifndef MINI_CHROMIUM_SRC_CRBASE_STRINGS_STRING_ASCII_STRING_UTIL_H_
 #define MINI_CHROMIUM_SRC_CRBASE_STRINGS_STRING_ASCII_STRING_UTIL_H_

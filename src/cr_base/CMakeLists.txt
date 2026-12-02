@@ -11,6 +11,8 @@ set(CRBASE_SOURCES
   ${CRBASE_SOURCE_DIR}/auto_reset.h
   ${CRBASE_SOURCE_DIR}/base_export.h
   ${CRBASE_SOURCE_DIR}/bit_cast.h
+  ${CRBASE_SOURCE_DIR}/byte_size.cc
+  ${CRBASE_SOURCE_DIR}/byte_size.h
   ${CRBASE_SOURCE_DIR}/command_line.cc
   ${CRBASE_SOURCE_DIR}/command_line.h
   ${CRBASE_SOURCE_DIR}/compiler_platform.h
@@ -41,6 +43,7 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 # containers
 set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/containers/buffer_iterator.h
   ${CRBASE_SOURCE_DIR}/containers/circular_deque.h
   ${CRBASE_SOURCE_DIR}/containers/flat_map.h
   ${CRBASE_SOURCE_DIR}/containers/flat_set.h
@@ -72,6 +75,55 @@ set(CRBASE_GROUP_SOURCES
 )
 source_group("debug" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# files
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/files/file_enumerator.cc
+  ${CRBASE_SOURCE_DIR}/files/file_enumerator.h
+  ${CRBASE_SOURCE_DIR}/files/file_path_constants.cc
+  ${CRBASE_SOURCE_DIR}/files/file_path.cc
+  ${CRBASE_SOURCE_DIR}/files/file_path.h
+  ${CRBASE_SOURCE_DIR}/files/file_util.cc
+  ${CRBASE_SOURCE_DIR}/files/file_util.h
+  ${CRBASE_SOURCE_DIR}/files/file.cc
+  ${CRBASE_SOURCE_DIR}/files/file.h
+  ${CRBASE_SOURCE_DIR}/files/platform_file.h
+  ${CRBASE_SOURCE_DIR}/files/scoped_file.cc
+  ${CRBASE_SOURCE_DIR}/files/scoped_file.h
+)
+source_group("files" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# files\\win
+if(MINI_CHROMIUM_OS_WIN)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/files/win/file_enumerator_win.cc
+    ${CRBASE_SOURCE_DIR}/files/win/file_util_win.cc
+    ${CRBASE_SOURCE_DIR}/files/win/file_win.cc
+  )
+  source_group("files\\win" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+# files\\posix
+elseif(MINI_CHROMIUM_OS_POSIX)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/files/posix/file_enumerator_posix.cc
+    ${CRBASE_SOURCE_DIR}/files/posix/file_posix.cc
+    ${CRBASE_SOURCE_DIR}/files/posix/file_util_posix.cc
+  )
+
+  if(MINI_CHROMIUM_OS_APPLE)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/files/posix/file_util_apple.mm
+    )
+  elseif(MINI_CHROMIUM_OS_LINUX)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/files/posix/file_util_linux.cc
+    )
+  endif()
+
+  source_group("files\\posix" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+endif()
 
 # functional
 set(CRBASE_GROUP_SOURCES
@@ -161,95 +213,22 @@ set(CRBASE_GROUP_SOURCES
 source_group("memory\\internal" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
-# process
-set(CRBASE_GROUP_SOURCES
-  ${CRBASE_SOURCE_DIR}/process/process.h
-  ${CRBASE_SOURCE_DIR}/process/process_handle.cc
-  ${CRBASE_SOURCE_DIR}/process/process_handle.h
-)
-source_group("process" FILES ${CRBASE_GROUP_SOURCES})
-list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
-
-# process\\win
-if (MINI_CHROMIUM_OS_WIN)
-  set(CRBASE_GROUP_SOURCES
-    ${CRBASE_SOURCE_DIR}/process/win/process_handle_win.cc
-  )
-  source_group("process\\win" FILES ${CRBASE_GROUP_SOURCES})
-  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
-endif()
-
-# process\\posix
-if (MINI_CHROMIUM_OS_POSIX)
-  set(CRBASE_GROUP_SOURCES
-    ${CRBASE_SOURCE_DIR}/process/posix/process_handle_posix.cc
-    ${CRBASE_SOURCE_DIR}/process/posix/process_posix.cc
-  )
-
-  if(MINI_CHROMIUM_OS_APPLE)
-    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
-      ${CRBASE_SOURCE_DIR}/process/posix/process_handle_apple.cc
-      ${CRBASE_SOURCE_DIR}/process/posix/process_apple.cc
-	)
-  elseif(MINI_CHROMIUM_OS_LINUX)
-    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
-      ${CRBASE_SOURCE_DIR}/process/posix/internal_linux.cc
-      ${CRBASE_SOURCE_DIR}/process/posix/internal_linux.h
-      ${CRBASE_SOURCE_DIR}/process/posix/process_handle_linux.cc
-      ${CRBASE_SOURCE_DIR}/process/posix/process_linux.cc
-	)
-  endif()
-
-  source_group("process\\posix" FILES ${CRBASE_GROUP_SOURCES})
-  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
-endif()
-
-# files
-set(CRBASE_GROUP_SOURCES
-  ${CRBASE_SOURCE_DIR}/files/file_enumerator.cc
-  ${CRBASE_SOURCE_DIR}/files/file_enumerator.h
-  ${CRBASE_SOURCE_DIR}/files/file_path_constants.cc
-  ${CRBASE_SOURCE_DIR}/files/file_path.cc
-  ${CRBASE_SOURCE_DIR}/files/file_path.h
-  ${CRBASE_SOURCE_DIR}/files/file_util.cc
-  ${CRBASE_SOURCE_DIR}/files/file_util.h
-  ${CRBASE_SOURCE_DIR}/files/file.cc
-  ${CRBASE_SOURCE_DIR}/files/file.h
-  ${CRBASE_SOURCE_DIR}/files/platform_file.h
-  ${CRBASE_SOURCE_DIR}/files/scoped_file.cc
-  ${CRBASE_SOURCE_DIR}/files/scoped_file.h
-)
-source_group("files" FILES ${CRBASE_GROUP_SOURCES})
-list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
-
-# files\\win
+# version_info
 if(MINI_CHROMIUM_OS_WIN)
   set(CRBASE_GROUP_SOURCES
-    ${CRBASE_SOURCE_DIR}/files/win/file_enumerator_win.cc
-    ${CRBASE_SOURCE_DIR}/files/win/file_util_win.cc
-    ${CRBASE_SOURCE_DIR}/files/win/file_win.cc
+    ${CRBASE_SOURCE_DIR}/version_info/file_version_info.h
+    ${CRBASE_SOURCE_DIR}/version_info/file_version_info_win.cc
+    ${CRBASE_SOURCE_DIR}/version_info/file_version_info_win.h
   )
-  source_group("files\\win" FILES ${CRBASE_GROUP_SOURCES})
+  source_group("version_info" FILES ${CRBASE_GROUP_SOURCES})
   list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
-# files\\posix
-elseif(MINI_CHROMIUM_OS_POSIX)
+elseif(MINI_CHROMIUM_OS_APPLE)
   set(CRBASE_GROUP_SOURCES
-    ${CRBASE_SOURCE_DIR}/files/posix/file_enumerator_posix.cc
-    ${CRBASE_SOURCE_DIR}/files/posix/file_posix.cc
-    ${CRBASE_SOURCE_DIR}/files/posix/file_util_posix.cc
+    ${CRBASE_SOURCE_DIR}/version_info/file_version_info.h
+    ${CRBASE_SOURCE_DIR}/version_info/file_version_info_apple.mm
+    ${CRBASE_SOURCE_DIR}/version_info/file_version_info_apple.h
   )
-
-  if(MINI_CHROMIUM_OS_APPLE)
-    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
-      ${CRBASE_SOURCE_DIR}/files/posix/file_util_apple.mm
-    )
-  elseif(MINI_CHROMIUM_OS_LINUX)
-    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
-      ${CRBASE_SOURCE_DIR}/files/posix/file_util_linux.cc
-    )
-  endif()
-
-  source_group("files\\posix" FILES ${CRBASE_GROUP_SOURCES})
+  source_group("version_info" FILES ${CRBASE_GROUP_SOURCES})
   list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 endif()
 
@@ -280,11 +259,30 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 # platform\\win
 if (MINI_CHROMIUM_OS_WIN)
   set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_bstr.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_bstr.h
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_co_mem.h
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_com_initializer.h
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_comptr.h
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_propvariant.h
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_variant.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/com/scoped_variant.h
     ${CRBASE_SOURCE_DIR}/platform/win/registry.cc
     ${CRBASE_SOURCE_DIR}/platform/win/registry.h
+    ${CRBASE_SOURCE_DIR}/platform/win/resource_util.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/resource_util.h
     ${CRBASE_SOURCE_DIR}/platform/win/scoped_handle.cc
     ${CRBASE_SOURCE_DIR}/platform/win/scoped_handle.h
+    ${CRBASE_SOURCE_DIR}/platform/win/scoped_process_information.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/scoped_process_information.h
+    ${CRBASE_SOURCE_DIR}/platform/win/startup_information.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/startup_information.h
+    ${CRBASE_SOURCE_DIR}/platform/win/win_util.h
+    ${CRBASE_SOURCE_DIR}/platform/win/win_util.h
+    ${CRBASE_SOURCE_DIR}/platform/win/windows_full.h
     ${CRBASE_SOURCE_DIR}/platform/win/windows_types.h
+    ${CRBASE_SOURCE_DIR}/platform/win/windows_version.cc
+    ${CRBASE_SOURCE_DIR}/platform/win/windows_version.h
   )
 source_group("platform\\win" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
@@ -292,9 +290,17 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 # platform\\apple
 elseif(MINI_CHROMIUM_OS_APPLE)
   set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/platform/apple/bundle_locations.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/bundle_locations.mm
+    ${CRBASE_SOURCE_DIR}/platform/apple/dispatch_source_mach.cc
+    ${CRBASE_SOURCE_DIR}/platform/apple/dispatch_source_mach.h
     ${CRBASE_SOURCE_DIR}/platform/apple/foundation_util.h
     ${CRBASE_SOURCE_DIR}/platform/apple/foundation_util.mm
+    ${CRBASE_SOURCE_DIR}/platform/apple/mach_port_rendezvous.cc
+    ${CRBASE_SOURCE_DIR}/platform/apple/mach_port_rendezvous.h
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_cftyperef.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_dispatch_object.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_msg_destroy.h
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.cc
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.h
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_typeref.h
@@ -318,6 +324,65 @@ set(CRBASE_GROUP_SOURCES
 )
 source_group("platform\\posix" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# process
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/process/kill.cc
+  ${CRBASE_SOURCE_DIR}/process/kill.h
+  ${CRBASE_SOURCE_DIR}/process/launch.cc
+  ${CRBASE_SOURCE_DIR}/process/launch.h
+  ${CRBASE_SOURCE_DIR}/process/process.h
+  ${CRBASE_SOURCE_DIR}/process/process_handle.cc
+  ${CRBASE_SOURCE_DIR}/process/process_handle.h
+  ${CRBASE_SOURCE_DIR}/process/process_iterator.h
+  ${CRBASE_SOURCE_DIR}/process/process_iterator.h
+)
+source_group("process" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# process\\win
+if (MINI_CHROMIUM_OS_WIN)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/process/win/kill_win.cc
+    ${CRBASE_SOURCE_DIR}/process/win/launch_win.cc
+    ${CRBASE_SOURCE_DIR}/process/win/process_handle_win.cc
+    ${CRBASE_SOURCE_DIR}/process/win/process_iterator_win.cc
+    ${CRBASE_SOURCE_DIR}/process/win/process_win.cc
+  )
+  source_group("process\\win" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+endif()
+
+# process\\posix
+if (MINI_CHROMIUM_OS_POSIX)
+  set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/process/posix/kill_posix.cc
+    ${CRBASE_SOURCE_DIR}/process/posix/process_handle_posix.cc
+    ${CRBASE_SOURCE_DIR}/process/posix/process_posix.cc
+  )
+
+  if(MINI_CHROMIUM_OS_APPLE)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/process/posix/kill_apple.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/launch_apple.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_apple.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_handle_apple.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_iterator_apple.cc
+	)
+  elseif(MINI_CHROMIUM_OS_LINUX)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/process/posix/internal_linux.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/internal_linux.h
+      ${CRBASE_SOURCE_DIR}/process/posix/launch_posix.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_handle_linux.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_iterator_linux.cc
+      ${CRBASE_SOURCE_DIR}/process/posix/process_linux.cc
+	)
+  endif()
+
+  source_group("process\\posix" FILES ${CRBASE_GROUP_SOURCES})
+  list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+endif()
 
 # random
 set(CRBASE_GROUP_SOURCES
@@ -613,7 +678,7 @@ endif()
 # win - dependencies
 if (MINI_CHROMIUM_OS_WIN)
   set(CRBASE_LINK_LIBRARIES ${CRBASE_LINK_LIBRARIES}
-    "winmm"
+    "winmm" "version" "userenv" "shlwapi"
   )
 # apple - dependencies
 elseif (MINI_CHROMIUM_OS_APPLE)

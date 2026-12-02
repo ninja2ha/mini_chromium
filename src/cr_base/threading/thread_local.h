@@ -1,6 +1,7 @@
 // Copyright (c) 2011 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// * VERSION: 91.0.4472.169
 
 // WARNING: Thread local storage is a bit tricky to get right. Please make sure
 // that this is really the proper solution for what you're trying to achieve.

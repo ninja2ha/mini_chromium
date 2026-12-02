@@ -113,6 +113,7 @@ CRBASE_EXPORT bool CanIncreaseThreadPriority(ThreadPriority priority);
 // security, this interface is restricted to change only the current thread
 // priority (https://crbug.com/399473).
 CRBASE_EXPORT void SetCurrentThreadPriority(ThreadPriority priority);
+void SetCurrentThreadPriorityImpl(ThreadPriority priority);
 
 CRBASE_EXPORT ThreadPriority GetCurrentThreadPriority();
 

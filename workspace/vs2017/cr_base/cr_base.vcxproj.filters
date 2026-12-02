@@ -368,11 +368,69 @@
     <ClInclude Include="..\..\..\src\cr_base\process\process_handle.h">
       <Filter>process</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\src\cr_base\process\posix\internal_linux.h">
-      <Filter>process\posix</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\..\src\cr_base\process\process.h">
       <Filter>process</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\process\launch.h">
+      <Filter>process</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\scoped_process_information.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\startup_information.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\process\kill.h">
+      <Filter>process</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\process\process_iterator.h">
+      <Filter>process</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_version.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\win_util.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\version_info\file_version_info.h">
+      <Filter>version_info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\version_info\file_version_info_win.h">
+      <Filter>version_info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\resource_util.h">
+      <Filter>platform\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\version_info\file_version_info_apple.h">
+      <Filter>version_info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\buffer_iterator.h">
+      <Filter>containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\numerics\bits.h">
+      <Filter>numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\byte_size.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.h">
+      <Filter>platform\win\com</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_co_mem.h">
+      <Filter>platform\win\com</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_com_initializer.h">
+      <Filter>platform\win\com</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_comptr.h">
+      <Filter>platform\win\com</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_propvariant.h">
+      <Filter>platform\win\com</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_variant.h">
+      <Filter>platform\win\com</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_full.h">
+      <Filter>platform\win</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -596,20 +654,52 @@
     <ClCompile Include="..\..\..\src\cr_base\process\win\process_handle_win.cc">
       <Filter>process\win</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_posix.cc">
-      <Filter>process\posix</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_linux.cc">
-      <Filter>process\posix</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\internal_linux.cc">
-      <Filter>process\posix</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_apple.cc">
-      <Filter>process\posix</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\..\src\cr_base\process\win\process_win.cc">
       <Filter>process\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\launch.cc">
+      <Filter>process</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\win\launch_win.cc">
+      <Filter>process\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\scoped_process_information.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\startup_information.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\kill.cc">
+      <Filter>process</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\process_iterator.cc">
+      <Filter>process</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\win\process_iterator_win.cc">
+      <Filter>process\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\process\win\kill_win.cc">
+      <Filter>process\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\windows_version.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\win_util.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\version_info\file_version_info_win.cc">
+      <Filter>version_info</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\resource_util.cc">
+      <Filter>platform\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\main.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\byte_size.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.cc">
+      <Filter>platform\win\com</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\com\scoped_variant.cc">
+      <Filter>platform\win\com</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -724,8 +814,11 @@
     <Filter Include="process\win">
       <UniqueIdentifier>{3eb67fad-9754-4b38-babc-bf0dce0a8df1}</UniqueIdentifier>
     </Filter>
-    <Filter Include="process\posix">
-      <UniqueIdentifier>{7d8ad375-1496-4a0d-8189-e6701809925c}</UniqueIdentifier>
+    <Filter Include="version_info">
+      <UniqueIdentifier>{6f93f9f4-03f6-4269-aeb7-5a6bf995ed01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="platform\win\com">
+      <UniqueIdentifier>{304e3391-963a-4c6f-bd27-0396553f4c94}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -743,6 +836,9 @@
     </None>
     <None Include="..\..\..\src\cr_base\third_party\nspr\LICENSE">
       <Filter>third_party\nspr</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\version_info\file_version_info_apple.mm">
+      <Filter>version_info</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

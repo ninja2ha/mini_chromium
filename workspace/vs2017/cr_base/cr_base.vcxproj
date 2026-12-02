@@ -27,30 +27,30 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>Unicode</CharacterSet>
+    <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -177,9 +177,11 @@
     <ClInclude Include="..\..\..\src\cr_base\auto_reset.h" />
     <ClInclude Include="..\..\..\src\cr_base\base_export.h" />
     <ClInclude Include="..\..\..\src\cr_base\bit_cast.h" />
+    <ClInclude Include="..\..\..\src\cr_base\byte_size.h" />
     <ClInclude Include="..\..\..\src\cr_base\command_line.h" />
     <ClInclude Include="..\..\..\src\cr_base\compiler_platform.h" />
     <ClInclude Include="..\..\..\src\cr_base\compiler_specific.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\buffer_iterator.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\circular_deque.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\flat_map.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\flat_set.h" />
@@ -226,6 +228,7 @@
     <ClInclude Include="..\..\..\src\cr_base\memory\ref_ptr.h" />
     <ClInclude Include="..\..\..\src\cr_base\memory\singleton.h" />
     <ClInclude Include="..\..\..\src\cr_base\memory\weak_ptr.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\bits.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\checked_math.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\clamped_math.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\internal\checked_math_impl.h" />
@@ -237,12 +240,26 @@
     <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_shared_impl.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\safe_conversions.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\safe_math.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_comptr.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_com_initializer.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_co_mem.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_propvariant.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_variant.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\registry.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\resource_util.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\scoped_handle.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\scoped_process_information.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\startup_information.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_full.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_types.h" />
-    <ClInclude Include="..\..\..\src\cr_base\process\posix\internal_linux.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_version.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\win\win_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\process\kill.h" />
+    <ClInclude Include="..\..\..\src\cr_base\process\launch.h" />
     <ClInclude Include="..\..\..\src\cr_base\process\process.h" />
     <ClInclude Include="..\..\..\src\cr_base\process\process_handle.h" />
+    <ClInclude Include="..\..\..\src\cr_base\process\process_iterator.h" />
     <ClInclude Include="..\..\..\src\cr_base\random\guid.h" />
     <ClInclude Include="..\..\..\src\cr_base\random\rand_util.h" />
     <ClInclude Include="..\..\..\src\cr_base\stl_util.h" />
@@ -302,9 +319,13 @@
     <ClInclude Include="..\..\..\src\cr_base\values.h" />
     <ClInclude Include="..\..\..\src\cr_base\value_iterators.h" />
     <ClInclude Include="..\..\..\src\cr_base\version.h" />
+    <ClInclude Include="..\..\..\src\cr_base\version_info\file_version_info.h" />
+    <ClInclude Include="..\..\..\src\cr_base\version_info\file_version_info_apple.h" />
+    <ClInclude Include="..\..\..\src\cr_base\version_info\file_version_info_win.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\at_exit.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\byte_size.cc" />
     <ClCompile Include="..\..\..\src\cr_base\command_line.cc" />
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc" />
     <ClCompile Include="..\..\..\src\cr_base\debug\immediate_crash.cc" />
@@ -327,18 +348,28 @@
     <ClCompile Include="..\..\..\src\cr_base\location.cc" />
     <ClCompile Include="..\..\..\src\cr_base\logging\logging.cc" />
     <ClCompile Include="..\..\..\src\cr_base\logging\logging_strerror.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\main.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\ptr_util.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\ref_counted.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\weak_ptr.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\com\scoped_variant.cc" />
     <ClCompile Include="..\..\..\src\cr_base\platform\win\registry.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\resource_util.cc" />
     <ClCompile Include="..\..\..\src\cr_base\platform\win\scoped_handle.cc" />
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\internal_linux.cc" />
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_linux.cc" />
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_apple.cc" />
-    <ClCompile Include="..\..\..\src\cr_base\process\posix\process_handle_posix.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\scoped_process_information.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\startup_information.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\windows_version.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\platform\win\win_util.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\process\kill.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\process\launch.cc" />
     <ClCompile Include="..\..\..\src\cr_base\process\process_handle.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\process\process_iterator.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\process\win\kill_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\process\win\launch_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\process\win\process_handle_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\process\win\process_iterator_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\process\win\process_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\random\guid.cc" />
     <ClCompile Include="..\..\..\src\cr_base\random\rand_util.cc" />
@@ -387,6 +418,7 @@
     <ClCompile Include="..\..\..\src\cr_base\values.cc" />
     <ClCompile Include="..\..\..\src\cr_base\value_iterators.cc" />
     <ClCompile Include="..\..\..\src\cr_base\version.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\version_info\file_version_info_win.cc" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\src\cr_base\third_party\double_conversion\LICENSE" />
@@ -394,6 +426,7 @@
     <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE" />
     <None Include="..\..\..\src\cr_base\third_party\icu\README.chromium" />
     <None Include="..\..\..\src\cr_base\third_party\nspr\LICENSE" />
+    <None Include="..\..\..\src\cr_base\version_info\file_version_info_apple.mm" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\..\..\src\cr_base\CMakeLists.txt" />

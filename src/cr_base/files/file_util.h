@@ -1,6 +1,7 @@
 // Copyright (c) 2012 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// * VERSION: 91.0.4472.169
 
 // This file contains utility functions for dealing with the local
 // filesystem.
@@ -31,6 +32,13 @@
 
 #if defined(MINI_CHROMIUM_OS_WIN)
 #include "cr_base/platform/win/windows_types.h"
+
+#undef RemoveDirectory
+#undef CreateDirectory
+#undef DeleteFile
+#undef CopyFile
+#undef ReplaceFile
+
 #elif defined(MINI_CHROMIUM_OS_POSIX)
 ///#include "ce_base/file_descriptor_posix.h"
 #include "cr_base/platform/posix/eintr_wrapper.h"

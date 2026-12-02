@@ -1,6 +1,7 @@
 // Copyright 2014 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// * VERSION: 91.0.4472.169
 
 #ifndef MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_TYPEREF_H_
 #define MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_TYPEREF_H_

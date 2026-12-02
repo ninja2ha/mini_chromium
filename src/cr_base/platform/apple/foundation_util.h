@@ -1,32 +1,141 @@
 // Copyright (c) 2012 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// * VERSION: 91.0.4472.169
 
-#ifndef MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_FOUNDATION_UTIL_H_
-#define MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_FOUNDATION_UTIL_H_
+#ifndef MINI_CHROMIUM_SRC_CRBASE_APPLE_FOUNDATION_UTIL_H_
+#define MINI_CHROMIUM_SRC_CRBASE_APPLE_FOUNDATION_UTIL_H_
 
+#include <AvailabilityMacros.h>
 #include <CoreFoundation/CoreFoundation.h>
+
+#include <string>
+#include <vector>
 
 #include "cr_base/base_export.h"
 #include "cr_base/logging/logging.h"
-
+#include "cr_base/platform/apple/scoped_cftyperef.h"
+#include "cr_base/compiler_specific.h"
+#include "cr_base/compiler_platform.h"
 
 #if defined(__OBJC__)
 #import <Foundation/Foundation.h>
-#endif
-
-#if !defined(__OBJC__)
-#define OBJC_CPP_CLASS_DECL(x) class x;
+@class NSFont;
+@class UIFont;
 #else  // __OBJC__
-#define OBJC_CPP_CLASS_DECL(x)
+#include <CoreFoundation/CoreFoundation.h>
+class NSBundle;
+class NSFont;
+class NSString;
+class UIFont;
 #endif  // __OBJC__
 
+#if defined(OS_IOS)
+#include <CoreText/CoreText.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
+
+// Adapted from NSPathUtilities.h and NSObjCRuntime.h.
+#if __LP64__ || NS_BUILD_32_LIKE_64
+enum NSSearchPathDirectory : unsigned long;
+typedef unsigned long NSSearchPathDomainMask;
+#else
+enum NSSearchPathDirectory : unsigned int;
+typedef unsigned int NSSearchPathDomainMask;
+#endif
+
+typedef struct CF_BRIDGED_TYPE(id) __SecCertificate* SecCertificateRef;
+typedef struct CF_BRIDGED_TYPE(id) __SecKey* SecKeyRef;
+typedef struct CF_BRIDGED_TYPE(id) __SecPolicy* SecPolicyRef;
+
 namespace cr {
+
 class FilePath;
 
 namespace apple {
 
-  
+// Returns true if the application is running from a bundle
+CRBASE_EXPORT bool AmIBundled();
+CRBASE_EXPORT void SetOverrideAmIBundled(bool value);
+
+// Returns true if this process is marked as a "Background only process".
+CRBASE_EXPORT bool IsBackgroundOnlyProcess();
+
+// Returns the path to a resource within the framework bundle.
+CRBASE_EXPORT FilePath PathForFrameworkBundleResource(CFStringRef resourceName);
+
+// Returns the creator code associated with the CFBundleRef at bundle.
+OSType CreatorCodeForCFBundleRef(CFBundleRef bundle);
+
+// Returns the creator code associated with this application, by calling
+// CreatorCodeForCFBundleRef for the application's main bundle.  If this
+// information cannot be determined, returns kUnknownType ('????').  This
+// does not respect the override app bundle because it's based on CFBundle
+// instead of NSBundle, and because callers probably don't want the override
+// app bundle's creator code anyway.
+CRBASE_EXPORT OSType CreatorCodeForApplication();
+
+// Searches for directories for the given key in only the given |domain_mask|.
+// If found, fills result (which must always be non-NULL) with the
+// first found directory and returns true.  Otherwise, returns false.
+CRBASE_EXPORT bool GetSearchPathDirectory(NSSearchPathDirectory directory,
+                                          NSSearchPathDomainMask domain_mask,
+                                          FilePath* result);
+
+// Searches for directories for the given key in only the local domain.
+// If found, fills result (which must always be non-NULL) with the
+// first found directory and returns true.  Otherwise, returns false.
+CRBASE_EXPORT bool GetLocalDirectory(NSSearchPathDirectory directory,
+                                     FilePath* result);
+
+// Searches for directories for the given key in only the user domain.
+// If found, fills result (which must always be non-NULL) with the
+// first found directory and returns true.  Otherwise, returns false.
+CRBASE_EXPORT bool GetUserDirectory(NSSearchPathDirectory directory,
+                                    FilePath* result);
+
+// Returns the ~/Library directory.
+CRBASE_EXPORT FilePath GetUserLibraryPath();
+
+// Takes a path to an (executable) binary and tries to provide the path to an
+// application bundle containing it. It takes the outermost bundle that it can
+// find (so for "/Foo/Bar.app/.../Baz.app/..." it produces "/Foo/Bar.app").
+//   |exec_name| - path to the binary
+//   returns - path to the application bundle, or empty on error
+CRBASE_EXPORT FilePath GetAppBundlePath(const FilePath& exec_name);
+
+#define TYPE_NAME_FOR_CF_TYPE_DECL(TypeCF) \
+  CRBASE_EXPORT std::string TypeNameForCFType(TypeCF##Ref)
+
+TYPE_NAME_FOR_CF_TYPE_DECL(CFArray);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFBag);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFBoolean);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFData);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFDate);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFDictionary);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFNull);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFNumber);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFSet);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFString);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFURL);
+TYPE_NAME_FOR_CF_TYPE_DECL(CFUUID);
+
+TYPE_NAME_FOR_CF_TYPE_DECL(CGColor);
+
+TYPE_NAME_FOR_CF_TYPE_DECL(CTFont);
+TYPE_NAME_FOR_CF_TYPE_DECL(CTRun);
+
+TYPE_NAME_FOR_CF_TYPE_DECL(SecCertificate);
+TYPE_NAME_FOR_CF_TYPE_DECL(SecKey);
+TYPE_NAME_FOR_CF_TYPE_DECL(SecPolicy);
+
+#undef TYPE_NAME_FOR_CF_TYPE_DECL
+
+// Retain/release calls for memory management in C++.
+CRBASE_EXPORT void NSObjectRetain(void* obj);
+CRBASE_EXPORT void NSObjectRelease(void* obj);
+
 // Returns the base bundle ID, which can be set by SetBaseBundleID but
 // defaults to a reasonable string. This never returns NULL. BaseBundleID
 // returns a pointer to static storage that must not be freed.
@@ -36,6 +145,137 @@ CRBASE_EXPORT const char* BaseBundleID();
 // make its own copy of new_base_bundle_id.
 CRBASE_EXPORT void SetBaseBundleID(const char* new_base_bundle_id);
 
+}  // namespace apple
+}  // namespace cr
+
+#if !defined(__OBJC__)
+#define OBJC_CPP_CLASS_DECL(x) class x;
+#else  // __OBJC__
+#define OBJC_CPP_CLASS_DECL(x)
+#endif  // __OBJC__
+
+// Convert toll-free bridged CFTypes to NSTypes and vice-versa. This does not
+// autorelease |cf_val|. This is useful for the case where there is a CFType in
+// a call that expects an NSType and the compiler is complaining about const
+// casting problems.
+// The calls are used like this:
+// NSString *foo = CFToNSCast(CFSTR("Hello"));
+// CFStringRef foo2 = NSToCFCast(@"Hello");
+// The macro magic below is to enforce safe casting. It could possibly have
+// been done using template function specialization, but template function
+// specialization doesn't always work intuitively,
+// (http://www.gotw.ca/publications/mill17.htm) so the trusty combination
+// of macros and function overloading is used instead.
+
+#define CF_TO_NS_CAST_DECL(TypeCF, TypeNS) \
+OBJC_CPP_CLASS_DECL(TypeNS) \
+\
+namespace cr { \
+namespace apple { \
+CRBASE_EXPORT TypeNS* CFToNSCast(TypeCF##Ref cf_val); \
+CRBASE_EXPORT TypeCF##Ref NSToCFCast(TypeNS* ns_val); \
+} \
+}
+
+#define CF_TO_NS_MUTABLE_CAST_DECL(name) \
+CF_TO_NS_CAST_DECL(CF##name, NS##name) \
+OBJC_CPP_CLASS_DECL(NSMutable##name) \
+\
+namespace cr { \
+namespace apple { \
+CRBASE_EXPORT NSMutable##name* CFToNSCast(CFMutable##name##Ref cf_val); \
+CRBASE_EXPORT CFMutable##name##Ref NSToCFCast(NSMutable##name* ns_val); \
+} \
+}
+
+// List of toll-free bridged types taken from:
+// http://www.cocoadev.com/index.pl?TollFreeBridged
+
+CF_TO_NS_MUTABLE_CAST_DECL(Array)
+CF_TO_NS_MUTABLE_CAST_DECL(AttributedString)
+CF_TO_NS_CAST_DECL(CFCalendar, NSCalendar)
+CF_TO_NS_MUTABLE_CAST_DECL(CharacterSet)
+CF_TO_NS_MUTABLE_CAST_DECL(Data)
+CF_TO_NS_CAST_DECL(CFDate, NSDate)
+CF_TO_NS_MUTABLE_CAST_DECL(Dictionary)
+CF_TO_NS_CAST_DECL(CFError, NSError)
+CF_TO_NS_CAST_DECL(CFLocale, NSLocale)
+CF_TO_NS_CAST_DECL(CFNumber, NSNumber)
+CF_TO_NS_CAST_DECL(CFRunLoopTimer, NSTimer)
+CF_TO_NS_CAST_DECL(CFTimeZone, NSTimeZone)
+CF_TO_NS_MUTABLE_CAST_DECL(Set)
+CF_TO_NS_CAST_DECL(CFReadStream, NSInputStream)
+CF_TO_NS_CAST_DECL(CFWriteStream, NSOutputStream)
+CF_TO_NS_MUTABLE_CAST_DECL(String)
+CF_TO_NS_CAST_DECL(CFURL, NSURL)
+
+#if defined(MINI_CHROMIUM_OS_IOS)
+CF_TO_NS_CAST_DECL(CTFont, UIFont)
+#else
+CF_TO_NS_CAST_DECL(CTFont, NSFont)
+#endif
+
+#undef CF_TO_NS_CAST_DECL
+#undef CF_TO_NS_MUTABLE_CAST_DECL
+#undef OBJC_CPP_CLASS_DECL
+
+namespace cr {
+namespace apple {
+
+// CFCast<>() and CFCastStrict<>() cast a basic CFTypeRef to a more
+// specific CoreFoundation type. The compatibility of the passed
+// object is found by comparing its opaque type against the
+// requested type identifier. If the supplied object is not
+// compatible with the requested return type, CFCast<>() returns
+// NULL and CFCastStrict<>() will DCHECK. Providing a NULL pointer
+// to either variant results in NULL being returned without
+// triggering any CR_DCHECK.
+//
+// Example usage:
+// CFNumberRef some_number = base::mac::CFCast<CFNumberRef>(
+//     CFArrayGetValueAtIndex(array, index));
+//
+// CFTypeRef hello = CFSTR("hello world");
+// CFStringRef some_string = base::mac::CFCastStrict<CFStringRef>(hello);
+
+template<typename T>
+T CFCast(const CFTypeRef& cf_val);
+
+template<typename T>
+T CFCastStrict(const CFTypeRef& cf_val);
+
+#define CF_CAST_DECL(TypeCF)                                              \
+  template <>                                                             \
+  CRBASE_EXPORT TypeCF##Ref CFCast<TypeCF##Ref>(const CFTypeRef& cf_val); \
+                                                                          \
+  template <>                                                             \
+  CRBASE_EXPORT TypeCF##Ref CFCastStrict<TypeCF##Ref>(const CFTypeRef& cf_val)
+
+CF_CAST_DECL(CFArray);
+CF_CAST_DECL(CFBag);
+CF_CAST_DECL(CFBoolean);
+CF_CAST_DECL(CFData);
+CF_CAST_DECL(CFDate);
+CF_CAST_DECL(CFDictionary);
+CF_CAST_DECL(CFNull);
+CF_CAST_DECL(CFNumber);
+CF_CAST_DECL(CFSet);
+CF_CAST_DECL(CFString);
+CF_CAST_DECL(CFURL);
+CF_CAST_DECL(CFUUID);
+
+CF_CAST_DECL(CGColor);
+
+CF_CAST_DECL(CTFont);
+CF_CAST_DECL(CTFontDescriptor);
+CF_CAST_DECL(CTRun);
+
+CF_CAST_DECL(SecCertificate);
+CF_CAST_DECL(SecKey);
+CF_CAST_DECL(SecPolicy);
+
+#undef CF_CAST_DECL
+
 #if defined(__OBJC__)
 
 // ObjCCast<>() and ObjCCastStrict<>() cast a basic id to a more
@@ -43,8 +283,8 @@ CRBASE_EXPORT void SetBaseBundleID(const char* new_base_bundle_id);
 // object is found by checking if it's a kind of the requested type
 // identifier. If the supplied object is not compatible with the
 // requested return type, ObjCCast<>() returns nil and
-// ObjCCastStrict<>() will CR_DCHECK. Providing a nil pointer to either
-// variant results in nil being returned without triggering any CR_DCHECK.
+// ObjCCastStrict<>() will DCHECK. Providing a nil pointer to either
+// variant results in nil being returned without triggering any DCHECK.
 //
 // The strict variant is useful when retrieving a value from a
 // collection which only has values of a specific type, e.g. an
@@ -55,7 +295,7 @@ CRBASE_EXPORT void SetBaseBundleID(const char* new_base_bundle_id);
 // from it are of the expected types, but not crash if they're not.
 //
 // Example usage:
-// NSString* version = cr::apple::ObjCCast<NSString>(
+// NSString* version = base::mac::ObjCCast<NSString>(
 //     [bundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"]);
 //
 // NSString* str = base::mac::ObjCCastStrict<NSString>(
@@ -71,14 +311,33 @@ T* ObjCCast(id objc_val) {
 template<typename T>
 T* ObjCCastStrict(id objc_val) {
   T* rv = ObjCCast<T>(objc_val);
-  CR_DCHECK(objc_val == nil || rv);
+  DCHECK(objc_val == nil || rv);
   return rv;
 }
 
 #endif  // defined(__OBJC__)
 
+// Helper function for GetValueFromDictionary to create the error message
+// that appears when a type mismatch is encountered.
+CRBASE_EXPORT std::string GetValueFromDictionaryErrorMessage(
+    CFStringRef key, const std::string& expected_type, CFTypeRef value);
 
-#if defined(__OBJC__)
+// Utility function to pull out a value from a dictionary, check its type, and
+// return it. Returns NULL if the key is not present or of the wrong type.
+template<typename T>
+T GetValueFromDictionary(CFDictionaryRef dict, CFStringRef key) {
+  CFTypeRef value = CFDictionaryGetValue(dict, key);
+  T value_specific = CFCast<T>(value);
+
+  if (value && !value_specific) {
+    std::string expected_type = TypeNameForCFType(value_specific);
+    CR_DLOG(Warning) << GetValueFromDictionaryErrorMessage(key,
+                                                           expected_type,
+                                                           value);
+  }
+
+  return value_specific;
+}
 
 // Converts |path| to an autoreleased NSURL. Returns nil if |path| is empty.
 CRBASE_EXPORT NSURL* FilePathToNSURL(const FilePath& path);
@@ -89,13 +348,45 @@ CRBASE_EXPORT NSString* FilePathToNSString(const FilePath& path);
 // Converts |str| to a FilePath. Returns an empty path if |str| is nil.
 CRBASE_EXPORT FilePath NSStringToFilePath(NSString* str);
 
-// Converts |url| to a FilePath. Returns an empty path if |url| is nil or if
-// |url| is not of scheme "file".
-CRBASE_EXPORT FilePath NSURLToFilePath(NSURL* url);
+// Converts a non-null |path| to a CFURLRef. |path| must not be empty.
+//
+// This function only uses manually-owned resources, so it does not depend on an
+// NSAutoreleasePool being set up on the current thread.
+CRBASE_EXPORT ScopedCFTypeRef<CFURLRef> FilePathToCFURL(
+    const FilePath& path);
 
-#endif  // __OBJC__
+#if defined(__OBJC__)
+// Converts |range| to an NSRange, returning the new range in |range_out|.
+// Returns true if conversion was successful, false if the values of |range|
+// could not be converted to NSUIntegers.
+CRBASE_EXPORT bool CFRangeToNSRange(CFRange range,
+                                    NSRange* range_out) CR_WARN_UNUSED_RESULT;
+#endif  // defined(__OBJC__)
 
-}  // namespace apple 
+}  // namespace apple
 }  // namespace cr
+
+// Stream operations for CFTypes. They can be used with NSTypes as well
+// by using the NSToCFCast methods above.
+// e.g. LOG(INFO) << base::mac::NSToCFCast(@"foo");
+// Operator << can not be overloaded for ObjectiveC types as the compiler
+// can not distinguish between overloads for id with overloads for void*.
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o,
+                                              const CFErrorRef err);
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o,
+                                              const CFStringRef str);
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, CFRange);
+
+#if defined(__OBJC__)
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, id);
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, NSRange);
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, SEL);
+
+#if !defined(MINI_CHROMIUM_OS_IOS)
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, NSPoint);
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, NSRect);
+CRBASE_EXPORT extern std::ostream& operator<<(std::ostream& o, NSSize);
+#endif
+#endif
 
 #endif  // MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_FOUNDATION_UTIL_H_
