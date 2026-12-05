@@ -5,7 +5,7 @@
 #ifndef MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_NSAUTORELEASE_POOL_H_
 #define MINI_CHROMIUM_SRC_CRBASE_PLATFORM_APPLE_SCOPED_NSAUTORELEASE_POOL_H_
 
-#include "cr_event/event_export.h"
+#include "cr_base/base_export.h"
 
 #if defined(__OBJC__)
 @class NSAutoreleasePool;
@@ -23,7 +23,7 @@ namespace apple {
 //
 // Use only in C++ code; use @autoreleasepool in Obj-C(++) code.
 
-class CREVENT_EXPORT ScopedNSAutoreleasePool {
+class CRBASE_EXPORT ScopedNSAutoreleasePool {
  public:
   ScopedNSAutoreleasePool(const ScopedNSAutoreleasePool&) = delete;
   ScopedNSAutoreleasePool& operator=(const ScopedNSAutoreleasePool&) = delete;
