@@ -932,7 +932,8 @@ int GetMaximumPathComponentLength(const FilePath& path) {
 
   wchar_t volume_path[MAX_PATH];
   if (!GetVolumePathNameW(path.NormalizePathSeparators().value().c_str(),
-                          volume_path, size(volume_path))) {
+                          volume_path, 
+                          static_cast<DWORD>(cr::size(volume_path)))) {
     return -1;
   }
 

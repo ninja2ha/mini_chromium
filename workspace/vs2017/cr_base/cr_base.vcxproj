@@ -27,30 +27,30 @@
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
-    <CharacterSet>MultiByte</CharacterSet>
+    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>MultiByte</CharacterSet>
+    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
-    <CharacterSet>MultiByte</CharacterSet>
+    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v141_xp</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>MultiByte</CharacterSet>
+    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -177,6 +177,10 @@
     <ClInclude Include="..\..\..\src\cr_base\auto_reset.h" />
     <ClInclude Include="..\..\..\src\cr_base\base_export.h" />
     <ClInclude Include="..\..\..\src\cr_base\bit_cast.h" />
+    <ClInclude Include="..\..\..\src\cr_base\buffer\byte_buffer.h" />
+    <ClInclude Include="..\..\..\src\cr_base\buffer\internal\buffer.h" />
+    <ClInclude Include="..\..\..\src\cr_base\buffer\pickle.h" />
+    <ClInclude Include="..\..\..\src\cr_base\byte_order.h" />
     <ClInclude Include="..\..\..\src\cr_base\byte_size.h" />
     <ClInclude Include="..\..\..\src\cr_base\command_line.h" />
     <ClInclude Include="..\..\..\src\cr_base\compiler_platform.h" />
@@ -238,8 +242,10 @@
     <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_arm_impl.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_clang_gcc_impl.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\internal\safe_math_shared_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\ranges.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\safe_conversions.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\safe_math.h" />
+    <ClInclude Include="..\..\..\src\cr_base\platform\apple\mac_util.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_comptr.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_com_initializer.h" />
@@ -312,6 +318,7 @@
     <ClInclude Include="..\..\..\src\cr_base\threading\thread_local_internal.h" />
     <ClInclude Include="..\..\..\src\cr_base\threading\thread_local_storage.h" />
     <ClInclude Include="..\..\..\src\cr_base\threading\thread_restrictions.h" />
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_tick.h" />
     <ClInclude Include="..\..\..\src\cr_base\time\elapsed_timer.h" />
     <ClInclude Include="..\..\..\src\cr_base\time\time.h" />
     <ClInclude Include="..\..\..\src\cr_base\util\scoped_clear_last_error.h" />
@@ -325,6 +332,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\at_exit.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\buffer\byte_buffer.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\buffer\pickle.cc" />
     <ClCompile Include="..\..\..\src\cr_base\byte_size.cc" />
     <ClCompile Include="..\..\..\src\cr_base\command_line.cc" />
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc" />
@@ -348,7 +357,6 @@
     <ClCompile Include="..\..\..\src\cr_base\location.cc" />
     <ClCompile Include="..\..\..\src\cr_base\logging\logging.cc" />
     <ClCompile Include="..\..\..\src\cr_base\logging\logging_strerror.cc" />
-    <ClCompile Include="..\..\..\src\cr_base\main.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\ptr_util.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\ref_counted.cc" />
@@ -409,8 +417,10 @@
     <ClCompile Include="..\..\..\src\cr_base\threading\thread_id_name_manager.cc" />
     <ClCompile Include="..\..\..\src\cr_base\threading\thread_local_storage.cc" />
     <ClCompile Include="..\..\..\src\cr_base\threading\thread_restrictions.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_tick.cc" />
     <ClCompile Include="..\..\..\src\cr_base\threading\win\platform_thread_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\threading\win\thread_local_storage_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\threading\win\thread_tick_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\time\elapsed_timer.cc" />
     <ClCompile Include="..\..\..\src\cr_base\time\time.cc" />
     <ClCompile Include="..\..\..\src\cr_base\time\win\time_win.cc" />
@@ -421,6 +431,7 @@
     <ClCompile Include="..\..\..\src\cr_base\version_info\file_version_info_win.cc" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\..\..\src\cr_base\platform\apple\mac_util.mm" />
     <None Include="..\..\..\src\cr_base\third_party\double_conversion\LICENSE" />
     <None Include="..\..\..\src\cr_base\third_party\double_conversion\README.chromium" />
     <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE" />

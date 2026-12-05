@@ -209,18 +209,23 @@ bool CreateThreadInternal(size_t stack_size,
 
 namespace internal {
 
+typedef BOOL(WINAPI* FnGetThreadInformation)(HANDLE, DWORD, LPVOID, DWORD);
+typedef struct _CR_MEMORY_PRIORITY_INFORMATION {
+  ULONG MemoryPriority;
+} CR_MEMORY_PRIORITY_INFORMATION, *PCR_MEMORY_PRIORITY_INFORMATION;
+
 void AssertMemoryPriority(HANDLE thread, int memory_priority) {
 #if CR_DCHECK_IS_ON()
   static const auto get_thread_information_fn =
-      reinterpret_cast<decltype(&::GetThreadInformation)>(::GetProcAddress(
-          ::GetModuleHandle(L"Kernel32.dll"), "GetThreadInformation"));
+      reinterpret_cast<FnGetThreadInformation>(::GetProcAddress(
+          ::GetModuleHandleW(L"Kernel32.dll"), "GetThreadInformation"));
 
   if (!get_thread_information_fn) {
     return;
   }
 
-  MEMORY_PRIORITY_INFORMATION memory_priority_information = {};
-  CR_DCHECK(get_thread_information_fn(thread, ::ThreadMemoryPriority,
+  CR_MEMORY_PRIORITY_INFORMATION memory_priority_information = {};
+  CR_DCHECK(get_thread_information_fn(thread, 0,  // ThreadMemoryPriority
                                       &memory_priority_information,
                                       sizeof(memory_priority_information)));
 
@@ -302,12 +307,12 @@ void Join(PlatformThreadHandle thread_handle) {
   // sure this assumption is valid.
   CR_CHECK(WAIT_OBJECT_0 ==
            WaitForSingleObject(thread_handle.platform_handle(), INFINITE));
-  CloseHandle(thread_handle.platform_handle());
+  ::CloseHandle(thread_handle.platform_handle());
 }
 
 // static
 void Detach(PlatformThreadHandle thread_handle) {
-  CloseHandle(thread_handle.platform_handle());
+  ::CloseHandle(thread_handle.platform_handle());
 }
 
 // static
@@ -316,7 +321,7 @@ bool CanIncreaseThreadPriority(ThreadPriority priority) {
 }
 
 // static
-void SetCurrentThreadPriorityImpl(ThreadPriority priority) {
+void SetCurrentThreadPriority(ThreadPriority priority) {
   PlatformThreadHandle::Handle thread_handle =
       PlatformThread::CurrentHandle().platform_handle();
 

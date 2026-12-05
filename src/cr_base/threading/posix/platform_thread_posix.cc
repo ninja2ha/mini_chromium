@@ -200,7 +200,7 @@ bool CanIncreaseThreadPriority(ThreadPriority priority) {
 }
 
 // static
-void SetCurrentThreadPriorityImpl(ThreadPriority priority) {
+void SetCurrentThreadPriority(ThreadPriority priority) {
   if (internal::SetCurrentThreadPriorityForPlatform(priority))
     return;
 

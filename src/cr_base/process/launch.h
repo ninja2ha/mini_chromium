@@ -142,6 +142,10 @@ struct CRBASE_EXPORT LaunchOptions {
   HANDLE stdout_handle = nullptr;
   HANDLE stderr_handle = nullptr;
 
+  // If non-null, specifies the parent process. the handle requires 
+  // PROCESS_CREATE_PROCESS permission.
+  HANDLE parent_process = nullptr;
+
   // If set to true, ensures that the child process is launched with the
   // CREATE_BREAKAWAY_FROM_JOB flag which allows it to breakout of the parent
   // job if any.

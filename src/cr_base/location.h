@@ -1,6 +1,7 @@
 // Copyright (c) 2012 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// * VERSION: 91.0.4472.169
 
 #ifndef MINI_CHROMIUM_SRC_CRBASE_LOCATION_H_
 #define MINI_CHROMIUM_SRC_CRBASE_LOCATION_H_
@@ -87,7 +88,7 @@ CRBASE_EXPORT const void* GetProgramCounter();
 
 #if defined(NDEBUG) 
 #define CR_FROM_HERE \
-  ::cr::Location::CreateFromHere(nullptr, nullptr, -1)
+  ::cr::Location::Empty()
 #else
 #define CR_FROM_HERE \
   ::cr::Location::CreateFromHere(__FUNCTION__, __FILE__, __LINE__)

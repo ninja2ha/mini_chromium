@@ -13,8 +13,8 @@
 #include <stdint.h>
 #include <unistd.h>
 
-///#include "base/files/dir_reader_posix.h"
 #include "cr_base/files/file_path.h"
+#include "cr_base/files/posix/dir_reader_posix.h"
 #include "cr_base/process/process_handle.h"
 #include "cr_base/strings/string_number_conversions.h"
 #include "cr_base/threading/platform_thread.h"

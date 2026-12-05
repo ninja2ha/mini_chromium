@@ -173,8 +173,8 @@ Process::WaitExitStatus Process::WaitForExitOrEvent(
     const win::ScopedHandle& stop_event_handle,
     int* exit_code) const {
   HANDLE events[] = {Handle(), stop_event_handle.Get()};
-  DWORD wait_result =
-      ::WaitForMultipleObjects(cr::size(events), events, FALSE, INFINITE);
+  DWORD wait_result = ::WaitForMultipleObjects(
+      static_cast<DWORD>(cr::size(events)), events, FALSE, INFINITE);
 
   if (wait_result == WAIT_OBJECT_0) {
     DWORD temp_code;  // Don't clobber out-parameters in case of failure.

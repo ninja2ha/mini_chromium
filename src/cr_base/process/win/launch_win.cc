@@ -259,6 +259,16 @@ Process LaunchProcess(const CommandLine::StringType& cmdline,
     }
   }
 
+  // Set PROC_THREAD_ATTRIBUTE_PARENT_PROCESS
+  if (!options.parent_process &&
+      win::GetVersion() >= win::Version::VISTA) {
+    if (!startup_info_wrapper.UpdateProcThreadAttribute(
+            PROC_THREAD_ATTRIBUTE_PARENT_PROCESS, 
+            const_cast<HANDLE*>(&options.parent_process), 
+            sizeof(HANDLE)))
+     return Process();
+  }
+
   // Set PROC_THREAD_ATTRIBUTE_HANDLE_LIST.
   bool inherit_handles = options.inherit_mode == LaunchOptions::Inherit::kAll;
   if (!options.handles_to_inherit.empty()) {

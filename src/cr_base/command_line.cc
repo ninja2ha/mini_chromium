@@ -270,7 +270,6 @@ bool CommandLine::Init(int argc, const char* const* argv) {
 #else
 #error Unsupported platform
 #endif
-
   return true;
 }
 

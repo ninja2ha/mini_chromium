@@ -11,6 +11,7 @@ set(CRBASE_SOURCES
   ${CRBASE_SOURCE_DIR}/auto_reset.h
   ${CRBASE_SOURCE_DIR}/base_export.h
   ${CRBASE_SOURCE_DIR}/bit_cast.h
+  ${CRBASE_SOURCE_DIR}/byte_order.h
   ${CRBASE_SOURCE_DIR}/byte_size.cc
   ${CRBASE_SOURCE_DIR}/byte_size.h
   ${CRBASE_SOURCE_DIR}/command_line.cc
@@ -39,6 +40,23 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/atomic/atomicops_internals_portable.h
 )
 source_group("atomic" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# buffer
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/buffer/byte_buffer.cc
+  ${CRBASE_SOURCE_DIR}/buffer/byte_buffer.h
+  ${CRBASE_SOURCE_DIR}/buffer/pickle.cc
+  ${CRBASE_SOURCE_DIR}/buffer/pickle.h
+)
+source_group("buffer" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# buffer\\internal
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/buffer/internal/buffer.h
+)
+source_group("buffer\\internal" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 # containers
@@ -106,6 +124,9 @@ if(MINI_CHROMIUM_OS_WIN)
 # files\\posix
 elseif(MINI_CHROMIUM_OS_POSIX)
   set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/files/posix/dir_reader_fallback.h
+    ${CRBASE_SOURCE_DIR}/files/posix/dir_reader_linux.h
+    ${CRBASE_SOURCE_DIR}/files/posix/dir_reader_posix.h
     ${CRBASE_SOURCE_DIR}/files/posix/file_enumerator_posix.cc
     ${CRBASE_SOURCE_DIR}/files/posix/file_posix.cc
     ${CRBASE_SOURCE_DIR}/files/posix/file_util_posix.cc
@@ -237,6 +258,7 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/numerics/bits.h
   ${CRBASE_SOURCE_DIR}/numerics/checked_math.h
   ${CRBASE_SOURCE_DIR}/numerics/clamped_math.h
+  ${CRBASE_SOURCE_DIR}/numerics/ranges.h
   ${CRBASE_SOURCE_DIR}/numerics/safe_conversions.h
   ${CRBASE_SOURCE_DIR}/numerics/safe_math.h
 )
@@ -296,6 +318,8 @@ elseif(MINI_CHROMIUM_OS_APPLE)
     ${CRBASE_SOURCE_DIR}/platform/apple/dispatch_source_mach.h
     ${CRBASE_SOURCE_DIR}/platform/apple/foundation_util.h
     ${CRBASE_SOURCE_DIR}/platform/apple/foundation_util.mm
+    ${CRBASE_SOURCE_DIR}/platform/apple/mac_util.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/mac_util.mm
     ${CRBASE_SOURCE_DIR}/platform/apple/mach_port_rendezvous.cc
     ${CRBASE_SOURCE_DIR}/platform/apple/mach_port_rendezvous.h
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_cftyperef.h
@@ -303,6 +327,8 @@ elseif(MINI_CHROMIUM_OS_APPLE)
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_msg_destroy.h
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.cc
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_mach_port.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_nsautorelease_pool.h
+    ${CRBASE_SOURCE_DIR}/platform/apple/scoped_nsautorelease_pool.mm
     ${CRBASE_SOURCE_DIR}/platform/apple/scoped_typeref.h
   )
 source_group("platform\\apple" FILES ${CRBASE_GROUP_SOURCES})
@@ -544,7 +570,9 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 # threading\\win
 if (MINI_CHROMIUM_OS_WIN)
   set(CRBASE_GROUP_SOURCES
+    ${CRBASE_SOURCE_DIR}/threading/win/platform_thread_win.cc
     ${CRBASE_SOURCE_DIR}/threading/win/thread_local_storage_win.cc
+    ${CRBASE_SOURCE_DIR}/threading/win/thread_tick_win.cc
   )
   source_group("threading\\win" FILES ${CRBASE_GROUP_SOURCES})
   list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
@@ -561,11 +589,13 @@ if (MINI_CHROMIUM_OS_POSIX)
 
   if (MINI_CHROMIUM_OS_APPLE)
     set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
-      ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_mac.mm
+      ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_apple.mm
+      ${CRBASE_SOURCE_DIR}/threading/posix/thread_tick_apple.mm
 	)
   elseif(MINI_CHROMIUM_OS_LINUX)
     set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
       ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_linux.cc
+      ${CRBASE_SOURCE_DIR}/threading/posix/thread_tick_posix.cc
 	)
   endif()
 

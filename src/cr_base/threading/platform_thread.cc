@@ -59,9 +59,5 @@ void Sleep(cr::TimeDelta duration) {
 #endif  // defined(MINI_CHORMIUM_OS_WIN)
 }
 
-void SetCurrentThreadPriority(ThreadPriority priority) {
-  SetCurrentThreadPriorityImpl(priority);
-}
-
 }  // namespace PlatformThread
 }  // namespace cr

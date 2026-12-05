@@ -5,12 +5,30 @@ VisualStudioVersion = 15.0.36617.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_base", "cr_base\cr_base.vcxproj", "{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CMake", "CMake", "{8456B39B-B005-4646-8FD3-64AC026E216E}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "cmake", "cmake", "{8456B39B-B005-4646-8FD3-64AC026E216E}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\CMakeLists.txt = ..\..\CMakeLists.txt
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_wincore", "cr_wincore\cr_wincore.vcxproj", "{1DB46AC9-4C53-4384-A434-A5D7B6D50824}"
+	ProjectSection(ProjectDependencies) = postProject
+		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_event", "cr_event\cr_event.vcxproj", "{A67FB548-AA4A-438A-BCD1-C3A412780C7E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{876EB250-90AE-4C02-B396-5A5C96821469}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "crbase_sample", "samples\crbase_sample\crbase_sample.vcxproj", "{930EF03A-D3C8-4FB6-AA46-93488BF45275}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "crevent_sample", "samples\crevent_sample\crevent_sample.vcxproj", "{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E} = {A67FB548-AA4A-438A-BCD1-C3A412780C7E}
+		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -36,9 +54,37 @@ Global
 		{1DB46AC9-4C53-4384-A434-A5D7B6D50824}.Release|x64.Build.0 = Release|x64
 		{1DB46AC9-4C53-4384-A434-A5D7B6D50824}.Release|x86.ActiveCfg = Release|Win32
 		{1DB46AC9-4C53-4384-A434-A5D7B6D50824}.Release|x86.Build.0 = Release|Win32
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Debug|x64.ActiveCfg = Debug|x64
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Debug|x64.Build.0 = Debug|x64
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Debug|x86.ActiveCfg = Debug|Win32
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Debug|x86.Build.0 = Debug|Win32
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Release|x64.ActiveCfg = Release|x64
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Release|x64.Build.0 = Release|x64
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Release|x86.ActiveCfg = Release|Win32
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E}.Release|x86.Build.0 = Release|Win32
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Debug|x64.ActiveCfg = Debug|x64
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Debug|x64.Build.0 = Debug|x64
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Debug|x86.ActiveCfg = Debug|Win32
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Debug|x86.Build.0 = Debug|Win32
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Release|x64.ActiveCfg = Release|x64
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Release|x64.Build.0 = Release|x64
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Release|x86.ActiveCfg = Release|Win32
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275}.Release|x86.Build.0 = Release|Win32
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Debug|x64.ActiveCfg = Debug|x64
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Debug|x64.Build.0 = Debug|x64
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Debug|x86.ActiveCfg = Debug|Win32
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Debug|x86.Build.0 = Debug|Win32
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Release|x64.ActiveCfg = Release|x64
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Release|x64.Build.0 = Release|x64
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Release|x86.ActiveCfg = Release|Win32
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{930EF03A-D3C8-4FB6-AA46-93488BF45275} = {876EB250-90AE-4C02-B396-5A5C96821469}
+		{C9827703-7EAB-4BD4-BBCA-7B02A6AA0A61} = {876EB250-90AE-4C02-B396-5A5C96821469}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2BB8C0BD-24D4-4182-80A8-4421E6EED0B0}

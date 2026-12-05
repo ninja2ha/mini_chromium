@@ -8,6 +8,7 @@
 
 #include <cstdint>
 #include <iosfwd>
+#include <type_traits>
 
 #include "cr_base/base_export.h"
 #include "cr_base/numerics/checked_math.h"
@@ -105,7 +106,7 @@ class ByteSizeBase {
 
   template <typename ResultType, 
             typename = std::enable_if_t<
-                std::is_base_of_v<ByteSizeBase, ResultType>> >
+                std::is_base_of<ByteSizeBase, ResultType>::value> >
   constexpr ResultType AddImpl(ByteSizeBase other) const {
     auto checked_bytes = AsChecked();
     checked_bytes += other.bytes_;
@@ -114,7 +115,7 @@ class ByteSizeBase {
   
   template <typename ResultType, 
             typename = std::enable_if_t<
-                std::is_base_of_v<ByteSizeBase, ResultType>> >
+                std::is_base_of<ByteSizeBase, ResultType>::value> >
   constexpr ResultType SubImpl(ByteSizeBase other) const {
     auto checked_bytes = AsChecked();
     checked_bytes -= other.bytes_;
@@ -124,7 +125,7 @@ class ByteSizeBase {
   template <typename ResultType, 
             typename T, 
             typename = std::enable_if_t<
-                std::is_base_of_v<ByteSizeBase, ResultType>> >
+                std::is_base_of<ByteSizeBase, ResultType>::value> >
   constexpr ResultType MulImpl(T value) const {
     auto checked_bytes = AsChecked();
     checked_bytes *= value;
@@ -134,7 +135,7 @@ class ByteSizeBase {
   template <typename ResultType, 
             typename T,
             typename = std::enable_if_t<
-                std::is_base_of_v<ByteSizeBase, ResultType>>>
+                std::is_base_of<ByteSizeBase, ResultType>::value>>
   constexpr ResultType DivImpl(T value) const {
     auto checked_bytes = AsChecked();
     checked_bytes /= value;
@@ -160,7 +161,8 @@ class CRBASE_EXPORT ByteSize : public internal::ByteSizeBase {
 
   // Constructs a ByteSize from an unsigned integer. CHECK's that the value is
   // in range.
-  template <typename T, typename = std::enable_if_t<std::is_unsigned_v<T>> >
+  template <typename T, 
+            typename = std::enable_if_t<std::is_unsigned<T>::value> >
   constexpr explicit ByteSize(T bytes)
       // The inherited constructor ensures `bytes` is also in range for int64_t.
       : ByteSizeBase(CheckedCast<uint64_t>(bytes)) {}
@@ -265,7 +267,7 @@ class CRBASE_EXPORT ByteSizeDelta : public internal::ByteSizeBase {
   constexpr ByteSizeDelta() = default;
 
   // Constructs a ByteSizeDelta from a signed integer.
-  template <typename T, typename = std::enable_if_t<std::is_signed_v<T>> >
+  template <typename T, typename = std::enable_if_t<std::is_signed<T>::value> >
   constexpr explicit ByteSizeDelta(T bytes) : ByteSizeBase(bytes) {}
 
   // Converts ByteSizeDelta to and from an unsigned ByteSize. Converting from a
@@ -393,152 +395,152 @@ class CRBASE_EXPORT ByteSizeDelta : public internal::ByteSizeBase {
 // explicit signed/ unsigned, rename KiBU to KiB.
 
 template <typename T, 
-          std::enable_if_t<std::is_unsigned_v<T>>* = nullptr>
+          std::enable_if_t<std::is_unsigned<T>::value>* = nullptr>
 constexpr ByteSize KiBU(T kib) {
   return ByteSize(kib) * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSize KiBU(T kib) {
   return ByteSize(CheckedCast<uint64_t>(kib * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_signed_v<T>>* = nullopt>
+          std::enable_if_t<std::is_signed<T>::value>* = nullptr>
 constexpr ByteSizeDelta KiBS(T kib) {
   return ByteSizeDelta(kib) * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSizeDelta KiBS(T kib) {
   return ByteSizeDelta(CheckedCast<int64_t>(kib * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_unsigned_v<T>>* = nullptr>
+          std::enable_if_t<std::is_unsigned<T>::value>* = nullptr>
 constexpr ByteSize MiBU(T mib) {
   return ByteSize(mib) * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSize MiBU(T mib) {
   return ByteSize(CheckedCast<uint64_t>(mib * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_signed_v<T>>* = nullptr>
+          std::enable_if_t<std::is_signed<T>::value>* = nullptr>
 constexpr ByteSizeDelta MiBS(T mib) {
   return ByteSizeDelta(mib) * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSizeDelta MiBS(T mib) {
   return ByteSizeDelta(CheckedCast<int64_t>(mib * 1024.0 * 1024.0));
 }
 
 
 template <typename T, 
-          std::enable_if_t<std::is_unsigned_v<T>>* = nullptr>
+          std::enable_if_t<std::is_unsigned<T>::value>* = nullptr>
 constexpr ByteSize GiBU(T gib) {
   return ByteSize(gib) * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSize GiBU(T gib) {
   return ByteSize(CheckedCast<uint64_t>(gib * 1024.0 * 1024.0 * 1024.0));
 }
 
 
 template <typename T, 
-          std::enable_if_t<std::is_signed_v<T>>* = nullptr>
+          std::enable_if_t<std::is_signed<T>::value>* = nullptr>
 constexpr ByteSizeDelta GiBS(T gib) {
   return ByteSizeDelta(gib) * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSizeDelta GiBS(T gib) {
   return ByteSizeDelta(CheckedCast<int64_t>(gib * 1024.0 * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_unsigned_v<T>>* = nullptr>
+          std::enable_if_t<std::is_unsigned<T>::value>* = nullptr>
 constexpr ByteSize TiBU(T tib) {
   return ByteSize(tib) * 1024 * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSize TiBU(T tib) {
   return ByteSize(
       CheckedCast<uint64_t>(tib * 1024.0 * 1024.0 * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_signed_v<T>>* = nullptr>
+          std::enable_if_t<std::is_signed<T>::value>* = nullptr>
 constexpr ByteSizeDelta TiBS(T tib) {
   return ByteSizeDelta(tib) * 1024 * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSizeDelta TiBS(T tib) {
   return ByteSizeDelta(
       CheckedCast<int64_t>(tib * 1024.0 * 1024.0 * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_unsigned_v<T>>* = nullptr>
+          std::enable_if_t<std::is_unsigned<T>::value>* = nullptr>
 constexpr ByteSize PiBU(T pib) {
   return ByteSize(pib) * 1024 * 1024 * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSize PiBU(T pib) {
   return ByteSize(
       CheckedCast<uint64_t>(pib * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_signed_v<T>>* = nullptr>
+          std::enable_if_t<std::is_signed<T>::value>* = nullptr>
 constexpr ByteSizeDelta PiBS(T pib) {
   return ByteSizeDelta(pib) * 1024 * 1024 * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSizeDelta PiBS(T pib) {
   return ByteSizeDelta(
       CheckedCast<int64_t>(pib * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_unsigned_v<T>>* = nullptr>
+          std::enable_if_t<std::is_unsigned<T>::value>* = nullptr>
 constexpr ByteSize EiBU(T eib) {
   return ByteSize(eib) * 1024 * 1024 * 1024 * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSize EiBU(T eib) {
   return ByteSize(CheckedCast<uint64_t>(eib * 1024.0 * 1024.0 * 1024.0 *
                                         1024.0 * 1024.0 * 1024.0));
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_signed_v<T>>* = nullptr>
+          std::enable_if_t<std::is_signed<T>::value>* = nullptr>
 constexpr ByteSizeDelta EiBS(T eib) {
   return ByteSizeDelta(eib) * 1024 * 1024 * 1024 * 1024 * 1024 * 1024;
 }
 
 template <typename T, 
-          std::enable_if_t<std::is_floating_point_v<T>>* = nullptr>
+          std::enable_if_t<std::is_floating_point<T>::value>* = nullptr>
 constexpr ByteSizeDelta EiBS(T eib) {
   return ByteSizeDelta(CheckedCast<int64_t>(eib * 1024.0 * 1024.0 * 1024.0 *
                                             1024.0 * 1024.0 * 1024.0));

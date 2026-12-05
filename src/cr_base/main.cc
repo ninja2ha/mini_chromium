@@ -15,6 +15,7 @@
 #include "cr_base/synchronization/waitable_event.h"
 #include "cr_base/time/time.h"
 #include "cr_base/process/launch.h"
+#include "cr_base/buffer/byte_buffer.h"
 
 #if defined(_MSC_VER)
 #pragma comment(lib, "winmm")
@@ -63,10 +64,11 @@ int main(int argc, char* argv[]) {
   CR_LOG(Info) << "json: " << json;
 
   ///cr::RaiseProcessToHighPriority();
-
+#if defined(MINI_CHROMIUM_OS_WIN)
   cr::CommandLine::Init(argc, argv);
   auto* cmdline = cr::CommandLine::ForCurrentProcess();
   cr::LaunchElevatedProcess(*cmdline, cr::LaunchOptions());
+#endif
 
   cr::WaitableEvent we(cr::WaitableEvent::MANUAL);
   we.TimedWait(cr::TimeDelta::FromSeconds(5));

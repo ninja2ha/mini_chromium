@@ -232,7 +232,7 @@ bool CanIncreaseThreadPriority(ThreadPriority priority) {
 }
 
 // static
-void SetCurrentThreadPriorityImpl(ThreadPriority priority) {
+void SetCurrentThreadPriority(ThreadPriority priority) {
   // Changing the priority of the main thread causes performance regressions.
   // https://crbug.com/601270
   CR_DCHECK(![[NSThread currentThread] isMainThread]);

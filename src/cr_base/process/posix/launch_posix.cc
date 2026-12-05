@@ -28,9 +28,9 @@
 
 #include "cr_base/logging/logging.h"
 #include "cr_base/command_line.h"
-///#include "base/files/dir_reader_posix.h"
 #include "cr_base/files/file_util.h"
 #include "cr_base/files/scoped_file.h"
+#include "cr_base/files/posix/dir_reader_posix.h"
 #include "cr_base/process/process.h"
 #include "cr_base/strings/stringprintf.h"
 #include "cr_base/synchronization/waitable_event.h"
@@ -687,7 +687,7 @@ pid_t ForkWithFlags(unsigned long flags, pid_t* ptid, pid_t* ctid) {
   // Since we use clone() directly, it does not call any pthread_aftork()
   // callbacks, we explicitly clear tid cache here (normally this call is
   // done as pthread_aftork() callback).  See crbug.com/902514.
-  base::internal::ClearTidCache();
+  cr::Platform::internal::ClearTidCache();
 #endif  // defined(MINI_CHROMIUM_OS_LINUX)
 
   return 0;

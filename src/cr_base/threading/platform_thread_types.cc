@@ -36,12 +36,20 @@ thread_local pid_t g_thread_id = -1;
 
 class InitAtFork {
  public:
-  InitAtFork() { pthread_atfork(nullptr, nullptr, ClearTidCache); }
+  InitAtFork() { pthread_atfork(nullptr, nullptr, internal::ClearTidCache); }
  private:
-  static void ClearTidCache() { g_thread_id = -1; }
 };
 
 }  // namesapce
+
+namespace internal {
+
+void ClearTidCache() {
+  g_thread_id = -1;
+}
+
+}  // namespace internal
+
 #endif  // defined(MINI_CHROMIUM_OS_LINUX)
 
 PlatformThreadId CurrentId() {

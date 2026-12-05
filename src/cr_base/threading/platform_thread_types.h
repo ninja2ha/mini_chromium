@@ -113,6 +113,16 @@ CRBASE_EXPORT PlatformThreadHandle CurrentHandle();
 // we're on the right thread quickly.
 CRBASE_EXPORT PlatformThreadRef CurrentRef();
 
+#if defined(MINI_CHROMIUM_OS_LINUX)
+namespace internal {
+// Current thread id is cached in thread local storage for performance reasons.
+// In some rare cases it's important to clear that cache explicitly (e.g. after
+// going through clone() syscall which does not call pthread_atfork()
+// handlers).
+CRBASE_EXPORT void ClearTidCache();
+}  // namespace internal
+#endif
+
 }  // namespace PlatformThread
 
 }  // namespace cr

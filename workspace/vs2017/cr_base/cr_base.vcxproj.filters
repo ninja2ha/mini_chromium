@@ -432,6 +432,25 @@
     <ClInclude Include="..\..\..\src\cr_base\platform\win\windows_full.h">
       <Filter>platform\win</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\buffer\byte_buffer.h">
+      <Filter>buffer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\buffer\pickle.h">
+      <Filter>buffer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\buffer\internal\buffer.h">
+      <Filter>buffer\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\byte_order.h" />
+    <ClInclude Include="..\..\..\src\cr_base\numerics\ranges.h">
+      <Filter>numerics</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\platform\apple\mac_util.h">
+      <Filter>platform\apple</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\threading\thread_tick.h">
+      <Filter>threading</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc">
@@ -693,13 +712,24 @@
     <ClCompile Include="..\..\..\src\cr_base\platform\win\resource_util.cc">
       <Filter>platform\win</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\src\cr_base\main.cc" />
     <ClCompile Include="..\..\..\src\cr_base\byte_size.cc" />
     <ClCompile Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.cc">
       <Filter>platform\win\com</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src\cr_base\platform\win\com\scoped_variant.cc">
       <Filter>platform\win\com</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\buffer\byte_buffer.cc">
+      <Filter>buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\buffer\pickle.cc">
+      <Filter>buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\thread_tick.cc">
+      <Filter>threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\threading\win\thread_tick_win.cc">
+      <Filter>threading\win</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -820,6 +850,15 @@
     <Filter Include="platform\win\com">
       <UniqueIdentifier>{304e3391-963a-4c6f-bd27-0396553f4c94}</UniqueIdentifier>
     </Filter>
+    <Filter Include="buffer">
+      <UniqueIdentifier>{06a1e763-64d1-4c93-a650-8a5f97449432}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="buffer\internal">
+      <UniqueIdentifier>{ee49719a-77a1-4316-8658-04afaf5b336d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="platform\apple">
+      <UniqueIdentifier>{ed467a43-c8b2-485e-acf9-7c58542dfd52}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE">
@@ -839,6 +878,9 @@
     </None>
     <None Include="..\..\..\src\cr_base\version_info\file_version_info_apple.mm">
       <Filter>version_info</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\platform\apple\mac_util.mm">
+      <Filter>platform\apple</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

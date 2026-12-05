@@ -35,6 +35,13 @@ CRBASE_EXPORT void YieldCurrentThread();
 // on platform. 
 CRBASE_EXPORT void Sleep(cr::TimeDelta duration);
 
+// Sets the thread name visible to debuggers/tools. This will try to
+// initialize the context for current thread unless it's a WorkerThread.
+CRBASE_EXPORT void SetName(const std::string& name);
+
+// Gets the thread name, if previously set by SetName.
+CRBASE_EXPORT const char* GetName();
+
 // -- Thread Creating ----------------------------------------------------------
 
 // Implement this interface to run code on a background thread.  Your
@@ -113,7 +120,6 @@ CRBASE_EXPORT bool CanIncreaseThreadPriority(ThreadPriority priority);
 // security, this interface is restricted to change only the current thread
 // priority (https://crbug.com/399473).
 CRBASE_EXPORT void SetCurrentThreadPriority(ThreadPriority priority);
-void SetCurrentThreadPriorityImpl(ThreadPriority priority);
 
 CRBASE_EXPORT ThreadPriority GetCurrentThreadPriority();
 
