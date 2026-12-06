@@ -173,6 +173,9 @@ void SetThreadPriority(ProcessId process_id,
   }
 }
 
+}  // namespace platform
+
+
 void InitThreading() {}
 
 void TerminateOnThread() {}

@@ -9,6 +9,7 @@
 #include "cr_event/single_thread_task_executor.h"
 #include "cr_event/sequenced_task_runner_handle.h"
 #include "cr_event/timer/timer.h"
+#include "cr_event/thread_pool.h"
 
 #if defined(_MSC_VER)
 #pragma comment(lib, "winmm")
@@ -28,6 +29,7 @@ int main(int argc, const char* argv[]) {
 
   cr::logging::Config& config = CR_DEFAULT_LOGGING_CONFIG;
   config.logging_dest = cr::logging::LOG_TO_STDERR;
+  config.verbose_lowest_level = 0;
   config.enable_timedate = true;
   config.enable_tickcount = false;
   cr::logging::InitializeConfig(config);
@@ -40,16 +42,23 @@ int main(int argc, const char* argv[]) {
         CR_LOG(Info) << "Hello chromium.";
       }));
 
-  cr::RepeatingTimer timer;
-  timer.Start(
+  cr::ThreadPoolInstance::Get()->CreateAndStartWithDefaultParams("tp");
+  cr::ThreadPool::PostTask(CR_FROM_HERE, cr::BindOnce([]{
+    CR_LOG(Info) << "CurrentTID:" << cr::PlatformThread::CurrentId();
+  }));
+
+  cr::RepeatingTimer timer(
       CR_FROM_HERE, cr::TimeDelta::FromSeconds(1),
       cr::BindRepeating([] { 
         static int count = 0;
         CR_LOG(Info) << "Hello chromium(" << count++ << ").";
       })
   );
+  timer.Reset();
 
   cr::RunLoop run_loop;
   run_loop.Run(CR_FROM_HERE);
+
+  cr::ThreadPoolInstance::Get()->Shutdown();
   return 0;
 }

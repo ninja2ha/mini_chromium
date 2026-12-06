@@ -163,6 +163,9 @@
   <ItemGroup>
     <ClCompile Include="..\..\..\..\samples\cr_event\main.cc" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\..\samples\cr_event\CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

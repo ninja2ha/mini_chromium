@@ -145,8 +145,8 @@ class CRBASE_EXPORT ScopedAllowBlocking {
   ScopedAllowBlocking(const ScopedAllowBlocking&) = delete;
   ScopedAllowBlocking& operator=(const ScopedAllowBlocking&) = delete;
 
-  ScopedAllowBlocking();
-  ~ScopedAllowBlocking();
+  ScopedAllowBlocking() EMPTY_BODY_IF_DCHECK_IS_OFF;
+  ~ScopedAllowBlocking() EMPTY_BODY_IF_DCHECK_IS_OFF;
   
 #if CR_DCHECK_IS_ON()
   const bool was_disallowed_;
@@ -173,8 +173,10 @@ class CRBASE_EXPORT ScopedAllowBaseSyncPrimitives {
 
 class CRBASE_EXPORT ScopedAllowBaseSyncPrimitivesOutsideBlockingScope {
  public:
-  ScopedAllowBaseSyncPrimitivesOutsideBlockingScope();
-  ~ScopedAllowBaseSyncPrimitivesOutsideBlockingScope();
+  ScopedAllowBaseSyncPrimitivesOutsideBlockingScope()
+      EMPTY_BODY_IF_DCHECK_IS_OFF;
+  ~ScopedAllowBaseSyncPrimitivesOutsideBlockingScope()
+      EMPTY_BODY_IF_DCHECK_IS_OFF;
 
 #if CR_DCHECK_IS_ON()
   const bool was_disallowed_;

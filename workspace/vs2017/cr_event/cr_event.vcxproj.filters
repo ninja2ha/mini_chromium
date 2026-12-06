@@ -201,6 +201,83 @@
       <Filter>timer</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\src\cr_event\observer_list_threadsafe.h" />
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\delayed_task_manager.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\environment_config.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\job_task_source.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\pooled_parallel_task_runner.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\pooled_sequenced_task_runner.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\pooled_single_thread_task_runner_manager.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\pooled_task_runner_delegate.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\priority_queue.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\sequence.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\service_thread.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\task.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\task_source.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\task_source_sort_key.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\task_tracker.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\thread_group.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\thread_group_impl.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\thread_pool_impl.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\worker_thread.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\worker_thread_observer.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\worker_thread_stack.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\post_task.h" />
+    <ClInclude Include="..\..\..\src\cr_event\task\scoped_set_task_priority_for_current_thread.h">
+      <Filter>task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\post_job.h">
+      <Filter>task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\updateable_sequenced_task_runner.h">
+      <Filter>task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\task_features.h">
+      <Filter>task</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\thread_pool.h" />
+    <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\thread_pool_instance.h">
+      <Filter>task\thread_pool</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="internal">
@@ -241,6 +318,9 @@
     </Filter>
     <Filter Include="timer">
       <UniqueIdentifier>{c69b3ed3-18a5-4893-8233-0a837636db42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="task\thread_pool">
+      <UniqueIdentifier>{69a6dad0-5c32-4ae0-95f1-cced473f681e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -382,6 +462,74 @@
       <Filter>timer</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src\cr_event\observer_list_threadsafe.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\delayed_task_manager.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\environment_config.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\job_task_source.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\pooled_parallel_task_runner.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\pooled_sequenced_task_runner.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\pooled_single_thread_task_runner_manager.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\pooled_task_runner_delegate.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\priority_queue.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\sequence.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\service_thread.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\task.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\task_source.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\task_source_sort_key.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\task_tracker.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\thread_group.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\thread_group_impl.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\thread_pool_impl.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\worker_thread.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\worker_thread_stack.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\post_task.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\task\scoped_set_task_priority_for_current_thread.cc">
+      <Filter>task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\post_job.cc">
+      <Filter>task</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\thread_pool.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\thread_pool_instance.cc">
+      <Filter>task\thread_pool</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\..\..\src\cr_event\CMakeLists.txt" />

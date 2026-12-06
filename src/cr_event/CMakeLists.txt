@@ -6,19 +6,22 @@ endif()
 
 set(CREVENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(CREVENT_SOURCES 
+  ${CREVENT_SOURCE_DIR}/current_thread.cc
+  ${CREVENT_SOURCE_DIR}/current_thread.h
   ${CREVENT_SOURCE_DIR}/event_export.h
   ${CREVENT_SOURCE_DIR}/observer_list.h
   ${CREVENT_SOURCE_DIR}/observer_list_threadsafe.cc
   ${CREVENT_SOURCE_DIR}/observer_list_threadsafe.h
+  ${CREVENT_SOURCE_DIR}/post_task.cc
+  ${CREVENT_SOURCE_DIR}/post_task.h
   ${CREVENT_SOURCE_DIR}/run_loop.cc
   ${CREVENT_SOURCE_DIR}/run_loop.h
-  
-  ${CREVENT_SOURCE_DIR}/current_thread.cc
-  ${CREVENT_SOURCE_DIR}/current_thread.h
-  ${CREVENT_SOURCE_DIR}/single_thread_task_executor.cc
-  ${CREVENT_SOURCE_DIR}/single_thread_task_executor.h
   ${CREVENT_SOURCE_DIR}/sequenced_task_runner_handle.cc
   ${CREVENT_SOURCE_DIR}/sequenced_task_runner_handle.h
+  ${CREVENT_SOURCE_DIR}/single_thread_task_executor.cc
+  ${CREVENT_SOURCE_DIR}/single_thread_task_executor.h
+  ${CREVENT_SOURCE_DIR}/thread_pool.cc
+  ${CREVENT_SOURCE_DIR}/thread_pool.h
   ${CREVENT_SOURCE_DIR}/thread_task_runner_handle.cc
   ${CREVENT_SOURCE_DIR}/thread_task_runner_handle.h
 )
@@ -126,6 +129,10 @@ set(CREVENT_GROUP_SOURCES
 #  ${CREVENT_SOURCE_DIR}/task/current_thread.h
   ${CREVENT_SOURCE_DIR}/task/pending_task.cc
   ${CREVENT_SOURCE_DIR}/task/pending_task.h
+  ${CREVENT_SOURCE_DIR}/task/post_job.cc
+  ${CREVENT_SOURCE_DIR}/task/post_job.h
+  ${CREVENT_SOURCE_DIR}/task/scoped_set_task_priority_for_current_thread.cc
+  ${CREVENT_SOURCE_DIR}/task/scoped_set_task_priority_for_current_thread.h
   ${CREVENT_SOURCE_DIR}/task/sequenced_task_runner.cc
   ${CREVENT_SOURCE_DIR}/task/sequenced_task_runner.h
 #  ${CREVENT_SOURCE_DIR}/task/sequenced_task_runner_handle.cc
@@ -138,6 +145,7 @@ set(CREVENT_GROUP_SOURCES
   ${CREVENT_SOURCE_DIR}/task/single_thread_task_runner_thread_mode.h
   ${CREVENT_SOURCE_DIR}/task/task_executor.cc
   ${CREVENT_SOURCE_DIR}/task/task_executor.h
+  ${CREVENT_SOURCE_DIR}/task/task_features.h
   ${CREVENT_SOURCE_DIR}/task/task_observer.h
   ${CREVENT_SOURCE_DIR}/task/task_runner.cc
   ${CREVENT_SOURCE_DIR}/task/task_runner.h
@@ -146,6 +154,7 @@ set(CREVENT_GROUP_SOURCES
   ${CREVENT_SOURCE_DIR}/task/task_traits_extension.h
 #  ${CREVENT_SOURCE_DIR}/task/thread_task_runner_handle.cc
 #  ${CREVENT_SOURCE_DIR}/task/thread_task_runner_handle.h
+  ${CREVENT_SOURCE_DIR}/task/updateable_sequenced_task_runner.h
 )
 source_group("task" FILES ${CREVENT_GROUP_SOURCES})
 list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
@@ -222,6 +231,59 @@ set(CREVENT_GROUP_SOURCES
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/work_queue_sets.h
 )
 source_group("task\\sequence_manager" FILES ${CREVENT_GROUP_SOURCES})
+list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
+
+# task\\thread_pool
+set(CREVENT_GROUP_SOURCES
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/delayed_task_manager.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/delayed_task_manager.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/environment_config.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/environment_config.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/job_task_source.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/job_task_source.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_parallel_task_runner.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_parallel_task_runner.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_sequenced_task_runner.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_sequenced_task_runner.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_single_thread_task_runner_manager.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_single_thread_task_runner_manager.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_task_runner_delegate.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/pooled_task_runner_delegate.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/priority_queue.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/priority_queue.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/sequence.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/sequence.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/service_thread.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/service_thread.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task_source.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task_source.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task_source_sort_key.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task_source_sort_key.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task_tracker.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/task_tracker.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_group.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_group.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_group_impl.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_group_impl.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_pool_impl.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_pool_impl.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_pool_instance.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/thread_pool_instance.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/worker_thread.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/worker_thread.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/worker_thread_observer.h
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/worker_thread_stack.cc
+  ${CREVENT_SOURCE_DIR}/task/thread_pool/worker_thread_stack.h
+)
+if(MINI_CHROMIUM_OS_POSIX)
+  set(CREVENT_GROUP_SOURCES ${CREVENT_GROUP_SOURCES} 
+    ${CREVENT_SOURCE_DIR}/task/thread_pool/task_tracker_posix.cc
+    ${CREVENT_SOURCE_DIR}/task/thread_pool/task_tracker_posix.h
+  )
+endif()
+source_group("task\\thread_pool" FILES ${CREVENT_GROUP_SOURCES})
 list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 
 # threading

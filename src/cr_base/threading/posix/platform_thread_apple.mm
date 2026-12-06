@@ -25,30 +25,6 @@ namespace cr {
 namespace {
 NSString* const kThreadPriorityKey = @"CrThreadPriorityKey";
 NSString* const kRealtimePeriodNsKey = @"CrRealtimePeriodNsKey";
-}  // namespace
-
-// If Cocoa is to be used on more than one thread, it must know that the
-// application is multithreaded.  Since it's possible to enter Cocoa code
-// from threads created by pthread_thread_create, Cocoa won't necessarily
-// be aware that the application is multithreaded.  Spawning an NSThread is
-// enough to get Cocoa to set up for multithreaded operation, so this is done
-// if necessary before pthread_thread_create spawns any threads.
-//
-// http://developer.apple.com/documentation/Cocoa/Conceptual/Multithreading/CreatingThreads/chapter_4_section_4.html
-void InitThreading() {
-  static BOOL multithreaded = [NSThread isMultiThreaded];
-  if (!multithreaded) {
-    // +[NSObject class] is idempotent.
-    [NSThread detachNewThreadSelector:@selector(class)
-                             toTarget:[NSObject class]
-                           withObject:nil];
-    multithreaded = YES;
-
-    CR_DCHECK([NSThread isMultiThreaded]);
-  }
-}
-
-namespace {
 
 bool IsOptimizedRealtimeThreadingMacEnabled() {
 #if defined(MINI_CHROMIUM_OS_MAC)
@@ -291,6 +267,29 @@ ThreadPriority GetCurrentThreadPriority() {
   }
 }
 
+}  // namespace PlatformThread
+
+// If Cocoa is to be used on more than one thread, it must know that the
+// application is multithreaded.  Since it's possible to enter Cocoa code
+// from threads created by pthread_thread_create, Cocoa won't necessarily
+// be aware that the application is multithreaded.  Spawning an NSThread is
+// enough to get Cocoa to set up for multithreaded operation, so this is done
+// if necessary before pthread_thread_create spawns any threads.
+//
+// http://developer.apple.com/documentation/Cocoa/Conceptual/Multithreading/CreatingThreads/chapter_4_section_4.html
+void InitThreading() {
+  static BOOL multithreaded = [NSThread isMultiThreaded];
+  if (!multithreaded) {
+    // +[NSObject class] is idempotent.
+    [NSThread detachNewThreadSelector:@selector(class)
+                             toTarget:[NSObject class]
+                           withObject:nil];
+    multithreaded = YES;
+
+    CR_DCHECK([NSThread isMultiThreaded]);
+  }
+}
+
 size_t GetDefaultThreadStackSize(const pthread_attr_t& attributes) {
 #if defined(MINI_CHROMIUM_OS_MAC)
   // The Mac OS X default for a pthread stack size is 512kB.
@@ -329,5 +328,4 @@ size_t GetDefaultThreadStackSize(const pthread_attr_t& attributes) {
 void TerminateOnThread() {
 }
 
-}  // namespace PlatformThread
 }  // namespace cr

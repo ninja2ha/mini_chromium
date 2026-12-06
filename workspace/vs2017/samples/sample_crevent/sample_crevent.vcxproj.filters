@@ -3,4 +3,7 @@
   <ItemGroup>
     <ClCompile Include="..\..\..\..\samples\cr_event\main.cc" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\..\samples\cr_event\CMakeLists.txt" />
+  </ItemGroup>
 </Project>

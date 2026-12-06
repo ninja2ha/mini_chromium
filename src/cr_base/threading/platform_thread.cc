@@ -59,5 +59,16 @@ void Sleep(cr::TimeDelta duration) {
 #endif  // defined(MINI_CHORMIUM_OS_WIN)
 }
 
+
+TimeDelta GetRealtimePeriod(Delegate* delegate) {
+  if (delegate)
+    return delegate->GetRealtimePeriod();
+  return TimeDelta();
+}
+
+TimeDelta Delegate::GetRealtimePeriod() {
+  return TimeDelta();
+}
+
 }  // namespace PlatformThread
 }  // namespace cr
