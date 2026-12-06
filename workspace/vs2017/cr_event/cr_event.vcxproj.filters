@@ -200,6 +200,7 @@
     <ClInclude Include="..\..\..\src\cr_event\timer\timer.h">
       <Filter>timer</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\observer_list_threadsafe.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="internal">
@@ -380,6 +381,7 @@
     <ClCompile Include="..\..\..\src\cr_event\timer\timer.cc">
       <Filter>timer</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\observer_list_threadsafe.cc" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\..\..\src\cr_event\CMakeLists.txt" />

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.12.0)
-project(mini_chromium)
+project(mini_chromium LANGUAGES C CXX ASM)
 
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,12 +20,19 @@ else()
   message(FATAL_ERROR "Unsupported platform.")
 endif()
 
+if(MSVC)
+  add_compile_options(/permissive-)
+endif()
+
 set(MINI_CHROMIUM_PROJECT_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(MINI_CHROMIUM_SOURCE_DIR ${MINI_CHROMIUM_PROJECT_DIR}/src)
+set(MINI_CHROMIUM_SAMPLES_DIR ${MINI_CHROMIUM_PROJECT_DIR}/samples)
 
 add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_base)
 add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_event)
-
 if(MINI_CHROMIUM_OS_WIN)
   add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_wincore)
 endif()
+
+# samples
+add_subdirectory(${MINI_CHROMIUM_SAMPLES_DIR}/cr_event)

@@ -8,6 +8,8 @@ set(CREVENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(CREVENT_SOURCES 
   ${CREVENT_SOURCE_DIR}/event_export.h
   ${CREVENT_SOURCE_DIR}/observer_list.h
+  ${CREVENT_SOURCE_DIR}/observer_list_threadsafe.cc
+  ${CREVENT_SOURCE_DIR}/observer_list_threadsafe.h
   ${CREVENT_SOURCE_DIR}/run_loop.cc
   ${CREVENT_SOURCE_DIR}/run_loop.h
   
@@ -112,6 +114,7 @@ elseif(MINI_CHROMIUM_OS_APPLE)
   set(CREVENT_GROUP_SOURCES
     ${CREVENT_SOURCE_DIR}/platform/apple/call_with_eh_frame.cc
     ${CREVENT_SOURCE_DIR}/platform/apple/call_with_eh_frame.h
+    ${CREVENT_SOURCE_DIR}/platform/apple/call_with_eh_frame_asm.S
   )
   source_group("platform\\apple" FILES ${CREVENT_GROUP_SOURCES})
   list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
@@ -274,4 +277,4 @@ endif()
 ##    ${FRAMEWORK_CORE_FOUNDATION}
 ##  )
 ##endif()
-target_link_libraries(crevent PRIVATE crbase)
+target_link_libraries(crevent PUBLIC crbase)

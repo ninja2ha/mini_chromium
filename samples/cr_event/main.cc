@@ -2,6 +2,7 @@
 #include "cr_base/at_exit.h"
 #include "cr_base/functional/bind.h"
 #include "cr_base/functional/callback.h"
+#include "cr_base/compiler_platform.h"
 
 #include "cr_event/run_loop.h"
 #include "cr_event/current_thread.h"
@@ -16,7 +17,15 @@
 #pragma comment(lib, "userenv")
 #endif
 
+#if defined(MINI_CHROMIUM_OS_APPLE)
+#include "cr_base/platform/apple/scoped_nsautorelease_pool.h"
+#endif
+
 int main(int argc, const char* argv[]) {
+#if defined(MINI_CHROMIUM_OS_APPLE)
+  cr::apple::ScopedNSAutoreleasePool auto_release;
+#endif
+
   cr::logging::Config& config = CR_DEFAULT_LOGGING_CONFIG;
   config.logging_dest = cr::logging::LOG_TO_STDERR;
   config.enable_timedate = true;
@@ -25,7 +34,7 @@ int main(int argc, const char* argv[]) {
 
   cr::AtExitManager at_exit;
 
-  cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::UI);
+  cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::IO);
   cr::SequencedTaskRunnerHandle::Get()->PostTask(
       CR_FROM_HERE, cr::BindOnce([]{
         CR_LOG(Info) << "Hello chromium.";
@@ -35,8 +44,8 @@ int main(int argc, const char* argv[]) {
   timer.Start(
       CR_FROM_HERE, cr::TimeDelta::FromSeconds(1),
       cr::BindRepeating([] { 
-          static int count = 0;
-          CR_LOG(Info) << "Hello chromium(" << count++ << ").";
+        static int count = 0;
+        CR_LOG(Info) << "Hello chromium(" << count++ << ").";
       })
   );
 

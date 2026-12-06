@@ -299,7 +299,7 @@ if (MINI_CHROMIUM_OS_WIN)
     ${CRBASE_SOURCE_DIR}/platform/win/scoped_process_information.h
     ${CRBASE_SOURCE_DIR}/platform/win/startup_information.cc
     ${CRBASE_SOURCE_DIR}/platform/win/startup_information.h
-    ${CRBASE_SOURCE_DIR}/platform/win/win_util.h
+    ${CRBASE_SOURCE_DIR}/platform/win/win_util.cc
     ${CRBASE_SOURCE_DIR}/platform/win/win_util.h
     ${CRBASE_SOURCE_DIR}/platform/win/windows_full.h
     ${CRBASE_SOURCE_DIR}/platform/win/windows_types.h
@@ -714,9 +714,11 @@ if (MINI_CHROMIUM_OS_WIN)
 elseif (MINI_CHROMIUM_OS_APPLE)
   find_library(FRAMEWORK_FOUNDATION Foundation REQUIRED)
   find_library(FRAMEWORK_CORE_FOUNDATION CoreFoundation REQUIRED)
+  find_library(FRAMEWORK_APPKIT AppKit REQUIRED)
   set(CRBASE_LINK_LIBRARIES ${CRBASE_LINK_LIBRARIES}
     ${FRAMEWORK_FOUNDATION}
     ${FRAMEWORK_CORE_FOUNDATION}
+	${FRAMEWORK_APPKIT}
   )
 endif()
-target_link_libraries(crbase PRIVATE ${CRBASE_LINK_LIBRARIES})
+target_link_libraries(crbase PUBLIC ${CRBASE_LINK_LIBRARIES})

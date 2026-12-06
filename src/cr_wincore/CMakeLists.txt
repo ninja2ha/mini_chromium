@@ -37,7 +37,15 @@ source_group("third_party\\minhook\\hde" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRWINCORE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 include_directories(${MINI_CHROMIUM_SOURCE_DIR})
-add_library(crwincore STATIC ${CRWINCORE_SOURCES})
+
+if (MINI_CHROMIUM_COMPONENT_BUILD)
+  add_library(crwincore SHARED ${CRWINCORE_SOURCES})
+  target_compile_definitions(crevent PRIVATE 
+    MINI_CHROMIUM_COMPONENT_BUILD
+    CRWINCORE_IMPLEMENTATION)
+else()
+  add_library(crwincore STATIC ${CRWINCORE_SOURCES})
+endif()
 
 # win - dependencies
 ##if (MINI_CHROMIUM_OS_WIN)
@@ -53,4 +61,4 @@ add_library(crwincore STATIC ${CRWINCORE_SOURCES})
 ##    ${FRAMEWORK_CORE_FOUNDATION}
 ##  )
 ##endif()
-target_link_libraries(crwincore PRIVATE crbase)
+target_link_libraries(crwincore PUBLIC crbase)

@@ -50,7 +50,7 @@ MessageWindow::WindowClass* MessageWindow::WindowClass::GetInstance() {
 }
 
 MessageWindow::WindowClass::WindowClass() {
-  WNDCLASSEX window_class;
+  WNDCLASSEXW window_class;
   window_class.cbSize = sizeof(window_class);
   window_class.style = 0;
   window_class.lpfnWndProc = WindowProc;
