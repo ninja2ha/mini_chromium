@@ -237,34 +237,34 @@ void RunLoop::RemoveNestingObserverOnCurrentThread(NestingObserver* observer) {
   delegate->nesting_observers_.RemoveObserver(observer);
 }
 
-// static
-void RunLoop::QuitCurrentDeprecated() {
-  CR_DCHECK(IsRunningOnCurrentThread());
-  Delegate* delegate = GetTlsDelegate().Get();
-  CR_DCHECK(delegate->active_run_loops_.top()->allow_quit_current_deprecated_)
-      << "Please migrate off QuitCurrentDeprecated(), e.g. to QuitClosure().";
-  delegate->active_run_loops_.top()->Quit();
-}
-
-// static
-void RunLoop::QuitCurrentWhenIdleDeprecated() {
-  CR_DCHECK(IsRunningOnCurrentThread());
-  Delegate* delegate = GetTlsDelegate().Get();
-  CR_DCHECK(delegate->active_run_loops_.top()->allow_quit_current_deprecated_)
-      << "Please migrate off QuitCurrentWhenIdleDeprecated(), e.g. to "
-         "QuitWhenIdleClosure().";
-  delegate->active_run_loops_.top()->QuitWhenIdle();
-}
-
-// static
-RepeatingClosure RunLoop::QuitCurrentWhenIdleClosureDeprecated() {
-  // TODO(844016): Fix callsites and enable this check, or remove the API.
-  // Delegate* delegate = GetTlsDelegate().Get();
-  // DCHECK(delegate->active_run_loops_.top()->allow_quit_current_deprecated_)
-  //     << "Please migrate off QuitCurrentWhenIdleClosureDeprecated(), e.g to "
-  //        "QuitWhenIdleClosure().";
-  return BindRepeating(&RunLoop::QuitCurrentWhenIdleDeprecated);
-}
+///// static
+///void RunLoop::QuitCurrentDeprecated() {
+///  CR_DCHECK(IsRunningOnCurrentThread());
+///  Delegate* delegate = GetTlsDelegate().Get();
+///  CR_DCHECK(delegate->active_run_loops_.top()->allow_quit_current_deprecated_)
+///      << "Please migrate off QuitCurrentDeprecated(), e.g. to QuitClosure().";
+///  delegate->active_run_loops_.top()->Quit();
+///}
+///
+///// static
+///void RunLoop::QuitCurrentWhenIdleDeprecated() {
+///  CR_DCHECK(IsRunningOnCurrentThread());
+///  Delegate* delegate = GetTlsDelegate().Get();
+///  CR_DCHECK(delegate->active_run_loops_.top()->allow_quit_current_deprecated_)
+///      << "Please migrate off QuitCurrentWhenIdleDeprecated(), e.g. to "
+///         "QuitWhenIdleClosure().";
+///  delegate->active_run_loops_.top()->QuitWhenIdle();
+///}
+///
+///// static
+///RepeatingClosure RunLoop::QuitCurrentWhenIdleClosureDeprecated() {
+///  // TODO(844016): Fix callsites and enable this check, or remove the API.
+///  // Delegate* delegate = GetTlsDelegate().Get();
+///  // DCHECK(delegate->active_run_loops_.top()->allow_quit_current_deprecated_)
+///  //     << "Please migrate off QuitCurrentWhenIdleClosureDeprecated(), e.g to "
+///  //        "QuitWhenIdleClosure().";
+///  return BindRepeating(&RunLoop::QuitCurrentWhenIdleDeprecated);
+///}
 
 #if CR_DCHECK_IS_ON()
 RunLoop::ScopedDisallowRunning::ScopedDisallowRunning()

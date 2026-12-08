@@ -239,9 +239,9 @@ class CREVENT_EXPORT RunLoop {
   // a reference to the appropriate RunLoop instance (or its QuitClosure)
   // instead of using these in order to link Run()/Quit() to a single RunLoop
   // instance and increase readability.
-  static void QuitCurrentDeprecated();
-  static void QuitCurrentWhenIdleDeprecated();
-  static RepeatingClosure QuitCurrentWhenIdleClosureDeprecated();
+  ///static void QuitCurrentDeprecated();
+  ///static void QuitCurrentWhenIdleDeprecated();
+  ///static RepeatingClosure QuitCurrentWhenIdleClosureDeprecated();
 
   // Run() will DCHECK if called while there's a ScopedDisallowRunning
   // in scope on its thread. This is useful to add safety to some test
