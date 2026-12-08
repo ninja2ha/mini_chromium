@@ -44,6 +44,7 @@ int main(int argc, const char* argv[]) {
 #else
   cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::IO);
 #endif
+  cr::RunLoop run_loop;
 
   cr::SequencedTaskRunnerHandle::Get()->PostTask(
       CR_FROM_HERE, cr::BindOnce([]{
@@ -57,16 +58,20 @@ int main(int argc, const char* argv[]) {
 
   cr::RepeatingTimer timer(
       CR_FROM_HERE, cr::TimeDelta::FromSeconds(1),
-      cr::BindRepeating([] { 
+      cr::BindRepeating([](cr::RunLoop* run_loop) { 
         static int count = 0;
         CR_LOG(Info) << "Hello chromium(" << count++ << ").";
-      })
+
+        if (count == 50)
+          run_loop->Quit();
+      }, cr::Unretained(&run_loop))
   );
   timer.Reset();
 
-  cr::RunLoop run_loop;
   run_loop.Run(CR_FROM_HERE);
 
   cr::ThreadPoolInstance::Get()->Shutdown();
+  cr::ThreadPoolInstance::Get()->JoinForTesting();
+  cr::ThreadPoolInstance::Set(nullptr);
   return 0;
 }
