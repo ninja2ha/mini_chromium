@@ -29,6 +29,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sample_crevent", "samples\s
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_mojo", "cr_mojo\cr_mojo.vcxproj", "{F70606B1-F01B-449D-9D26-633D88657E9F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A67FB548-AA4A-438A-BCD1-C3A412780C7E} = {A67FB548-AA4A-438A-BCD1-C3A412780C7E}
+		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
