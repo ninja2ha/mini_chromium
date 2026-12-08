@@ -90,7 +90,7 @@ class CRMOJO_EXPORT Channel
       ConnectionParams connection_params,
       cr::RefPtr<cr::SingleThreadTaskRunner> io_task_runner);
 
-  // Warappers for Create.
+  // Wrappers for Create.
   static cr::RefPtr<Channel> CreateNamedServer(
       Delegate* delegate,
       const NamedPlatformChannel::Options& option,
