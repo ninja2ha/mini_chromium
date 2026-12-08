@@ -451,6 +451,21 @@
     <ClInclude Include="..\..\..\src\cr_base\threading\thread_tick.h">
       <Filter>threading</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\net\address_family.h">
+      <Filter>net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\net\ip_address.h">
+      <Filter>net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\net\ip_endpoint.h">
+      <Filter>net</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\net\internal\ip_number_conversion.h">
+      <Filter>net\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\net\internal\parse_number.h">
+      <Filter>net\internal</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc">
@@ -731,6 +746,21 @@
     <ClCompile Include="..\..\..\src\cr_base\threading\win\thread_tick_win.cc">
       <Filter>threading\win</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\net\address_family.cc">
+      <Filter>net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\net\ip_address.cc">
+      <Filter>net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\net\ip_endpoint.cc">
+      <Filter>net</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\net\internal\ip_number_conversion.cc">
+      <Filter>net\internal</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\net\internal\parse_number.cc">
+      <Filter>net\internal</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="debug">
@@ -858,6 +888,12 @@
     </Filter>
     <Filter Include="platform\apple">
       <UniqueIdentifier>{ed467a43-c8b2-485e-acf9-7c58542dfd52}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="net">
+      <UniqueIdentifier>{88794b8a-0452-4c92-9507-f69a347028e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="net\internal">
+      <UniqueIdentifier>{ad200a74-9461-404f-91a2-4887e16f0d31}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

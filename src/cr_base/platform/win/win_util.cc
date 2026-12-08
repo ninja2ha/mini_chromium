@@ -14,13 +14,13 @@ namespace cr {
 namespace win {
 
 HMODULE CurrentModule() {
-  static cr::NoDestructor<HMODULE> ntdll([] {
+  static cr::NoDestructor<HMODULE> cur_mod([] {
     MEMORY_BASIC_INFORMATION mbi;
     ExplicitZeroMemory(&mbi, sizeof(mbi));
     VirtualQuery(CurrentModule, &mbi, sizeof(mbi));
     return reinterpret_cast<HMODULE>(mbi.AllocationBase);
   }());
-  return *ntdll;
+  return *cur_mod;
 }
 
 HMODULE GetNtDllModule() {

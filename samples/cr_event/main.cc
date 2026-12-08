@@ -5,11 +5,13 @@
 #include "cr_base/compiler_platform.h"
 
 #include "cr_event/run_loop.h"
+#include "cr_event/timer/timer.h"
 #include "cr_event/current_thread.h"
 #include "cr_event/single_thread_task_executor.h"
 #include "cr_event/sequenced_task_runner_handle.h"
-#include "cr_event/timer/timer.h"
 #include "cr_event/thread_pool.h"
+#include "cr_event/power_monitor/power_monitor.h"
+#include "cr_event/power_monitor/power_monitor_device_source.h"
 
 #if defined(_MSC_VER)
 #pragma comment(lib, "winmm")
@@ -36,7 +38,13 @@ int main(int argc, const char* argv[]) {
 
   cr::AtExitManager at_exit;
 
+#if defined(MINI_CHROMIUM_OS_WIN)
+  cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::UI);
+  cr::PowerMonitor::Initialize(std::make_unique<cr::PowerMonitorDeviceSource>());
+#else
   cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::IO);
+#endif
+
   cr::SequencedTaskRunnerHandle::Get()->PostTask(
       CR_FROM_HERE, cr::BindOnce([]{
         CR_LOG(Info) << "Hello chromium.";

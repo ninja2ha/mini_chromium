@@ -28,6 +28,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sample_crevent", "samples\s
 		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_mojo", "cr_mojo\cr_mojo.vcxproj", "{F70606B1-F01B-449D-9D26-633D88657E9F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -68,6 +70,14 @@ Global
 		{7A46EC08-1B32-4C67-A60E-9023CD13696C}.Release|x64.Build.0 = Release|x64
 		{7A46EC08-1B32-4C67-A60E-9023CD13696C}.Release|x86.ActiveCfg = Release|Win32
 		{7A46EC08-1B32-4C67-A60E-9023CD13696C}.Release|x86.Build.0 = Release|Win32
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Debug|x64.ActiveCfg = Debug|x64
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Debug|x64.Build.0 = Debug|x64
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Debug|x86.ActiveCfg = Debug|Win32
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Debug|x86.Build.0 = Debug|Win32
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x64.ActiveCfg = Release|x64
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x64.Build.0 = Release|x64
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x86.ActiveCfg = Release|Win32
+		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

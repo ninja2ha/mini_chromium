@@ -1,0 +1,47 @@
+// Copyright 2018 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef MINI_CHROMIUM_SRC_CRMOJO_PLATFORM_PLATFORM_CHANNEL_ENDPOINT_H_
+#define MINI_CHROMIUM_SRC_CRMOJO_PLATFORM_PLATFORM_CHANNEL_ENDPOINT_H_
+
+#include "cr_mojo/mojo_export.h"
+#include "cr_mojo/platform/platform_handle.h"
+
+namespace cr {
+namespace mojo {
+
+// A PlatformHandle with a little extra type information to convey that it's
+// a channel endpoint, i.e. a handle that can be used to send or receive
+// invitations as |MOJO_INVITATION_TRANSPORT_TYPE_CHANNEL| to a remote
+// PlatformChannelEndpoint.
+class CRMOJO_EXPORT PlatformChannelEndpoint {
+ public:
+  PlatformChannelEndpoint(const PlatformChannelEndpoint&) = delete;
+  PlatformChannelEndpoint& operator=(const PlatformChannelEndpoint&) = delete;
+
+  PlatformChannelEndpoint();
+  PlatformChannelEndpoint(PlatformChannelEndpoint&& other);
+  explicit PlatformChannelEndpoint(PlatformHandle handle);
+  ~PlatformChannelEndpoint();
+
+  PlatformChannelEndpoint& operator=(PlatformChannelEndpoint&& other);
+
+  bool is_valid() const { return handle_.is_valid(); }
+  void reset();
+  PlatformChannelEndpoint Clone() const;
+
+  const PlatformHandle& platform_handle() const { return handle_; }
+
+  PlatformHandle TakePlatformHandle() CR_WARN_UNUSED_RESULT {
+    return std::move(handle_);
+  }
+
+ private:
+  PlatformHandle handle_;
+};
+
+}  // namespace mojo
+}  // namespace cr
+
+#endif  // MINI_CHROMIUM_SRC_CRMOJO_PLATFORM_PLATFORM_CHANNEL_ENDPOINT_H_

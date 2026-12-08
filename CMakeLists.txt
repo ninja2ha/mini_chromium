@@ -28,8 +28,10 @@ set(MINI_CHROMIUM_PROJECT_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(MINI_CHROMIUM_SOURCE_DIR ${MINI_CHROMIUM_PROJECT_DIR}/src)
 set(MINI_CHROMIUM_SAMPLES_DIR ${MINI_CHROMIUM_PROJECT_DIR}/samples)
 
+# sub projects
 add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_base)
 add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_event)
+add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_mojo)
 if(MINI_CHROMIUM_OS_WIN)
   add_subdirectory(${MINI_CHROMIUM_SOURCE_DIR}/cr_wincore)
 endif()

@@ -253,6 +253,28 @@ elseif(MINI_CHROMIUM_OS_APPLE)
   list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 endif()
 
+# net
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/net/address_family.cc
+  ${CRBASE_SOURCE_DIR}/net/address_family.h
+  ${CRBASE_SOURCE_DIR}/net/ip_address.cc
+  ${CRBASE_SOURCE_DIR}/net/ip_address.h
+  ${CRBASE_SOURCE_DIR}/net/ip_endpoint.cc
+  ${CRBASE_SOURCE_DIR}/net/ip_endpoint.h
+)
+source_group("net" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# net\\internal
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/net/internal/ip_number_conversion.cc
+  ${CRBASE_SOURCE_DIR}/net/internal/ip_number_conversion.h
+  ${CRBASE_SOURCE_DIR}/net/internal/parse_number.cc
+  ${CRBASE_SOURCE_DIR}/net/internal/parse_number.h
+)
+source_group("net\\internal" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
 # numerics
 set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/numerics/bits.h

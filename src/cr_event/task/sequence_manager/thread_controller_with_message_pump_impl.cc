@@ -171,7 +171,7 @@ void ThreadControllerWithMessagePumpImpl::InitializeThreadTaskRunnerHandle() {
       std::make_unique<ThreadTaskRunnerHandle>(task_runner_);
   // When the task runner is known, bind the power manager. Power notifications
   // are received through that sequence.
-  ///power_monitor_.BindToCurrentThread();
+  power_monitor_.BindToCurrentThread();
 }
 
 void ThreadControllerWithMessagePumpImpl::MaybeStartHangWatchScopeEnabled() {
@@ -314,10 +314,9 @@ TimeDelta ThreadControllerWithMessagePumpImpl::DoWorkImpl(
 
   for (size_t i = 0; i < main_thread_only().work_batch_size; i++) {
     const SequencedTaskSource::SelectTaskOption select_task_option =
-        SequencedTaskSource::SelectTaskOption::kDefault;
-    ///    power_monitor_.IsProcessInPowerSuspendState()
-    ///        ? SequencedTaskSource::SelectTaskOption::kSkipDelayedTask
-    ///        : SequencedTaskSource::SelectTaskOption::kDefault;
+        power_monitor_.IsProcessInPowerSuspendState()
+            ? SequencedTaskSource::SelectTaskOption::kSkipDelayedTask
+            : SequencedTaskSource::SelectTaskOption::kDefault;
     Task* task =
         main_thread_only().task_source->SelectNextTask(select_task_option);
     if (!task)
@@ -367,10 +366,9 @@ TimeDelta ThreadControllerWithMessagePumpImpl::DoWorkImpl(
   // Re-check the state of the power after running tasks. An executed task may
   // have been a power change notification.
   const SequencedTaskSource::SelectTaskOption select_task_option =
-      SequencedTaskSource::SelectTaskOption::kDefault;
-  ///    power_monitor_.IsProcessInPowerSuspendState()
-  ///        ? SequencedTaskSource::SelectTaskOption::kSkipDelayedTask
-  ///        : SequencedTaskSource::SelectTaskOption::kDefault;
+      power_monitor_.IsProcessInPowerSuspendState()
+          ? SequencedTaskSource::SelectTaskOption::kSkipDelayedTask
+          : SequencedTaskSource::SelectTaskOption::kDefault;
   TimeDelta do_work_delay = main_thread_only().task_source->DelayTillNextTask(
       continuation_lazy_now, select_task_option);
   CR_DCHECK(do_work_delay >= TimeDelta());
@@ -383,7 +381,7 @@ bool ThreadControllerWithMessagePumpImpl::DoIdleWork() {
 
   work_id_provider_->IncrementWorkId();
 #if defined(MINI_CHROMIUM_OS_WIN)
-  ///if (!power_monitor_.IsProcessInPowerSuspendState()) {
+  if (!power_monitor_.IsProcessInPowerSuspendState()) {
     // Avoid calling Time::ActivateHighResolutionTimer() between
     // suspend/resume as the system hangs if we do (crbug.com/1074028).
     // OnResume() will generate a task on this thread per the
@@ -401,7 +399,7 @@ bool ThreadControllerWithMessagePumpImpl::DoIdleWork() {
       main_thread_only().in_high_res_mode = need_high_res_mode;
       Time::ActivateHighResolutionTimer(need_high_res_mode);
     }
-  ///}
+  }
 #endif  // defined(MINI_CHROMIUM_OS_WIN)
 
   if (main_thread_only().task_source->OnSystemIdle()) {

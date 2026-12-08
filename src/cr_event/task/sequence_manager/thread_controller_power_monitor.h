@@ -2,10 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef BASE_TASK_SEQUENCE_MANAGER_THREAD_CONTROLLER_POWER_MONITOR_H_
-#define BASE_TASK_SEQUENCE_MANAGER_THREAD_CONTROLLER_POWER_MONITOR_H_
+#ifndef MINI_CHROMIUM_SRC_CREVENT_TASK_SEQUENCE_MANAGER_THREAD_CONTROLLER_POWER_MONITOR_H_
+#define MINI_CHROMIUM_SRC_CREVENT_TASK_SEQUENCE_MANAGER_THREAD_CONTROLLER_POWER_MONITOR_H_
 
-#include "crevent/power_monitor/power_observer.h"
+#include "cr_event/event_export.h"
+#include "cr_event/power_monitor/power_observer.h"
 
 namespace cr {
 namespace sequence_manager {
@@ -14,7 +15,7 @@ namespace internal {
 // A helper class that keeps track of the power state and handles power
 // notifications. The class register itself to the PowerMonitor and receives
 // notifications on the bound thread (see BindToCurrentThread(...)).
-class CRBASE_EXPORT ThreadControllerPowerMonitor : public PowerSuspendObserver {
+class CREVENT_EXPORT ThreadControllerPowerMonitor : public PowerSuspendObserver {
  public:
   ThreadControllerPowerMonitor();
   ~ThreadControllerPowerMonitor() override;
@@ -30,14 +31,7 @@ class CRBASE_EXPORT ThreadControllerPowerMonitor : public PowerSuspendObserver {
   // notifications.
   bool IsProcessInPowerSuspendState();
 
-  // Initialize the ThreadControllerPowerMonitor. Must be called once on the
-  // main thread during startup while single-threaded.
-  static void InitializeOnMainThread();
-
-  static void OverrideUsePowerMonitorForTesting(bool use_power_monitor);
-  static void ResetForTesting();
-
-  // base::PowerSuspendObserver:
+  // cr::PowerSuspendObserver:
   void OnSuspend() override;
   void OnResume() override;
 
@@ -53,4 +47,4 @@ class CRBASE_EXPORT ThreadControllerPowerMonitor : public PowerSuspendObserver {
 }  // namespace sequence_manager
 }  // namespace cr
 
-#endif  // BASE_TASK_SEQUENCE_MANAGER_THREAD_CONTROLLER_POWER_MONITOR_H_
+#endif  // MINI_CHROMIUM_SRC_CREVENT_TASK_SEQUENCE_MANAGER_THREAD_CONTROLLER_POWER_MONITOR_H_

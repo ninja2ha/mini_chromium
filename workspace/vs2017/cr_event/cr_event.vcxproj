@@ -166,6 +166,7 @@
     <ClInclude Include="..\..\..\src\cr_event\containers\linked_list.h" />
     <ClInclude Include="..\..\..\src\cr_event\current_thread.h" />
     <ClInclude Include="..\..\..\src\cr_event\event_export.h" />
+    <ClInclude Include="..\..\..\src\cr_event\files\io_buffer.h" />
     <ClInclude Include="..\..\..\src\cr_event\internal\observer_list_internal.h" />
     <ClInclude Include="..\..\..\src\cr_event\internal\observer_list_types.h" />
     <ClInclude Include="..\..\..\src\cr_event\internal\parameter_pack.h" />
@@ -183,6 +184,10 @@
     <ClInclude Include="..\..\..\src\cr_event\platform\win\message_window.h" />
     <ClInclude Include="..\..\..\src\cr_event\platform\win\windows_types.h" />
     <ClInclude Include="..\..\..\src\cr_event\post_task.h" />
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor.h" />
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source.h" />
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor_source.h" />
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_observer.h" />
     <ClInclude Include="..\..\..\src\cr_event\run_loop.h" />
     <ClInclude Include="..\..\..\src\cr_event\sequenced_task_runner_handle.h" />
     <ClInclude Include="..\..\..\src\cr_event\single_thread_task_executor.h" />
@@ -218,6 +223,7 @@
     <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\task_time_observer.h" />
     <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller.h" />
     <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_impl.h" />
+    <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_power_monitor.h" />
     <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_with_message_pump_impl.h" />
     <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\time_domain.h" />
     <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\work_deduplicator.h" />
@@ -265,6 +271,7 @@
     <ClCompile Include="..\..\..\src\cr_event\containers\intrusive_heap.cc" />
     <ClCompile Include="..\..\..\src\cr_event\containers\linked_list.cc" />
     <ClCompile Include="..\..\..\src\cr_event\current_thread.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\files\io_buffer.cc" />
     <ClCompile Include="..\..\..\src\cr_event\internal\observer_list_internal.cc" />
     <ClCompile Include="..\..\..\src\cr_event\internal\observer_list_types.cc" />
     <ClCompile Include="..\..\..\src\cr_event\message_pump\message_pump.cc" />
@@ -274,6 +281,10 @@
     <ClCompile Include="..\..\..\src\cr_event\observer_list_threadsafe.cc" />
     <ClCompile Include="..\..\..\src\cr_event\platform\win\message_window.cc" />
     <ClCompile Include="..\..\..\src\cr_event\post_task.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_source.cc" />
     <ClCompile Include="..\..\..\src\cr_event\run_loop.cc" />
     <ClCompile Include="..\..\..\src\cr_event\sequenced_task_runner_handle.cc" />
     <ClCompile Include="..\..\..\src\cr_event\single_thread_task_executor.cc" />
@@ -300,6 +311,7 @@
     <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\task_queue_selector.cc" />
     <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller.cc" />
     <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_impl.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_power_monitor.cc" />
     <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_with_message_pump_impl.cc" />
     <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\time_domain.cc" />
     <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\work_deduplicator.cc" />

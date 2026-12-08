@@ -21,7 +21,7 @@
 #include "cr_event/task/sequence_manager/sequence_manager_impl.h"
 #include "cr_event/task/sequence_manager/sequenced_task_source.h"
 #include "cr_event/task/sequence_manager/thread_controller.h"
-///#include "cr_event/task/sequence_manager/thread_controller_power_monitor.h"
+#include "cr_event/task/sequence_manager/thread_controller_power_monitor.h"
 #include "cr_event/task/sequence_manager/work_deduplicator.h"
 #include "cr_event/task/internal/sequence_local_storage_map.h"
 
@@ -123,14 +123,6 @@ class CREVENT_EXPORT ThreadControllerWithMessagePumpImpl
     bool task_execution_allowed = true;
   };
 
-  const MainThreadOnly& MainThreadOnlyForTesting() const {
-    return main_thread_only_;
-  }
-
-  ///ThreadControllerPowerMonitor* ThreadControllerPowerMonitorForTesting() {
-  ///  return &power_monitor_;
-  ///}
-
  private:
   friend class DoWorkScope;
   friend class RunScope;
@@ -165,7 +157,7 @@ class CREVENT_EXPORT ThreadControllerWithMessagePumpImpl
 
   WorkDeduplicator work_deduplicator_;
 
-  ///ThreadControllerPowerMonitor power_monitor_;
+  ThreadControllerPowerMonitor power_monitor_;
 
   // Can only be set once (just before calling
   // work_deduplicator_.BindToCurrentThread()). After that only read access is

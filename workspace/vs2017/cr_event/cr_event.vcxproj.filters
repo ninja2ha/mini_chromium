@@ -278,6 +278,24 @@
     <ClInclude Include="..\..\..\src\cr_event\task\thread_pool\thread_pool_instance.h">
       <Filter>task\thread_pool</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor.h">
+      <Filter>power_monitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source.h">
+      <Filter>power_monitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor_source.h">
+      <Filter>power_monitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_observer.h">
+      <Filter>power_monitor</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_power_monitor.h">
+      <Filter>task\sequence_manager</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\files\io_buffer.h">
+      <Filter>files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="internal">
@@ -321,6 +339,12 @@
     </Filter>
     <Filter Include="task\thread_pool">
       <UniqueIdentifier>{69a6dad0-5c32-4ae0-95f1-cced473f681e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="power_monitor">
+      <UniqueIdentifier>{4ef33359-1fb5-480d-9e85-cd7ca022ef9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="files">
+      <UniqueIdentifier>{f4404f09-3ff4-41cf-9130-f5f6b06ccf9d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -529,6 +553,24 @@
     <ClCompile Include="..\..\..\src\cr_event\thread_pool.cc" />
     <ClCompile Include="..\..\..\src\cr_event\task\thread_pool\thread_pool_instance.cc">
       <Filter>task\thread_pool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor.cc">
+      <Filter>power_monitor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source.cc">
+      <Filter>power_monitor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source_win.cc">
+      <Filter>power_monitor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_source.cc">
+      <Filter>power_monitor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\task\sequence_manager\thread_controller_power_monitor.cc">
+      <Filter>task\sequence_manager</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\files\io_buffer.cc">
+      <Filter>files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

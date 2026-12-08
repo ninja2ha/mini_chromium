@@ -118,10 +118,41 @@ elseif(MINI_CHROMIUM_OS_APPLE)
     ${CREVENT_SOURCE_DIR}/platform/apple/call_with_eh_frame.cc
     ${CREVENT_SOURCE_DIR}/platform/apple/call_with_eh_frame.h
     ${CREVENT_SOURCE_DIR}/platform/apple/call_with_eh_frame_asm.S
+    ${CREVENT_SOURCE_DIR}/platform/apple/scoped_ionotificationportref.h
+    ${CREVENT_SOURCE_DIR}/platform/apple/scoped_mach_vm.cc
+    ${CREVENT_SOURCE_DIR}/platform/apple/scoped_mach_vm.h
   )
   source_group("platform\\apple" FILES ${CREVENT_GROUP_SOURCES})
   list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 endif()
+
+# power_monitor
+set(CREVENT_GROUP_SOURCES
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor.cc
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor.h
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_device_source.cc
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_device_source.h
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_source.cc
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_source.h
+  ${CREVENT_SOURCE_DIR}/power_monitor/power_observer.h
+)
+if(MINI_CHROMIUM_OS_WIN)
+  set(CREVENT_GROUP_SOURCES ${CREVENT_GROUP_SOURCES}
+    ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_device_source_win.cc
+  )
+elseif(MINI_CHROMIUM_OS_MAC)
+  set(CREVENT_GROUP_SOURCES ${CREVENT_GROUP_SOURCES}
+    ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_device_source_mac.mm
+    ${CREVENT_SOURCE_DIR}/power_monitor/thermal_state_observer_mac.h
+    ${CREVENT_SOURCE_DIR}/power_monitor/thermal_state_observer_mac.mm
+  )
+else()
+  set(CREVENT_GROUP_SOURCES ${CREVENT_GROUP_SOURCES}
+    ${CREVENT_SOURCE_DIR}/power_monitor/power_monitor_device_source_stub.cc
+  )
+endif()
+source_group("power_monitor" FILES ${CREVENT_GROUP_SOURCES})
+list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 
 # task
 set(CREVENT_GROUP_SOURCES
@@ -219,6 +250,8 @@ set(CREVENT_GROUP_SOURCES
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller.h
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller_impl.cc
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller_impl.h
+  ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller_power_monitor.cc
+  ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller_power_monitor.h
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller_with_message_pump_impl.cc
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/thread_controller_with_message_pump_impl.h
   ${CREVENT_SOURCE_DIR}/task/sequence_manager/time_domain.cc
