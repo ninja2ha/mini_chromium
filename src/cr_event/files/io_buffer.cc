@@ -9,7 +9,7 @@
 
 namespace cr {
 
-// --- IOBuffer ---
+// -- IOBuffer -----------------------------------------------------------------
 
 // TODO(eroman): IOBuffer is being converted to require buffer sizes and offsets
 // be specified as "size_t" rather than "int" (crbug.com/488553). To facilitate
@@ -25,7 +25,7 @@ void IOBuffer::AssertValidBufferSize(size_t size) {
 IOBuffer::IOBuffer() = default;
 
 IOBuffer::IOBuffer(cr::Span<char> span) : 
-  IOBuffer(cr::as_writable_bytes(span)){
+  IOBuffer(cr::AsBytes(span)){
 }
 
 IOBuffer::IOBuffer(cr::Span<uint8_t> span) : span_(span){
@@ -43,46 +43,7 @@ void IOBuffer::ClearSpan() {
   span_ = cr::Span<uint8_t>();
 }
 
-// --
-
-VectorIOBuffer::VectorIOBuffer(size_t s)
-    : vector_(s) {
-  SetSpan(vector_);
-}
-
-VectorIOBuffer::VectorIOBuffer(std::vector<uint8_t> vector)
-    : vector_(std::move(vector)) {
-  SetSpan(vector_);
-}
-
-VectorIOBuffer::VectorIOBuffer(cr::Span<const uint8_t> span)
-    : VectorIOBuffer(std::vector<uint8_t>(span.begin(), span.end())) {}
-
-VectorIOBuffer::~VectorIOBuffer() {
-  // Clear pointer before this destructor makes it dangle.
-  ClearSpan();
-}
-
-// ---
-
-StringIOBuffer::StringIOBuffer(StringPiece s) {
-  AssertValidBufferSize(s.size());
-
-  string_data_.assign(s.data(), s.size());
-  SetSpan(cr::as_writable_bytes(cr::Span<char>(string_data_)));
-}
-
-StringIOBuffer::StringIOBuffer(size_t s) {
-  string_data_.resize(s);
-  SetSpan(cr::as_writable_bytes(cr::Span<char>(string_data_)));
-}
-
-StringIOBuffer::~StringIOBuffer() {
-  ClearSpan();
-}
-
-// --
-
+// -- DrainableIOBuffer --------------------------------------------------------
 
 DrainableIOBuffer::DrainableIOBuffer(cr::RefPtr<IOBuffer> base, size_t size)
     : IOBuffer(base->first(size)), base_(std::move(base)) {}
@@ -107,8 +68,8 @@ void DrainableIOBuffer::SetOffset(int bytes) {
   int length = size() + used_;
   CR_CHECK(bytes <= length);
   used_ = bytes;
-  SetSpan(base_->span().subspan(cr::checked_cast<size_t>(used_),
-                                cr::checked_cast<size_t>(length - bytes)));
+  SetSpan(base_->span().subspan(cr::CheckedCast<size_t>(used_),
+                                cr::CheckedCast<size_t>(length - bytes)));
 }
 
 DrainableIOBuffer::~DrainableIOBuffer() {
@@ -117,7 +78,7 @@ DrainableIOBuffer::~DrainableIOBuffer() {
   ClearSpan();
 }
 
-// --- GrowableIOBuffer  ---
+// -- GrowableIOBuffer ---------------------------------------------------------
 
 GrowableIOBuffer::GrowableIOBuffer() = default;
 
@@ -161,28 +122,28 @@ int GrowableIOBuffer::RemainingCapacity() {
 Span<uint8_t> GrowableIOBuffer::everything() {
   return 
       cr::MakeSpan(
-          real_data_.get(), cr::checked_cast<size_t>(capacity_));
+          real_data_.get(), cr::CheckedCast<size_t>(capacity_));
 }
 
 Span<const uint8_t> GrowableIOBuffer::everything() const {
   return 
       cr::MakeSpan(
-          real_data_.get(), cr::checked_cast<size_t>(capacity_));
+          real_data_.get(), cr::CheckedCast<size_t>(capacity_));
 }
 
 Span<uint8_t> GrowableIOBuffer::span_before_offset() {
-  return everything().first(cr::checked_cast<size_t>(offset_));
+  return everything().first(cr::CheckedCast<size_t>(offset_));
 }
 
 Span<const uint8_t> GrowableIOBuffer::span_before_offset() const {
-  return everything().first(cr::checked_cast<size_t>(offset_));
+  return everything().first(cr::CheckedCast<size_t>(offset_));
 }
 
 GrowableIOBuffer::~GrowableIOBuffer() {
   ClearSpan();
 }
 
-// --- ReadIOBuffer --
+// -- ReadIOBuffer -------------------------------------------------------------
 
 ReadIOBuffer::ReadIOBuffer()
     : base_(cr::MakeRefCounted<cr::GrowableIOBuffer>()),
@@ -269,7 +230,7 @@ void ReadIOBuffer::DidConsume(int bytes) {
   }
 }
 
-// --- QueuedWriteIOBuffer --
+// -- QueuedWriteIOBuffer ------------------------------------------------------
 
 QueuedWriteIOBuffer::QueuedWriteIOBuffer()
     : total_size_(0),
@@ -302,7 +263,7 @@ bool QueuedWriteIOBuffer::Append(Span<const char>  data) {
 
   // If new data is the first pending data, updates data_.
   if (pending_data_.size() == 1) {
-    SetSpan(cr::as_writable_bytes(cr::Span<char>(*pending_data_.front())));
+    SetSpan(cr::AsBytes(cr::Span<char>(*pending_data_.front())));
   }
   return true;
 }
@@ -314,13 +275,13 @@ void QueuedWriteIOBuffer::DidConsume(int size) {
     return;
 
   if (size < GetSizeToWrite()) {
-    SetSpan(span().subspan(cr::checked_cast<size_t>(size)));
+    SetSpan(span().subspan(cr::CheckedCast<size_t>(size)));
   } else {  
     // size == GetSizeToWrite(). Updates data_ to next pending data.
     ClearSpan();
     pending_data_.pop();
     if (!IsEmpty()) {
-      SetSpan(cr::as_writable_bytes(cr::Span<char>(*pending_data_.front())));
+      SetSpan(cr::AsBytes(cr::Span<char>(*pending_data_.front())));
     }
   }
   total_size_ -= size;
