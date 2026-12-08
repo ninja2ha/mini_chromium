@@ -5,7 +5,15 @@
 
 #include "cr_base/net/ip_endpoint.h"
 
-#include "cr_base/compiler_config.h"
+#include <string.h>
+
+#include <tuple>
+
+#include "cr_base/logging/logging.h"
+#include "cr_base/byte_order.h"
+#include "cr_base/strings/string_number_conversions.h"
+#include "cr_base/net/ip_address.h"
+#include "cr_base/compiler_platform.h"
 
 #if defined(MINI_CHROMIUM_OS_WIN)
 #ifndef NOMINMAX
@@ -19,15 +27,6 @@ typedef struct IUnknown IUnknown;
 #include <netinet/in.h>
 #include <sys/socket.h>
 #endif
-
-#include <string.h>
-
-#include <tuple>
-
-#include "cr_base/logging/logging.h"
-#include "cr_base/byte_order.h"
-#include "cr_base/strings/string_number_conversions.h"
-#include "cr_base/net/ip_address.h"
 
 namespace cr {
 namespace net {
