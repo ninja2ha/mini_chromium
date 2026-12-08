@@ -182,6 +182,9 @@
     <ClCompile Include="..\..\..\src\cr_mojo\platform\platform_channel_server_endpoint.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\platform\platform_handle.cc" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\src\cr_mojo\CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

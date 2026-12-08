@@ -44,4 +44,7 @@
     <ClCompile Include="..\..\..\src\cr_mojo\channel_win.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\channel_mac.cc" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\..\..\src\cr_mojo\CMakeLists.txt" />
+  </ItemGroup>
 </Project>
