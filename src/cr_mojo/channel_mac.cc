@@ -585,6 +585,14 @@ class ChannelMac : public Channel,
 }  // namespace
 
 // static
+cr::RefPtr<Channel> Channel::Create(
+    Channel::Delegate* delegate,
+    ConnectionParams connection_params,
+    cr::RefPtr<cr::SingleThreadTaskRunner> io_task_runner) {
+  return new ChannelMac(delegate, std::move(connection_params), io_task_runner);
+}
+
+// static
 cr::RefPtr<Channel> Channel::CreateNamedServer(
     Delegate* delegate,
     const NamedPlatformChannel::Options& option,

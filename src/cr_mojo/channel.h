@@ -81,9 +81,16 @@ class CRMOJO_EXPORT Channel
     virtual void OnChannelError(Error error) = 0;
   };
 
-  // Creates or Connects a Channel by name, All I/O on the channel will be
-  // performed on |io_task_runner|. Note that ShutDown() MUST be called on the
-  // Channel some time before |delegate| is destroyed.
+  // Creates a new Channel around a |platform_handle|, taking ownership of the
+  // handle. All I/O on the handle will be performed on |io_task_runner|.
+  // Note that ShutDown() MUST be called on the Channel some time before
+  // |delegate| is destroyed.
+  static cr::RefPtr<Channel> Create(
+      Delegate* delegate,
+      ConnectionParams connection_params,
+      cr::RefPtr<cr::SingleThreadTaskRunner> io_task_runner);
+
+  // Warappers for Create.
   static cr::RefPtr<Channel> CreateNamedServer(
       Delegate* delegate,
       const NamedPlatformChannel::Options& option,
