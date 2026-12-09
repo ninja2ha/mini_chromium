@@ -39,8 +39,6 @@ int main(int argc, const char* argv[]) {
   cr::AtExitManager at_exit;
 
   cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::UI);
-  cr::RunLoop run_loop;
-
   cr::PowerMonitor::Initialize(std::make_unique<cr::PowerMonitorDeviceSource>());
 
   cr::SequencedTaskRunnerHandle::Get()->PostTask(
@@ -48,11 +46,12 @@ int main(int argc, const char* argv[]) {
         CR_LOG(Info) << "Hello chromium.";
       }));
 
-  cr::ThreadPoolInstance::Get()->CreateAndStartWithDefaultParams("tp");
-  cr::ThreadPool::PostTask(CR_FROM_HERE, cr::BindOnce([]{
-    CR_LOG(Info) << "CurrentTID:" << cr::PlatformThread::CurrentId();
-  }));
+  ///cr::ThreadPoolInstance::Get()->CreateAndStartWithDefaultParams("tp");
+  ///cr::ThreadPool::PostTask(CR_FROM_HERE, cr::BindOnce([]{
+  ///  CR_LOG(Info) << "CurrentTID:" << cr::PlatformThread::CurrentId();
+  ///}));
 
+  cr::RunLoop run_loop;
   cr::RepeatingTimer timer(
       CR_FROM_HERE, cr::TimeDelta::FromSeconds(1),
       cr::BindRepeating([](cr::RunLoop* run_loop) { 
@@ -64,11 +63,10 @@ int main(int argc, const char* argv[]) {
       }, cr::Unretained(&run_loop))
   );
   timer.Reset();
-
   run_loop.Run(CR_FROM_HERE);
 
-  cr::ThreadPoolInstance::Get()->Shutdown();
-  cr::ThreadPoolInstance::Get()->JoinForTesting();
-  cr::ThreadPoolInstance::Set(nullptr);
+  ///cr::ThreadPoolInstance::Get()->Shutdown();
+  ///cr::ThreadPoolInstance::Get()->JoinForTesting();
+  ///cr::ThreadPoolInstance::Set(nullptr);
   return 0;
 }
