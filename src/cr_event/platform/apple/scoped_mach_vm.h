@@ -43,7 +43,7 @@
 //   ScopedMachVM vm_owner(address, mach_vm_round_page(size));
 
 namespace cr {
-namespace mac {
+namespace apple {
 
 class CREVENT_EXPORT ScopedMachVM {
  public:

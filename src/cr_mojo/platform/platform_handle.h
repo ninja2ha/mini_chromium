@@ -118,7 +118,7 @@ class CRMOJO_EXPORT PlatformHandle {
       type_ = Type::kNone;
     return std::move(mach_send_);
   }
-  mach_port_t ReleaseMachSendRight() WARN_UNUSED_RESULT {
+  mach_port_t ReleaseMachSendRight() CR_WARN_UNUSED_RESULT {
     return TakeMachSendRight().release();
   }
 

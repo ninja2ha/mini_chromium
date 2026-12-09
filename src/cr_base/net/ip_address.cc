@@ -12,6 +12,7 @@
 #include <climits>
 
 #include "cr_base/logging/logging.h"
+#include "cr_base/stl_util.h"
 #include "cr_base/debug/alias.h"
 #include "cr_base/strings/strcat.h"
 #include "cr_base/strings/string_piece.h"
@@ -205,7 +206,7 @@ IPAddress::IPAddress(const uint8_t* address, size_t address_len)
 
 IPAddress::IPAddress(uint8_t b0, uint8_t b1, uint8_t b2, uint8_t b3) {
   const uint8_t bytes[] = {b0, b1, b2, b3};
-  ip_address_.Assign(bytes, std::size(bytes));
+  ip_address_.Assign(bytes, cr::size(bytes));
 }
 
 IPAddress::IPAddress(uint8_t b0,
@@ -226,7 +227,7 @@ IPAddress::IPAddress(uint8_t b0,
                      uint8_t b15) {
   const uint8_t bytes[] = {b0, b1, b2,  b3,  b4,  b5,  b6,  b7,
                            b8, b9, b10, b11, b12, b13, b14, b15};
-  ip_address_.Assign(bytes, std::size(bytes));
+  ip_address_.Assign(bytes, cr::size(bytes));
 }
 
 IPAddress::~IPAddress() = default;
@@ -435,7 +436,7 @@ IPAddress ConvertIPv4MappedIPv6ToIPv4(const IPAddress& address) {
   CR_CHECK(address.IsIPv4MappedIPv6());
 
   IPAddressBytes bytes;
-  bytes.Append(address.bytes().begin() + std::size(kIPv4MappedPrefix),
+  bytes.Append(address.bytes().begin() + cr::size(kIPv4MappedPrefix),
                address.bytes().end());
   return IPAddress(bytes);
 }

@@ -38,7 +38,7 @@ class CREVENT_EXPORT TaskTrackerPosix : public TaskTracker {
   // External synchronization is required between a call to this and a call to
   // RunTask().
   void set_io_thread_task_runner(
-      scoped_refptr<SingleThreadTaskRunner> io_thread_task_runner) {
+      RefPtr<SingleThreadTaskRunner> io_thread_task_runner) {
     io_thread_task_runner_ = std::move(io_thread_task_runner);
   }
 

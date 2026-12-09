@@ -7,8 +7,8 @@
 
 #include "cr_event/power_monitor/power_monitor_device_source.h"
 
-#include "cr_base/mac/foundation_util.h"
-#include "cr_base/mac/scoped_cftyperef.h"
+#include "cr_base/platform/apple/foundation_util.h"
+#include "cr_base/platform/apple/scoped_cftyperef.h"
 
 #include "cr_event/power_monitor/power_monitor.h"
 #include "cr_event/power_monitor/power_monitor_source.h"
@@ -56,7 +56,7 @@ bool PowerMonitorDeviceSource::IsOnBatteryPower() {
     }
 
     CR_DCHECK(
-        CFStringCompare(current_state, CFSTR(kIOPSBatteryPowerValue) == 0),
+        CFStringCompare(current_state, CFSTR(kIOPSBatteryPowerValue), 0) ==
         kCFCompareEqualTo)
         << "Power source state is not one of 3 documented values";
 

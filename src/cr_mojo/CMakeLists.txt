@@ -63,7 +63,7 @@ if (MINI_CHROMIUM_COMPONENT_BUILD)
     MINI_CHROMIUM_COMPONENT_BUILD
     CRMOJO_IMPLEMENTATION)
 else()
-  add_library(crmojo STATIC ${CRWINCORE_SOURCES})
+  add_library(crmojo STATIC ${CRMOJO_SOURCES})
 endif()
 
 # links libraries

@@ -38,13 +38,10 @@ int main(int argc, const char* argv[]) {
 
   cr::AtExitManager at_exit;
 
-#if defined(MINI_CHROMIUM_OS_WIN)
   cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::UI);
-  cr::PowerMonitor::Initialize(std::make_unique<cr::PowerMonitorDeviceSource>());
-#else
-  cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::IO);
-#endif
   cr::RunLoop run_loop;
+
+  cr::PowerMonitor::Initialize(std::make_unique<cr::PowerMonitorDeviceSource>());
 
   cr::SequencedTaskRunnerHandle::Get()->PostTask(
       CR_FROM_HERE, cr::BindOnce([]{

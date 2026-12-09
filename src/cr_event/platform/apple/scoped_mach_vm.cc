@@ -34,5 +34,5 @@ void ScopedMachVM::reset_unaligned(vm_address_t address, vm_size_t size) {
   size_ = size;
 }
 
-}  // namespace appl
+}  // namespace apple
 }  // namespace cr

@@ -5,12 +5,15 @@
 
 #include "cr_base/net/internal/ip_number_conversion.h"
 
+#include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <string>
 
 #include "cr_base/logging/logging.h"
 #include "cr_base/strings/string_util.h"
+#include "cr_base/compiler_platform.h"
 
 namespace cr {
 namespace net {
@@ -187,7 +190,6 @@ inline bool IsComponentChar(unsigned char c) {
   return IsCharOfType(c, CHAR_COMPONENT);
 }
 
-
 // Converts one of the character types that represent a numerical base to the
 // corresponding base.
 int BaseForType(SharedCharTypes type) {
@@ -202,6 +204,65 @@ int BaseForType(SharedCharTypes type) {
       return 0;
   }
 }
+
+#if !defined(MINI_CHROMIUM_OS_WIN)
+
+int _itoa_s(int value, char* buffer, size_t size_in_chars, int radix) {
+  const char* format_str;
+  if (radix == 10)
+    format_str = "%d";
+  else if (radix == 16)
+    format_str = "%x";
+  else
+    return EINVAL;
+
+  int written = snprintf(buffer, size_in_chars, format_str, value);
+  if (static_cast<size_t>(written) >= size_in_chars) {
+    // Output was truncated, or written was negative.
+    return EINVAL;
+  }
+  return 0;
+}
+
+int _itow_s(int value, char16_t* buffer, size_t size_in_chars, int radix) {
+  if (radix != 10)
+    return EINVAL;
+
+  // No more than 12 characters will be required for a 32-bit integer.
+  // Add an extra byte for the terminating null.
+  char temp[13];
+  int written = snprintf(temp, sizeof(temp), "%d", value);
+  if (static_cast<size_t>(written) >= size_in_chars) {
+    // Output was truncated, or written was negative.
+    return EINVAL;
+  }
+
+  for (int i = 0; i < written; ++i) {
+    buffer[i] = static_cast<char16_t>(temp[i]);
+  }
+  buffer[written] = '\0';
+  return 0;
+}
+
+// Secure template overloads for these functions
+template <size_t N>
+inline int _itoa_s(int value, char (&buffer)[N], int radix) {
+  return _itoa_s(value, buffer, N, radix);
+}
+
+template <size_t N>
+inline int _itow_s(int value, char16_t (&buffer)[N], int radix) {
+  return _itow_s(value, buffer, N, radix);
+}
+
+// _strtoui64 and strtoull behave the same
+inline unsigned long long _strtoui64(const char* nptr,
+                                     char** endptr,
+                                     int base) {
+  return strtoull(nptr, endptr, base);
+}
+
+#endif
 
 // -- ipv4 ---------------------------------------------------------------------
 

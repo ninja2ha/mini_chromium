@@ -306,10 +306,10 @@ class ChannelMac : public Channel,
     // line. The receive buffer is the same size as the send buffer, but there
     // also needs to be room to receive the trailer.
     const size_t mach_header_size =
-        sizeof(mach_msg_header_t) + sizeof(mach_msg_body_t));
+        sizeof(mach_msg_header_t) + sizeof(mach_msg_body_t);
     const size_t expected_message_size =
         round_msg(mach_header_size + sizeof(uint64_t) +
-                  message->data_num_bytes() + sizeof(mach_msg_audit_trailer_t));
+                  message->size() + sizeof(mach_msg_audit_trailer_t));
     const bool transfer_message_ool =
         expected_message_size >= send_buffer_.size();
 
@@ -413,7 +413,7 @@ class ChannelMac : public Channel,
       return;
     }
 
-    cr::ScopedMachMsgDestroy scoped_message(header);
+    cr::apple::ScopedMachMsgDestroy scoped_message(header);
 
     if (header->msgh_id == kChannelMacHandshakeMsgId) {
       buffer.Seek(0);

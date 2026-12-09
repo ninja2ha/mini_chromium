@@ -50,7 +50,7 @@ cr::apple::ScopedMachSendRight CloneMachPort(
   kern_return_t kr = mach_port_mod_refs(mach_task_self(), mach_port.get(),
                                         MACH_PORT_RIGHT_SEND, 1);
   if (kr != KERN_SUCCESS) {
-    CR_MACH_DLOG(ERROR, kr) << "mach_port_mod_refs";
+    CR_MACH_DLOG(Error, kr) << "mach_port_mod_refs";
     return cr::apple::ScopedMachSendRight();
   }
   return cr::apple::ScopedMachSendRight(mach_port.get());
