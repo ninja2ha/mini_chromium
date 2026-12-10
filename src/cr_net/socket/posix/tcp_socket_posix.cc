@@ -55,7 +55,7 @@ bool SetTCPKeepAlive(int fd, bool enable, int delay) {
   // Enabling TCP keepalives is the same on all platforms.
   int on = enable ? 1 : 0;
   if (setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &on, sizeof(on))) {
-    CR_PLOG(Error) << "Failed to set SO_KEEPALIVE on fd: " << fd;
+    CR_DPLOG(Error) << "Failed to set SO_KEEPALIVE on fd: " << fd;
     return false;
   }
 
@@ -68,17 +68,17 @@ bool SetTCPKeepAlive(int fd, bool enable, int delay) {
 
   // Set seconds until first TCP keep alive.
   if (setsockopt(fd, SOL_TCP, TCP_KEEPIDLE, &delay, sizeof(delay))) {
-    CR_PLOG(Error) << "Failed to set TCP_KEEPIDLE on fd: " << fd;
+    CR_DPLOG(Error) << "Failed to set TCP_KEEPIDLE on fd: " << fd;
     return false;
   }
   // Set seconds between TCP keep alives.
   if (setsockopt(fd, SOL_TCP, TCP_KEEPINTVL, &delay, sizeof(delay))) {
-    CR_PLOG(Error) << "Failed to set TCP_KEEPINTVL on fd: " << fd;
+    CR_DPLOG(Error) << "Failed to set TCP_KEEPINTVL on fd: " << fd;
     return false;
   }
 #elif defined(MINI_CHROMIUM_OS_APPLE)
   if (setsockopt(fd, IPPROTO_TCP, TCP_KEEPALIVE, &delay, sizeof(delay))) {
-    CR_PLOG(Error) << "Failed to set TCP_KEEPALIVE on fd: " << fd;
+    CR_DPLOG(Error) << "Failed to set TCP_KEEPALIVE on fd: " << fd;
     return false;
   }
 #endif
