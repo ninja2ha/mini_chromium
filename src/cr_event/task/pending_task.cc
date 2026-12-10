@@ -43,7 +43,12 @@ bool PendingTask::operator<(const PendingTask& other) const {
 }
 
 std::string PendingTask::ToString() const {
+#if defined(MINI_CHROMIUM_ARCH_CPU_32_BITS)
   std::string r = cr::StringPrintf("task_seq{%d}, ",sequence_num);
+#else
+  CR_DCHECK(sizeof(sequence_num) == 8);
+  std::string r = cr::StringPrintf("task_seq{%ll}, ", sequence_num);
+#endif
   r += posted_from.ToString();
   return r;
 }

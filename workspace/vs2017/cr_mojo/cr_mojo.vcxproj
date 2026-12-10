@@ -23,7 +23,7 @@
     <ProjectGuid>{F70606B1-F01B-449D-9D26-633D88657E9F}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>crmojo</RootNamespace>
-    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>7.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -74,21 +74,25 @@
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crmojo</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crmojo</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crmojo</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
+    <TargetName>crmojo</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -175,7 +179,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\src\cr_mojo\channel_win.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\connection_params.cc" />
-    <ClCompile Include="..\..\..\src\cr_mojo\main.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\platform\named_platform_channel.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\platform\named_platform_channel_win.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\platform\platform_channel_endpoint.cc" />

@@ -182,6 +182,7 @@
     <ClInclude Include="..\..\..\src\cr_event\observer_list.h" />
     <ClInclude Include="..\..\..\src\cr_event\observer_list_threadsafe.h" />
     <ClInclude Include="..\..\..\src\cr_event\platform\win\message_window.h" />
+    <ClInclude Include="..\..\..\src\cr_event\platform\win\object_watcher.h" />
     <ClInclude Include="..\..\..\src\cr_event\platform\win\windows_types.h" />
     <ClInclude Include="..\..\..\src\cr_event\post_task.h" />
     <ClInclude Include="..\..\..\src\cr_event\power_monitor\power_monitor.h" />
@@ -280,6 +281,7 @@
     <ClCompile Include="..\..\..\src\cr_event\message_pump\work_id_provider.cc" />
     <ClCompile Include="..\..\..\src\cr_event\observer_list_threadsafe.cc" />
     <ClCompile Include="..\..\..\src\cr_event\platform\win\message_window.cc" />
+    <ClCompile Include="..\..\..\src\cr_event\platform\win\object_watcher.cc" />
     <ClCompile Include="..\..\..\src\cr_event\post_task.cc" />
     <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor.cc" />
     <ClCompile Include="..\..\..\src\cr_event\power_monitor\power_monitor_device_source.cc" />

@@ -23,7 +23,6 @@
     <ClInclude Include="..\..\..\src\cr_mojo\channel.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\src\cr_mojo\main.cc" />
     <ClCompile Include="..\..\..\src\cr_mojo\platform\platform_handle.cc">
       <Filter>platform</Filter>
     </ClCompile>

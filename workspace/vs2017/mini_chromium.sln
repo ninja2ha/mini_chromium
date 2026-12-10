@@ -34,6 +34,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_mojo", "cr_mojo\cr_mojo.
 		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_net", "cr_net\cr_net.vcxproj", "{F8ACB2D2-6817-467D-BF56-85F6E516B241}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -82,6 +84,14 @@ Global
 		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x64.Build.0 = Release|x64
 		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x86.ActiveCfg = Release|Win32
 		{F70606B1-F01B-449D-9D26-633D88657E9F}.Release|x86.Build.0 = Release|Win32
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Debug|x64.ActiveCfg = Debug|x64
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Debug|x64.Build.0 = Debug|x64
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Debug|x86.ActiveCfg = Debug|Win32
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Debug|x86.Build.0 = Debug|Win32
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Release|x64.ActiveCfg = Release|x64
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Release|x64.Build.0 = Release|x64
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Release|x86.ActiveCfg = Release|Win32
+		{F8ACB2D2-6817-467D-BF56-85F6E516B241}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
