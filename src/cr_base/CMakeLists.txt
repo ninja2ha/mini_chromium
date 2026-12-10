@@ -22,7 +22,6 @@ set(CRBASE_SOURCES
   ${CRBASE_SOURCE_DIR}/environment.h
   ${CRBASE_SOURCE_DIR}/location.cc
   ${CRBASE_SOURCE_DIR}/location.h
-  ${CRBASE_SOURCE_DIR}/main.cc
   ${CRBASE_SOURCE_DIR}/stl_util.h
   ${CRBASE_SOURCE_DIR}/value_iterators.cc
   ${CRBASE_SOURCE_DIR}/value_iterators.h
@@ -382,7 +381,7 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/process/process.h
   ${CRBASE_SOURCE_DIR}/process/process_handle.cc
   ${CRBASE_SOURCE_DIR}/process/process_handle.h
-  ${CRBASE_SOURCE_DIR}/process/process_iterator.h
+  ${CRBASE_SOURCE_DIR}/process/process_iterator.cc
   ${CRBASE_SOURCE_DIR}/process/process_iterator.h
 )
 source_group("process" FILES ${CRBASE_GROUP_SOURCES})

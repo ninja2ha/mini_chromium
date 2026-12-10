@@ -107,17 +107,9 @@ else()
 endif()
 
 # win - dependencies
-##if (MINI_CHROMIUM_OS_WIN)
-##  set(CRBASE_LINK_LIBRARIES ${CRBASE_LINK_LIBRARIES}
-##    "winmm"
-##  )
-### apple - dependencies
-##elseif (MINI_CHROMIUM_OS_APPLE)
-##  find_library(FRAMEWORK_FOUNDATION Foundation REQUIRED)
-##  find_library(FRAMEWORK_CORE_FOUNDATION CoreFoundation REQUIRED)
-##  set(CRBASE_LINK_LIBRARIES ${CRBASE_LINK_LIBRARIES}
-##    ${FRAMEWORK_FOUNDATION}
-##    ${FRAMEWORK_CORE_FOUNDATION}
-##  )
-##endif()
-target_link_libraries(crnet PUBLIC crbase crevent)
+if (MINI_CHROMIUM_OS_WIN)
+  set(CRNET_LINK_LIBRARIES "ws2_32")
+# apple - dependencies
+elseif (MINI_CHROMIUM_OS_APPLE)
+endif()
+target_link_libraries(crnet PUBLIC ${CRNET_LINK_LIBRARIES} crbase crevent)

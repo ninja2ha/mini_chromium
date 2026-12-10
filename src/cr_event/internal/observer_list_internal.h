@@ -49,7 +49,7 @@ class CREVENT_EXPORT UncheckedObserverAdapter {
 // It wraps a WeakPtr<CheckedObserver> and allows a "null" pointer via
 // destruction to be distinguished from an observer marked for deferred removal
 // whilst an iteration is in progress.
-class CRBASE_EXPORT CheckedObserverAdapter {
+class CREVENT_EXPORT CheckedObserverAdapter {
  public:
   explicit CheckedObserverAdapter(const CheckedObserver* observer);
 

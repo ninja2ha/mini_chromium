@@ -25,8 +25,8 @@ namespace net {
 SocketDescriptor CreatePlatformSocket(int family, int type, int protocol) {
 #if defined(MINI_CHROMIUM_OS_WIN)
   EnsureWinsockInit();
-  SocketDescriptor result = ::WSASocket(family, type, protocol, nullptr, 0,
-                                        WSA_FLAG_OVERLAPPED);
+  SocketDescriptor result = ::WSASocketW(family, type, protocol, nullptr, 0,
+                                         WSA_FLAG_OVERLAPPED);
   if (result != kInvalidSocket && family == AF_INET6) {
     DWORD value = 0;
     if (setsockopt(result, IPPROTO_IPV6, IPV6_V6ONLY,

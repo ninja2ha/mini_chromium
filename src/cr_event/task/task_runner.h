@@ -58,7 +58,7 @@ struct TaskRunnerTraits;
 //
 //   - A TaskRunner that stores the list of posted tasks and has a
 //     method Run() that runs each runnable task in random order.
-class CRBASE_EXPORT TaskRunner
+class CREVENT_EXPORT TaskRunner
     : public RefCountedThreadSafe<TaskRunner, TaskRunnerTraits> {
  public:
   // Posts the given task to be run.  Returns true if the task may be

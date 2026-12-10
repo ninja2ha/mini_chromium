@@ -37,6 +37,14 @@ set(CREVENT_GROUP_SOURCES
 source_group("containers" FILES ${CREVENT_GROUP_SOURCES})
 list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 
+# files
+set(CREVENT_GROUP_SOURCES
+  ${CREVENT_SOURCE_DIR}/files/io_buffer.cc
+  ${CREVENT_SOURCE_DIR}/files/io_buffer.h
+)
+source_group("files" FILES ${CREVENT_GROUP_SOURCES})
+list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
+
 #files\\posix
 if (MINI_CHROMIUM_OS_POSIX)
   set(CREVENT_GROUP_SOURCES
@@ -107,6 +115,8 @@ if(MINI_CHROMIUM_OS_WIN)
   set(CREVENT_GROUP_SOURCES
     ${CREVENT_SOURCE_DIR}/platform/win/message_window.cc
     ${CREVENT_SOURCE_DIR}/platform/win/message_window.h
+    ${CREVENT_SOURCE_DIR}/platform/win/object_watcher.cc
+    ${CREVENT_SOURCE_DIR}/platform/win/object_watcher.h
     ${CREVENT_SOURCE_DIR}/platform/win/windows_types.h
   )
   source_group("platform\\win" FILES ${CREVENT_GROUP_SOURCES})

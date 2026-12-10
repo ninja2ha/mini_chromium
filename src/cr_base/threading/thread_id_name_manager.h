@@ -28,7 +28,7 @@ class CRBASE_EXPORT ThreadIdNameManager {
 
   class CRBASE_EXPORT Observer {
   public:
-    virtual ~Observer();
+    virtual ~Observer() = default;
 
     // Called on the thread whose name is changing, immediately after the name
     // is set. |name| is a pointer to a C string that is guaranteed to remain

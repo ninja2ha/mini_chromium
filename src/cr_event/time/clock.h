@@ -6,8 +6,9 @@
 #ifndef MINI_CHROMIUM_SRC_CREVENT_TIME_CLOCK_H_
 #define MINI_CHROMIUM_SRC_CREVENT_TIME_CLOCK_H_
 
-#include "cr_base/base_export.h"
 #include "cr_base/time/time.h"
+
+#include "cr_event/event_export.h"
 
 namespace cr {
 
@@ -26,7 +27,7 @@ namespace cr {
 //
 // See TickClock (base/time/tick_clock.h) for the equivalent interface for
 // TimeTicks.
-class CRBASE_EXPORT Clock {
+class CREVENT_EXPORT Clock {
  public:
   virtual ~Clock();
 

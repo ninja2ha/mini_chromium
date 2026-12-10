@@ -46,7 +46,7 @@ namespace internal {
 //
 // This wraps a number of bytes stored as int64_t, which covers the full range
 // of both ByteSize ([0...max(int64_t)]) and ByteSizeDelta.
-class ByteSizeBase {
+class CRBASE_EXPORT ByteSizeBase {
  public:
   ~ByteSizeBase() = default;
 
