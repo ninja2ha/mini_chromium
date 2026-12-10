@@ -40,7 +40,7 @@ include_directories(${MINI_CHROMIUM_SOURCE_DIR})
 
 if (MINI_CHROMIUM_COMPONENT_BUILD)
   add_library(crwincore SHARED ${CRWINCORE_SOURCES})
-  target_compile_definitions(crevent PRIVATE 
+  target_compile_definitions(crwincore PRIVATE 
     MINI_CHROMIUM_COMPONENT_BUILD
     CRWINCORE_IMPLEMENTATION)
 else()
