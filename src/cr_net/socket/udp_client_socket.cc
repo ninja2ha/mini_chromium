@@ -17,10 +17,16 @@ UDPClientSocket::UDPClientSocket(DatagramSocket::BindType bind_type)
 UDPClientSocket::~UDPClientSocket() = default;
 
 int UDPClientSocket::Connect(const IPEndPoint& address) {
-  int rv = socket_.Open(address.GetFamily());
+  CR_CHECK(!connect_called_);
+  connect_called_ = true;
+  int rv = OK;
+  if (!adopted_opened_socket_) {
+    rv = socket_.Open(address.GetFamily());
+  }
   if (rv != OK)
     return rv;
-  return socket_.Connect(address);
+  rv = socket_.Connect(address);
+  return rv;
 }
 
 int UDPClientSocket::Read(IOBuffer* buf,
@@ -38,6 +44,7 @@ int UDPClientSocket::Write(
 
 void UDPClientSocket::Close() {
   socket_.Close();
+  adopted_opened_socket_ = false;
 }
 
 int UDPClientSocket::GetPeerAddress(IPEndPoint* address) const {
@@ -84,6 +91,15 @@ void UDPClientSocket::SetIOSNetworkServiceType(int ios_network_service_type) {
 #if defined(MINI_CHROMIUM_OS_POSIX)
   socket_.SetIOSNetworkServiceType(ios_network_service_type);
 #endif
+}
+
+int UDPClientSocket::AdoptOpenedSocket(AddressFamily address_family,
+  SocketDescriptor socket) {
+  int rv = socket_.AdoptOpenedSocket(address_family, socket);
+  if (rv == OK) {
+    adopted_opened_socket_ = true;
+  }
+  return rv;
 }
 
 }  // namespace net

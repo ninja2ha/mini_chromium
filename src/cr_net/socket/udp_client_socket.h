@@ -47,8 +47,15 @@ class CRNET_EXPORT UDPClientSocket : public DatagramClientSocket {
   int SetMulticastInterface(uint32_t interface_index) override;
   void SetIOSNetworkServiceType(int ios_network_service_type) override;
 
+  // Takes ownership of an opened but unconnected and unbound `socket`. This
+  // method must be called after UseNonBlockingIO, otherwise the adopted socket
+  // will not have the non-blocking IO flag set.
+  int AdoptOpenedSocket(AddressFamily address_family, SocketDescriptor socket);
+
  private:
   UDPSocket socket_;
+  bool adopted_opened_socket_ = false;
+  bool connect_called_ = false;
 };
 
 }  // namespace net
