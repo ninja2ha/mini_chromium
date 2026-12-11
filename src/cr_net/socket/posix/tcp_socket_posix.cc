@@ -146,8 +146,7 @@ int TCPSocketPosix::AdoptConnectedSocket(SocketDescriptor socket,
   CR_DCHECK(!socket_);
 
   SockaddrStorage storage;
-  if (!peer_address.ToSockAddr(storage.addr, 
-                               reinterpret_cast<int*>(&storage.addr_len)) &&
+  if (!peer_address.ToSockAddr(storage.addr, &storage.addr_len) &&
       // For backward compatibility, allows the empty address.
       !(peer_address == IPEndPoint())) {
     return ERR_ADDRESS_INVALID;
@@ -174,8 +173,7 @@ int TCPSocketPosix::Bind(const IPEndPoint& address) {
   CR_DCHECK(socket_);
 
   SockaddrStorage storage;
-  if (!address.ToSockAddr(storage.addr, 
-                          reinterpret_cast<int*>(&storage.addr_len)))
+  if (!address.ToSockAddr(storage.addr, &storage.addr_len))
     return ERR_ADDRESS_INVALID;
 
   return socket_->Bind(storage);
@@ -208,8 +206,7 @@ int TCPSocketPosix::Connect(const IPEndPoint& address,
   CR_DCHECK(socket_);
 
   SockaddrStorage storage;
-  if (!address.ToSockAddr(storage.addr, 
-                          reinterpret_cast<int*>(&storage.addr_len)))
+  if (!address.ToSockAddr(storage.addr, &storage.addr_len))
     return ERR_ADDRESS_INVALID;
 
   int rv = socket_->Connect(

@@ -114,7 +114,7 @@ int IPEndPoint::GetSockAddrFamily() const {
 }
 
 bool IPEndPoint::ToSockAddr(struct sockaddr* address,
-                            int* address_length) const {
+                            socklen_t* address_length) const {
   CR_DCHECK(address);
   CR_DCHECK(address_length);
   switch (address_.size()) {

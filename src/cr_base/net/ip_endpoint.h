@@ -14,8 +14,14 @@
 #include "cr_base/net/address_family.h"
 #include "cr_base/net/ip_address.h"
 #include "cr_base/compiler_specific.h"
+#include "cr_base/compiler_platform.h"
 
 struct sockaddr;
+#if defined(MINI_CHROMIUM_OS_WIN)
+typedef int socklen_t;
+#else
+#include <sys/socket.h>
+#endif
 
 namespace cr {
 namespace net {
@@ -46,7 +52,7 @@ class CRBASE_EXPORT IPEndPoint {
   //    size of data in |address| available.  On output, it is the size of
   //    the address that was copied into |address|.
   // Returns true on success, false on failure.
-  bool ToSockAddr(struct sockaddr* address, int* address_length) const
+  bool ToSockAddr(struct sockaddr* address, socklen_t* address_length) const
       CR_WARN_UNUSED_RESULT;
 
   // Convert from a sockaddr struct.

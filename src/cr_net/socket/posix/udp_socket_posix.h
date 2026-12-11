@@ -283,7 +283,7 @@ class CRNET_EXPORT UDPSocketPosix {
     void OnFileCanWriteWithoutBlocking(int /* fd */) override {}
 
    private:
-    const UDPSocketPosix* socket_;
+    UDPSocketPosix* socket_;
   };
 
   class WriteWatcher : public cr::MessagePumpForIO::FdWatcher {
@@ -300,7 +300,7 @@ class CRNET_EXPORT UDPSocketPosix {
     void OnFileCanWriteWithoutBlocking(int /* fd */) override;
 
    private:
-    const UDPSocketPosix* socket_;
+    UDPSocketPosix* socket_;
   };
 
   void DoReadCallback(int rv);

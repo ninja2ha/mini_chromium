@@ -359,8 +359,8 @@ int UDPSocketPosix::SendToOrWrite(IOBuffer* buf,
   CR_DCHECK(!callback.is_null());  // Synchronous operation not supported
   CR_DCHECK(buf_len > 0);
 
-  if (int result = InternalSendTo(buf, buf_len, address);
-      result != ERR_IO_PENDING) {
+  int result = InternalSendTo(buf, buf_len, address);
+  if (result != ERR_IO_PENDING) {
     return result;
   }
 
