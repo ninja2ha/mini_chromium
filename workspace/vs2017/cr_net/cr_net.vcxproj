@@ -74,25 +74,25 @@
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crnet</TargetName>
+    <TargetName>crNet</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crnet</TargetName>
+    <TargetName>crNet</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crnet</TargetName>
+    <TargetName>crNet</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crnet</TargetName>
+    <TargetName>crNet</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
@@ -175,7 +175,10 @@
     <ClCompile Include="..\..\..\src\cr_net\socket\stream_client_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\tcp_client_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\tcp_server_socket.cc" />
+    <ClCompile Include="..\..\..\src\cr_net\socket\udp_client_socket.cc" />
+    <ClCompile Include="..\..\..\src\cr_net\socket\udp_server_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\win\tcp_socket_win.cc" />
+    <ClCompile Include="..\..\..\src\cr_net\socket\win\udp_socket_win.cc" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src\cr_net\base\address_list.h" />
@@ -189,6 +192,10 @@
     <ClInclude Include="..\..\..\src\cr_net\base\win\winsock_util.h" />
     <ClInclude Include="..\..\..\src\cr_net\network\network_activity_monitor.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\connection_attempts.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\datagram_client_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\datagram_server_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\datagram_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\diff_serv_code_point.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\socket_options.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\stream_server_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\socket.h" />
@@ -197,7 +204,11 @@
     <ClInclude Include="..\..\..\src\cr_net\socket\tcp_client_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\tcp_server_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\tcp_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\udp_client_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\udp_server_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\udp_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\win\tcp_socket_win.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\win\udp_socket_win.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\..\..\src\cr_net\CMakeLists.txt" />

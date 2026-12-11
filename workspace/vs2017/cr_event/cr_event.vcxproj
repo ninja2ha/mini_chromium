@@ -23,7 +23,7 @@
     <ProjectGuid>{A67FB548-AA4A-438A-BCD1-C3A412780C7E}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <RootNamespace>crevent</RootNamespace>
-    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>7.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -74,25 +74,25 @@
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crevent</TargetName>
+    <TargetName>crEvent</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crevent</TargetName>
+    <TargetName>crEvent</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crevent</TargetName>
+    <TargetName>crEvent</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crevent</TargetName>
+    <TargetName>crEvent</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>

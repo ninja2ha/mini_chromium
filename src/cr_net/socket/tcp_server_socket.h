@@ -7,8 +7,6 @@
 
 #include <memory>
 
-#include "cr_base/net/ip_endpoint.h"
-
 #include "cr_net/base/net_export.h"
 #include "cr_net/base/completion_callback.h"
 #include "cr_net/socket/stream_server_socket.h"
@@ -17,6 +15,9 @@
 
 namespace cr {
 namespace net {
+
+// included in cr_base/net/ip_endpoint.h
+class IPEndPoint;
 
 // A server socket that uses TCP as the transport layer.
 class CRNET_EXPORT TCPServerSocket : public StreamServerSocket {

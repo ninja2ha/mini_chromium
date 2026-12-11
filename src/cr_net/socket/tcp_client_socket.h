@@ -42,6 +42,7 @@
 namespace cr {
 namespace net {
 
+// included in cr_base/net/ip_endpoint.h
 class IPEndPoint;
 
 // A client socket that uses TCP as the transport layer.

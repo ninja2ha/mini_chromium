@@ -74,25 +74,25 @@
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crwincore</TargetName>
+    <TargetName>crWinCore</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crwincore</TargetName>
+    <TargetName>crWinCore</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crwincore</TargetName>
+    <TargetName>crWinCore</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <LinkIncremental>false</LinkIncremental>
     <OutDir>$(SolutionDir)build\output\$(Configuration)_$(PlatformShortName)\</OutDir>
     <IntDir>$(SolutionDir)build\objects\$(Configuration)_$(PlatformShortName)\$(ProjectName)\</IntDir>
-    <TargetName>crwincore</TargetName>
+    <TargetName>crWinCore</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>

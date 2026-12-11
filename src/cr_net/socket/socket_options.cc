@@ -15,6 +15,8 @@
 #endif
 typedef struct IUnknown IUnknown;  // fixs bugs in vs2017_xp
 #include <winsock2.h>
+#include <ws2tcpip.h>
+
 #elif defined(MINI_CHROMIUM_OS_POSIX)
 #include <netinet/in.h>
 #include <netinet/tcp.h>
@@ -84,6 +86,17 @@ int SetSocketSendBufferSize(SocketDescriptor fd, int32_t size) {
   int net_error = (rv == -1) ? MapSystemError(os_error) : OK;
   CR_DCHECK(!rv) << "Could not set socket receive buffer size: " << net_error;
   return net_error;
+}
+
+int SetIPv6Only(SocketDescriptor fd, bool ipv6_only) {
+#if defined(MINI_CHROMIUM_OS_WIN)
+  DWORD on = ipv6_only ? 1 : 0;
+#elif defined(MINI_CHROMIUM_OS_POSIX)
+  int on = ipv6_only ? 1 : 0;
+#endif
+  int rv = setsockopt(fd, IPPROTO_IPV6, IPV6_V6ONLY,
+    reinterpret_cast<const char*>(&on), sizeof(on));
+  return rv == -1 ? MapSystemError(errno) : OK;
 }
 
 }  // namespace net

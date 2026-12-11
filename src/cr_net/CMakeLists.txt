@@ -48,6 +48,10 @@ endif()
 # socket
 set(CRNET_GROUP_SOURCES
   ${CRNET_SOURCE_DIR}/socket/connection_attempts.h
+  ${CRNET_SOURCE_DIR}/socket/datagram_client_socket.h
+  ${CRNET_SOURCE_DIR}/socket/datagram_server_socket.h
+  ${CRNET_SOURCE_DIR}/socket/datagram_socket.h
+  ${CRNET_SOURCE_DIR}/socket/diff_serv_code_point.h
   ${CRNET_SOURCE_DIR}/socket/socket.cc
   ${CRNET_SOURCE_DIR}/socket/socket.h
   ${CRNET_SOURCE_DIR}/socket/socket_descriptor.cc
@@ -63,6 +67,11 @@ set(CRNET_GROUP_SOURCES
   ${CRNET_SOURCE_DIR}/socket/tcp_server_socket.cc
   ${CRNET_SOURCE_DIR}/socket/tcp_server_socket.h
   ${CRNET_SOURCE_DIR}/socket/tcp_socket.h
+  ${CRNET_SOURCE_DIR}/socket/udp_client_socket.cc
+  ${CRNET_SOURCE_DIR}/socket/udp_client_socket.h
+  ${CRNET_SOURCE_DIR}/socket/udp_server_socket.cc
+  ${CRNET_SOURCE_DIR}/socket/udp_server_socket.h
+  ${CRNET_SOURCE_DIR}/socket/udp_socket.h
 )
 source_group("socket" FILES ${CRNET_GROUP_SOURCES})
 list(APPEND CRNET_SOURCES ${CRNET_GROUP_SOURCES})
@@ -82,6 +91,8 @@ elseif(MINI_CHROMIUM_OS_POSIX)
     ${CRNET_SOURCE_DIR}/socket/posix/socket_posix.h
     ${CRNET_SOURCE_DIR}/socket/posix/tcp_socket_posix.cc
     ${CRNET_SOURCE_DIR}/socket/posix/tcp_socket_posix.h
+    ${CRNET_SOURCE_DIR}/socket/posix/udp_socket_posix.cc
+    ${CRNET_SOURCE_DIR}/socket/posix/udp_socket_posix.h
   )
   source_group("socket\\posix" FILES ${CRNET_GROUP_SOURCES})
   list(APPEND CRNET_SOURCES ${CRNET_GROUP_SOURCES})

@@ -63,6 +63,15 @@
     <ClCompile Include="..\..\..\src\cr_net\socket\win\tcp_socket_win.cc">
       <Filter>socket\win</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_net\socket\win\udp_socket_win.cc">
+      <Filter>socket\win</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_net\socket\udp_client_socket.cc">
+      <Filter>socket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_net\socket\udp_server_socket.cc">
+      <Filter>socket</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src\cr_net\base\address_list.h">
@@ -124,6 +133,30 @@
     </ClInclude>
     <ClInclude Include="..\..\..\src\cr_net\socket\win\tcp_socket_win.h">
       <Filter>socket\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\datagram_client_socket.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\datagram_server_socket.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\datagram_socket.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\diff_serv_code_point.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\win\udp_socket_win.h">
+      <Filter>socket\win</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\udp_socket.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\udp_client_socket.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\udp_server_socket.h">
+      <Filter>socket</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

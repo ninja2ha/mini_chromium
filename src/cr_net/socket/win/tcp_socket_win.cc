@@ -81,7 +81,7 @@ int MapConnectError(int os_error) {
   }
 }
 
-bool SetNonBlockingAndGetError(int fd, int* os_error) {
+bool SetNonBlockingAndGetError(SOCKET fd, int* os_error) {
   unsigned long nonblocking = 1;
 
   bool ret = !ioctlsocket(fd, FIONBIO, &nonblocking);
@@ -724,9 +724,9 @@ void TCPSocketWin::DetachFromThread() {
 int TCPSocketWin::AcceptInternal(std::unique_ptr<TCPSocketWin>* socket,
                                  IPEndPoint* address) {
   SockaddrStorage storage;
-  int new_socket = accept(socket_, storage.addr, &storage.addr_len);
+  SOCKET new_socket = accept(socket_, storage.addr, &storage.addr_len);
   int os_error = WSAGetLastError();
-  if (new_socket < 0) {
+  if (static_cast<int>(new_socket) < 0) {
     int net_error = MapSystemError(os_error);
     ///if (net_error != ERR_IO_PENDING)
     ///  net_log_.EndEventWithNetErrorCode(NetLogEventType::TCP_ACCEPT, net_error);
