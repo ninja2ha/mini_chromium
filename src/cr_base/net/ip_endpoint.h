@@ -60,7 +60,7 @@ class CRBASE_EXPORT IPEndPoint {
   // |address_length| is the length of |address|.
   // Returns true on success, false on failure.
   bool FromSockAddr(const struct sockaddr* address,
-                    size_t address_length) CR_WARN_UNUSED_RESULT;
+                    socklen_t address_length) CR_WARN_UNUSED_RESULT;
 
   // Returns value as a string (e.g. "127.0.0.1:80"). Returns the empty string
   // when |address_| is invalid (the port will be ignored).

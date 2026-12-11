@@ -150,7 +150,7 @@ bool IPEndPoint::ToSockAddr(struct sockaddr* address,
 }
 
 bool IPEndPoint::FromSockAddr(const struct sockaddr* sock_addr,
-                              size_t sock_addr_len) {
+                              socklen_t sock_addr_len) {
   CR_DCHECK(sock_addr);
 
   const uint8_t* address;
