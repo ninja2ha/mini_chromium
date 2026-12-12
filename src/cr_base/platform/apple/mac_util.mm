@@ -24,7 +24,7 @@ namespace {
 // implementation detail and its result is meant to be cached by
 // MacOSVersionInternal().
 int DarwinMajorVersionInternal() {
-  // base::OperatingSystemVersionNumbers() at one time called Gestalt(), which
+  // cr::OperatingSystemVersionNumbers() at one time called Gestalt(), which
   // was observed to be able to spawn threads (see https://crbug.com/53200).
   // Nowadays that function calls -[NSProcessInfo operatingSystemVersion], whose
   // current implementation does things like hit the file system, which is

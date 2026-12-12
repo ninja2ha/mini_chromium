@@ -22,6 +22,7 @@
 
 #if defined(MINI_CHROMIUM_OS_APPLE)
 #include "cr_base/platform/apple/scoped_nsautorelease_pool.h"
+#include "cr_base/platform/apple/mac_util.h"
 #endif
 
 int main(int argc, const char* argv[]) {
@@ -37,6 +38,10 @@ int main(int argc, const char* argv[]) {
   cr::logging::InitializeConfig(config);
 
   cr::AtExitManager at_exit;
+
+#if defined(MINI_CHROMIUM_OS_APPLE)
+  CR_LOG(Info) << "MacOSVersion:" << cr::apple::MacOSVersion();
+#endif
 
   cr::SingleThreadTaskExecutor task_executor(cr::MessagePumpType::UI);
   cr::PowerMonitor::Initialize(std::make_unique<cr::PowerMonitorDeviceSource>());
