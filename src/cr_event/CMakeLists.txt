@@ -37,12 +37,12 @@ set(CREVENT_GROUP_SOURCES
 source_group("containers" FILES ${CREVENT_GROUP_SOURCES})
 list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 
-# files
+# buffer
 set(CREVENT_GROUP_SOURCES
-  ${CREVENT_SOURCE_DIR}/files/io_buffer.cc
-  ${CREVENT_SOURCE_DIR}/files/io_buffer.h
+  ${CREVENT_SOURCE_DIR}/buffer/io_buffer.cc
+  ${CREVENT_SOURCE_DIR}/buffer/io_buffer.h
 )
-source_group("files" FILES ${CREVENT_GROUP_SOURCES})
+source_group("buffer" FILES ${CREVENT_GROUP_SOURCES})
 list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 
 #files\\posix

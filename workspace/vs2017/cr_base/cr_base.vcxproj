@@ -224,6 +224,7 @@
     <ClInclude Include="..\..\..\src\cr_base\logging\logging.h" />
     <ClInclude Include="..\..\..\src\cr_base\logging\logging_strerror.h" />
     <ClInclude Include="..\..\..\src\cr_base\logging\logging_types.h" />
+    <ClInclude Include="..\..\..\src\cr_base\memory\aligned_memory.h" />
     <ClInclude Include="..\..\..\src\cr_base\memory\internal\atomic_ref_count.h" />
     <ClInclude Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.h" />
     <ClInclude Include="..\..\..\src\cr_base\memory\no_destructor.h" />
@@ -250,7 +251,6 @@
     <ClInclude Include="..\..\..\src\cr_base\numerics\ranges.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\safe_conversions.h" />
     <ClInclude Include="..\..\..\src\cr_base\numerics\safe_math.h" />
-    <ClInclude Include="..\..\..\src\cr_base\platform\apple\mac_util.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_bstr.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_comptr.h" />
     <ClInclude Include="..\..\..\src\cr_base\platform\win\com\scoped_com_initializer.h" />
@@ -362,6 +362,7 @@
     <ClCompile Include="..\..\..\src\cr_base\location.cc" />
     <ClCompile Include="..\..\..\src\cr_base\logging\logging.cc" />
     <ClCompile Include="..\..\..\src\cr_base\logging\logging_strerror.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\memory\aligned_memory.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\internal\lazy_instance_helpers.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\ptr_util.cc" />
     <ClCompile Include="..\..\..\src\cr_base\memory\ref_counted.cc" />
@@ -441,7 +442,6 @@
     <ClCompile Include="..\..\..\src\cr_base\version_info\file_version_info_win.cc" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\src\cr_base\platform\apple\mac_util.mm" />
     <None Include="..\..\..\src\cr_base\third_party\double_conversion\LICENSE" />
     <None Include="..\..\..\src\cr_base\third_party\double_conversion\README.chromium" />
     <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE" />

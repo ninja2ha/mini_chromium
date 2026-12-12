@@ -24,7 +24,7 @@
 #include "cr_base/platform/posix/eintr_wrapper.h"
 #include "cr_base/compiler_platform.h"
 
-#include "cr_event/files/io_buffer.h"
+#include "cr_event/buffer/io_buffer.h"
 
 #include "cr_net/base/address_list.h"
 #include "cr_net/base/net_errors.h"

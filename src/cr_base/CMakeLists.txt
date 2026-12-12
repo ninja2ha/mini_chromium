@@ -212,6 +212,8 @@ endif()
 
 # memory
 set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/memory/aligned_memory.cc
+  ${CRBASE_SOURCE_DIR}/memory/aligned_memory.h
   ${CRBASE_SOURCE_DIR}/memory/no_destructor.h
   ${CRBASE_SOURCE_DIR}/memory/ptr_util.cc
   ${CRBASE_SOURCE_DIR}/memory/ptr_util.h

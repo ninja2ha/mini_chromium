@@ -165,12 +165,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\src\cr_event\buffer\io_buffer.h" />
     <ClInclude Include="..\..\..\src\cr_event\containers\id_map.h" />
     <ClInclude Include="..\..\..\src\cr_event\containers\intrusive_heap.h" />
     <ClInclude Include="..\..\..\src\cr_event\containers\linked_list.h" />
     <ClInclude Include="..\..\..\src\cr_event\current_thread.h" />
     <ClInclude Include="..\..\..\src\cr_event\event_export.h" />
-    <ClInclude Include="..\..\..\src\cr_event\files\io_buffer.h" />
     <ClInclude Include="..\..\..\src\cr_event\internal\observer_list_internal.h" />
     <ClInclude Include="..\..\..\src\cr_event\internal\observer_list_types.h" />
     <ClInclude Include="..\..\..\src\cr_event\internal\parameter_pack.h" />
@@ -273,10 +273,10 @@
     <ClInclude Include="..\..\..\src\cr_event\time\tick_clock.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\src\cr_event\buffer\io_buffer.cc" />
     <ClCompile Include="..\..\..\src\cr_event\containers\intrusive_heap.cc" />
     <ClCompile Include="..\..\..\src\cr_event\containers\linked_list.cc" />
     <ClCompile Include="..\..\..\src\cr_event\current_thread.cc" />
-    <ClCompile Include="..\..\..\src\cr_event\files\io_buffer.cc" />
     <ClCompile Include="..\..\..\src\cr_event\internal\observer_list_internal.cc" />
     <ClCompile Include="..\..\..\src\cr_event\internal\observer_list_types.cc" />
     <ClCompile Include="..\..\..\src\cr_event\message_pump\message_pump.cc" />

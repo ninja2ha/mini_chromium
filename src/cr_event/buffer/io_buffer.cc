@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // * VERSION: 140.0.7339.264
 
-#include "cr_event/files/io_buffer.h"
+#include "cr_event/buffer/io_buffer.h"
 
 #include "cr_base/numerics/safe_math.h"
 
@@ -41,6 +41,21 @@ void IOBuffer::SetSpan(cr::Span<uint8_t> span) {
 
 void IOBuffer::ClearSpan() {
   span_ = cr::Span<uint8_t>();
+}
+
+// -- StringIOBuffer -----------------------------------------------------------
+
+StringIOBuffer::StringIOBuffer(std::string s) : string_data_(std::move(s)) {
+  // Can't pass `s.data()` directly to IOBuffer constructor since moving
+  // from `s` may invalidate it. This is especially true for libc++ short
+  // string optimization where the data may be held in the string variable
+  // itself, instead of in a movable backing store.
+  SetSpan(cr::AsBytes(cr::MakeSpan(string_data_)));
+}
+
+StringIOBuffer::~StringIOBuffer() {
+  // Clear pointer before this destructor makes it dangle.
+  ClearSpan();
 }
 
 // -- DrainableIOBuffer --------------------------------------------------------

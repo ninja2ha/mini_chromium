@@ -14,7 +14,7 @@
 
 namespace cr {
 
-// included in cr_event/files/io_buffer.h
+// included in cr_event/buffer/io_buffer.h
 class IOBuffer;
 
 namespace net {

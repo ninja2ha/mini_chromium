@@ -445,9 +445,6 @@
     <ClInclude Include="..\..\..\src\cr_base\numerics\ranges.h">
       <Filter>numerics</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\src\cr_base\platform\apple\mac_util.h">
-      <Filter>platform\apple</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\..\src\cr_base\threading\thread_tick.h">
       <Filter>threading</Filter>
     </ClInclude>
@@ -465,6 +462,9 @@
     </ClInclude>
     <ClInclude Include="..\..\..\src\cr_base\net\internal\parse_number.h">
       <Filter>net\internal</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\memory\aligned_memory.h">
+      <Filter>memory</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -761,6 +761,9 @@
     <ClCompile Include="..\..\..\src\cr_base\net\internal\parse_number.cc">
       <Filter>net\internal</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\memory\aligned_memory.cc">
+      <Filter>memory</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="debug">
@@ -886,9 +889,6 @@
     <Filter Include="buffer\internal">
       <UniqueIdentifier>{ee49719a-77a1-4316-8658-04afaf5b336d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="platform\apple">
-      <UniqueIdentifier>{ed467a43-c8b2-485e-acf9-7c58542dfd52}</UniqueIdentifier>
-    </Filter>
     <Filter Include="net">
       <UniqueIdentifier>{88794b8a-0452-4c92-9507-f69a347028e3}</UniqueIdentifier>
     </Filter>
@@ -914,9 +914,6 @@
     </None>
     <None Include="..\..\..\src\cr_base\version_info\file_version_info_apple.mm">
       <Filter>version_info</Filter>
-    </None>
-    <None Include="..\..\..\src\cr_base\platform\apple\mac_util.mm">
-      <Filter>platform\apple</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

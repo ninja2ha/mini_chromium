@@ -3,8 +3,8 @@
 // found in the LICENSE file.
 // * VERSION: 140.0.7339.264
 
-#ifndef MINI_CHROMIUM_SRC_CREVENT_FILES_IO_BUFFER_H_
-#define MINI_CHROMIUM_SRC_CREVENT_FILES_IO_BUFFER_H_
+#ifndef MINI_CHROMIUM_SRC_CREVENT_BUFFER_IO_BUFFER_H_
+#define MINI_CHROMIUM_SRC_CREVENT_BUFFER_IO_BUFFER_H_
 
 #include <memory>
 #include <vector>
@@ -122,6 +122,18 @@ class CREVENT_EXPORT IOBuffer : public cr::RefCountedThreadSafe<IOBuffer> {
   cr::Span<uint8_t> span_;
 };
 
+// This is a read only IOBuffer.  The data is stored in a string and
+// the IOBuffer interface does not provide a proper way to modify it.
+class CREVENT_EXPORT StringIOBuffer : public IOBuffer {
+public:
+  explicit StringIOBuffer(std::string s);
+
+private:
+  ~StringIOBuffer() override;
+
+  std::string string_data_;
+};
+
 // This version wraps an existing IOBuffer and provides convenient functions
 // to progressively read all the data. The values returned by size() and bytes()
 // are updated as bytes are consumed from the buffer.
@@ -131,7 +143,7 @@ class CREVENT_EXPORT IOBuffer : public cr::RefCountedThreadSafe<IOBuffer> {
 // than char*. DrainableIOBuffer can be used as follows:
 //
 // // payload is the IOBuffer containing the data to be written.
-// buf = base::MakeRefCounted<DrainableIOBuffer>(payload, payload_size);
+// buf = cr::MakeRefCounted<DrainableIOBuffer>(payload, payload_size);
 //
 // while (buf->BytesRemaining() > 0) {
 //   // Write() takes an IOBuffer. If it takes char*, we could
@@ -341,4 +353,4 @@ private:
 
 }  // namespace cr
 
-#endif  // MINI_CHROMIUM_SRC_CREVENT_FILES_IO_BUFFER_H_
+#endif  // MINI_CHROMIUM_SRC_CREVENT_BUFFER_IO_BUFFER_H_

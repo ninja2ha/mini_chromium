@@ -13,7 +13,7 @@
 #include "cr_base/memory/ref_counted.h"
 #include "cr_base/compiler_platform.h"
 
-#include "cr_event/files/io_buffer.h"
+#include "cr_event/buffer/io_buffer.h"
 #include "cr_event/task/sequenced_task_runner.h"
 
 #include "cr_mojo/mojo_export.h"
