@@ -44,3 +44,4 @@ endif()
 
 # samples
 add_subdirectory(${MINI_CHROMIUM_SAMPLES_DIR}/cr_event)
+add_subdirectory(${MINI_CHROMIUM_SAMPLES_DIR}/cr_mojo)
