@@ -89,6 +89,9 @@ class ChannelWin : public Channel,
   }
 
   void Write(MessagePtr message) override {
+    if (message->size() == 0)
+      return ;
+
     bool write_error = false;
     {
       cr::AutoLock lock(write_lock_);
