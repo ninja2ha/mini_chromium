@@ -23,7 +23,7 @@
 #include "cr_base/strings/stringprintf.h"
 #include "cr_base/files/file_path.h"
 #include "cr_base/threading/thread_id_name_manager.h"
-#include "cr_base/threading/posix/platform_thread_internal_posix.h"
+#include "cr_base/threading/posix/platform_thread_internal_linux.h"
 #include "cr_base/compiler_specific.h"
 
 namespace cr {

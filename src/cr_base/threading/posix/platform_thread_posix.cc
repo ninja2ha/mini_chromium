@@ -18,7 +18,6 @@
 
 #include "cr_base/logging/logging.h"
 #include "cr_base/memory/no_destructor.h"
-#include "cr_base/threading/posix/platform_thread_internal_posix.h"
 #include "cr_base/threading/scoped_blocking_call.h"
 #include "cr_base/threading/thread_id_name_manager.h"
 #include "cr_base/threading/thread_restrictions.h"
@@ -30,6 +29,7 @@
 
 #if defined(MINI_CHROMIUM_OS_LINUX)
 #include <sys/syscall.h>
+#include "cr_base/threading/posix/platform_thread_internal_linux.h"
 #endif
 
 #include <sys/resource.h>

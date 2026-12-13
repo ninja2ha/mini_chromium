@@ -602,13 +602,19 @@ if (MINI_CHROMIUM_OS_WIN)
 endif()
 
 # threading\\posix
-if (MINI_CHROMIUM_OS_POSIX)
+if(MINI_CHROMIUM_OS_POSIX)
+  # all POSIX systems are supported.
   set(CRBASE_GROUP_SOURCES
-    ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_internal_posix.cc
-    ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_internal_posix.h
     ${CRBASE_SOURCE_DIR}/threading/posix/thread_local_storage_posix.cc
     ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_posix.cc
   )
+
+  # all non-apple POSIX systems are supported.
+  if(NOT MINI_CHROMIUM_OS_APPLE)
+    set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
+      ${CRBASE_SOURCE_DIR}/threading/posix/thread_tick_posix.cc
+    )
+  endif()
 
   if (MINI_CHROMIUM_OS_APPLE)
     set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
@@ -618,7 +624,8 @@ if (MINI_CHROMIUM_OS_POSIX)
   elseif(MINI_CHROMIUM_OS_LINUX)
     set(CRBASE_GROUP_SOURCES ${CRBASE_GROUP_SOURCES}
       ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_linux.cc
-      ${CRBASE_SOURCE_DIR}/threading/posix/thread_tick_posix.cc
+      ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_internal_linux.cc
+      ${CRBASE_SOURCE_DIR}/threading/posix/platform_thread_internal_linux.h
 	)
   endif()
 
@@ -746,6 +753,8 @@ elseif (MINI_CHROMIUM_OS_APPLE)
   	${FRAMEWORK_APPKIT}
   	${FRAMEWORK_IOKIT}
   	${FRAMEWORK_SECURITY}
+# apple::MachPortRendezvousServer::HandleRequest
+    "bsm"
   )
 endif()
 target_link_libraries(crbase PUBLIC ${CRBASE_LINK_LIBRARIES})
