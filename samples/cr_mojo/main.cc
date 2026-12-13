@@ -80,7 +80,7 @@ class ServerChannel : public CrChannel::Delegate {
 
   // Notify that an error has occured and the Channel will cease operation.
   void OnChannelError(CrChannel::Error error) override {
-    CR_LOG(Info) << "The client has disconnected.";
+    CR_LOG(Info) << "An error occured ";
   }
 
   cr::RefPtr<CrChannel> channel_;
@@ -130,7 +130,7 @@ class ClientChannel : public CrChannel::Delegate {
 
   // Notify that an error has occured and the Channel will cease operation.
   void OnChannelError(CrChannel::Error error) override {
-    CR_LOG(Info) << "The server has been closed.";
+    CR_LOG(Info) << "An error occured ";
   }
 
   cr::RefPtr<CrChannel> channel_;
