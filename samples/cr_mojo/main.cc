@@ -48,7 +48,7 @@ class ServerChannel : public CrChannel::Delegate {
 
   void Uninit() {
     if (channel_) {
-      channel_->ShutDown();
+      std::move(channel_)->ShutDown();
     }
   }
 
@@ -107,7 +107,7 @@ class ClientChannel : public CrChannel::Delegate {
 
   void Uninit() {
     if (channel_) {
-      channel_->ShutDown();
+      std::move(channel_)->ShutDown();
     }
   }
 
