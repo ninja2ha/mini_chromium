@@ -299,6 +299,9 @@
     <ClInclude Include="..\..\..\src\cr_event\buffer\io_buffer.h">
       <Filter>buffer</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_event\buffer\io_buffer_pool.h">
+      <Filter>buffer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="internal">
@@ -576,6 +579,9 @@
       <Filter>platform\win</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\src\cr_event\buffer\io_buffer.cc">
+      <Filter>buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_event\buffer\io_buffer_pool.cc">
       <Filter>buffer</Filter>
     </ClCompile>
   </ItemGroup>

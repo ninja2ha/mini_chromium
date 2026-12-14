@@ -41,6 +41,8 @@ list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
 set(CREVENT_GROUP_SOURCES
   ${CREVENT_SOURCE_DIR}/buffer/io_buffer.cc
   ${CREVENT_SOURCE_DIR}/buffer/io_buffer.h
+  ${CREVENT_SOURCE_DIR}/buffer/io_buffer_pool.cc
+  ${CREVENT_SOURCE_DIR}/buffer/io_buffer_pool.h
 )
 source_group("buffer" FILES ${CREVENT_GROUP_SOURCES})
 list(APPEND CREVENT_SOURCES ${CREVENT_GROUP_SOURCES})
