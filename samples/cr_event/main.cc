@@ -12,13 +12,7 @@
 #include "cr_event/thread_pool.h"
 #include "cr_event/power_monitor/power_monitor.h"
 #include "cr_event/power_monitor/power_monitor_device_source.h"
-
-#if defined(_MSC_VER)
-#pragma comment(lib, "winmm")
-#pragma comment(lib, "shlwapi")
-#pragma comment(lib, "version")
-#pragma comment(lib, "userenv")
-#endif
+#include "cr_event/buffer/io_buffer_pool.h"
 
 #if defined(MINI_CHROMIUM_OS_APPLE)
 #include "cr_base/platform/apple/scoped_nsautorelease_pool.h"
@@ -55,6 +49,12 @@ int main(int argc, const char* argv[]) {
   ///cr::ThreadPool::PostTask(CR_FROM_HERE, cr::BindOnce([]{
   ///  CR_LOG(Info) << "CurrentTID:" << cr::PlatformThread::CurrentId();
   ///}));
+
+  auto io_buffer_pool = cr::MakeRefCounted<cr::IOBufferPool>(64, 100);
+  cr::RefPtr<cr::IOBuffer> buffer1 = io_buffer_pool->GetBuffer();
+  cr::RefPtr<cr::IOBuffer> buffer2 = io_buffer_pool->GetBuffer();
+  cr::RefPtr<cr::IOBuffer> buffer3 = io_buffer_pool->GetBuffer();
+  cr::RefPtr<cr::IOBuffer> buffer4 = io_buffer_pool->GetBuffer();
 
   cr::RunLoop run_loop;
   cr::RepeatingTimer timer(
