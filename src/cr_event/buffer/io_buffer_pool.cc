@@ -125,6 +125,7 @@ class IOBufferPool::Internal::Wrapper {
 #pragma warning(push)
 #pragma warning(disable:4624)
 #endif
+
 union IOBufferPool::Internal::Storage {
   Storage* next;  // Pointer to next free buffer.
   Wrapper wrapper;
