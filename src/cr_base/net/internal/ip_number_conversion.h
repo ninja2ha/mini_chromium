@@ -27,7 +27,7 @@ CRBASE_EXPORT void AppendIPv6Address(const unsigned char address[16],
 // On success, IPv4 address was successfully parsed. 
 // |num_ipv4_components| will be populated with the number of components in the
 // IPv4 address.
-CRBASE_EXPORT bool IPv4AddressToNumber(StringPiece ip_ip_literal,
+CRBASE_EXPORT bool IPv4AddressToNumber(StringPiece ip_literal,
                                        unsigned char address[4],
                                        int* num_ipv4_components);
 
@@ -36,7 +36,7 @@ CRBASE_EXPORT bool IPv4AddressToNumber(StringPiece ip_ip_literal,
 //
 // NOTE that |host| is expected to be surrounded by square brackets.
 // i.e. "[::1]" rather than "::1".
-CRBASE_EXPORT bool IPv6AddressToNumber(StringPiece ip_ip_literal,
+CRBASE_EXPORT bool IPv6AddressToNumber(StringPiece ip_literal,
                                        unsigned char address[16]);
 
 }  // namesapce internal
