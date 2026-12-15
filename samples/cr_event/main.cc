@@ -51,10 +51,11 @@ int main(int argc, const char* argv[]) {
   ///}));
 
   auto io_buffer_pool = cr::MakeRefCounted<cr::IOBufferPool>(64, 100);
-  cr::RefPtr<cr::IOBuffer> buffer1 = io_buffer_pool->GetBuffer();
-  cr::RefPtr<cr::IOBuffer> buffer2 = io_buffer_pool->GetBuffer();
-  cr::RefPtr<cr::IOBuffer> buffer3 = io_buffer_pool->GetBuffer();
-  cr::RefPtr<cr::IOBuffer> buffer4 = io_buffer_pool->GetBuffer();
+  std::vector<cr::RefPtr<cr::IOBuffer>> buffers;
+  for (size_t i = 0; i < 200; i++) {
+    cr::RefPtr<cr::IOBuffer> buf = io_buffer_pool->GetBuffer();
+    buffers.push_back(std::move(buf));
+  }
 
   cr::RunLoop run_loop;
   cr::RepeatingTimer timer(
