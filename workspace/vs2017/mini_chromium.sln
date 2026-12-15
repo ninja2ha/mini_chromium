@@ -48,6 +48,9 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "sample_crmojo", "samples\sa
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "cr_url", "cr_url\cr_url.vcxproj", "{8BD3CE1A-B4DD-4911-9B07-03D9C67EE27F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7} = {4B479ACC-CD2A-4009-A0B3-3A3CA3FFD8D7}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
