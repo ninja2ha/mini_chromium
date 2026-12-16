@@ -307,8 +307,7 @@ cr::Optional<std::string> Origin::SerializeWithNonceAndInitIfNeeded() {
 }
 
 size_t Origin::EstimateMemoryUsage() const {
-  //return base::trace_event::EstimateMemoryUsage(tuple_);
-  return 0;
+  return sizeof(tuple_);
 }
 
 std::ostream& operator<<(std::ostream& out, const url::Origin& origin) {

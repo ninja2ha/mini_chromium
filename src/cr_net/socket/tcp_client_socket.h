@@ -22,7 +22,7 @@
 #include "cr_net/base/net_export.h"
 #include "cr_net/socket/connection_attempts.h"
 #include "cr_net/socket/socket_descriptor.h"
-#include "cr_net/socket/stream_client_socket.h"
+#include "cr_net/socket/transport_client_socket.h"
 #include "cr_net/socket/tcp_socket.h"
 
 // PowerMonitor exists on Android, but doesn't get suspend mode signals. It
@@ -46,7 +46,7 @@ namespace net {
 class IPEndPoint;
 
 // A client socket that uses TCP as the transport layer.
-class CRNET_EXPORT TCPClientSocket : public StreamClientSocket,
+class CRNET_EXPORT TCPClientSocket : public TransportClientSocket,
                                      public cr::PowerSuspendObserver {
  public:
   // The IP address(es) and port number to connect to.  The TCP socket will try
@@ -68,9 +68,9 @@ class CRNET_EXPORT TCPClientSocket : public StreamClientSocket,
   ~TCPClientSocket() override;
 
   // TransportClientSocket implementation.
-  int Bind(const IPEndPoint& address);
-  bool SetKeepAlive(bool enable, int delay);
-  bool SetNoDelay(bool no_delay);
+  int Bind(const IPEndPoint& address) override;
+  bool SetKeepAlive(bool enable, int delay) override;
+  bool SetNoDelay(bool no_delay) override;
 
   // StreamSocket implementation.
   void SetBeforeConnectCallback(

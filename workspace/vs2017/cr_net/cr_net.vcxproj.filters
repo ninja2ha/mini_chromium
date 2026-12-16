@@ -72,6 +72,12 @@
     <ClCompile Include="..\..\..\src\cr_net\socket\udp_server_socket.cc">
       <Filter>socket</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_net\socket\client_socket_factory.cc">
+      <Filter>socket</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_net\socket\transport_client_socket.cc">
+      <Filter>socket</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\src\cr_net\base\address_list.h">
@@ -156,6 +162,12 @@
       <Filter>socket</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\src\cr_net\socket\udp_server_socket.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\client_socket_factory.h">
+      <Filter>socket</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_net\socket\transport_client_socket.h">
       <Filter>socket</Filter>
     </ClInclude>
   </ItemGroup>

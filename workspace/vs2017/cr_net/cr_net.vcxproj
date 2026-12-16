@@ -176,6 +176,7 @@
     <ClCompile Include="..\..\..\src\cr_net\base\win\winsock_init.cc" />
     <ClCompile Include="..\..\..\src\cr_net\base\win\winsock_util.cc" />
     <ClCompile Include="..\..\..\src\cr_net\network\network_activity_monitor.cc" />
+    <ClCompile Include="..\..\..\src\cr_net\socket\client_socket_factory.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\socket_options.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\stream_server_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\socket.cc" />
@@ -183,6 +184,7 @@
     <ClCompile Include="..\..\..\src\cr_net\socket\stream_client_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\tcp_client_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\tcp_server_socket.cc" />
+    <ClCompile Include="..\..\..\src\cr_net\socket\transport_client_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\udp_client_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\udp_server_socket.cc" />
     <ClCompile Include="..\..\..\src\cr_net\socket\win\tcp_socket_win.cc" />
@@ -199,6 +201,7 @@
     <ClInclude Include="..\..\..\src\cr_net\base\win\winsock_init.h" />
     <ClInclude Include="..\..\..\src\cr_net\base\win\winsock_util.h" />
     <ClInclude Include="..\..\..\src\cr_net\network\network_activity_monitor.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\client_socket_factory.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\connection_attempts.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\datagram_client_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\datagram_server_socket.h" />
@@ -212,6 +215,7 @@
     <ClInclude Include="..\..\..\src\cr_net\socket\tcp_client_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\tcp_server_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\tcp_socket.h" />
+    <ClInclude Include="..\..\..\src\cr_net\socket\transport_client_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\udp_client_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\udp_server_socket.h" />
     <ClInclude Include="..\..\..\src\cr_net\socket\udp_socket.h" />
