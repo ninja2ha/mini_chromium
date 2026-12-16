@@ -16,9 +16,9 @@ namespace cr {
 namespace url {
 
 // Only allow ASCII to avoid ICU dependency. 
-bool IDNToASCII(const char16_t* src, int src_len, CanonOutputW* output) {
-  if (cr::IsStringASCII(cr::StringPiece16(src, src_len))) {
-    output->Append(src, src_len);
+bool IDNToASCII(cr::StringPiece16 src, CanonOutputW* output) {
+  if (cr::IsStringASCII(src)) {
+    output->Append(src.data(), src.size());
     return true;
   }
   CR_DCHECK(false) << "IDN URL support is not available.";

@@ -81,6 +81,8 @@ if(MINI_CHROMIUM_OS_WIN)
   set(CRNET_GROUP_SOURCES
     ${CRNET_SOURCE_DIR}/socket/win/tcp_socket_win.cc
     ${CRNET_SOURCE_DIR}/socket/win/tcp_socket_win.h
+    ${CRNET_SOURCE_DIR}/socket/win/udp_socket_win.cc
+    ${CRNET_SOURCE_DIR}/socket/win/udp_socket_win.h
   )
   source_group("socket\\win" FILES ${CRNET_GROUP_SOURCES})
   list(APPEND CRNET_SOURCES ${CRNET_GROUP_SOURCES})

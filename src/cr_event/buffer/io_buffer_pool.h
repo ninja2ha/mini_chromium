@@ -18,8 +18,9 @@ namespace cr {
 // from this pool is destroyed, it is returned to the pool to be reused (rather
 // than constantly reallocating memory). If the buffer is destroyed after the
 // pool has been destroyed, the buffer's memory will be freed correctly.
-class IOBufferPool : public cr::RefCountedThreadSafe<IOBufferPool> {
- public:
+class CREVENT_EXPORT IOBufferPool
+    : public cr::RefCountedThreadSafe<IOBufferPool> {
+public:
   IOBufferPool(const IOBufferPool&) = delete;
   IOBufferPool& operator=(const IOBufferPool&) = delete;
 

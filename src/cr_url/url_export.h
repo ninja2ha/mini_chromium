@@ -5,7 +5,7 @@
 #ifndef MINI_CHROMIUM_SRC_CRURL_URL_EXPORT_H_
 #define MINI_CHROMIUM_SRC_CRURL_URL_EXPORT_H_
 
-#include "cr_url/url_export.h"
+#include "cr_base/compiler_platform.h"
 
 #if defined(MINI_CHROMIUM_COMPONENT_BUILD)
 #if defined(MINI_CHROMIUM_COMPILER_MSVC)

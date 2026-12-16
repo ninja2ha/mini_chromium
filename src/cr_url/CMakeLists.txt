@@ -38,12 +38,12 @@ set(CRURL_SOURCES
   ${CRURL_SOURCE_DIR}/url_util_internal.h
 )
 
-# third_paty\\mozilla
+# third_party\\mozilla
 set(CRURL_GROUP_SOURCES
-  ${CRURL_SOURCE_DIR}/third_paty/mozilla/url_parse.cc
-  ${CRURL_SOURCE_DIR}/third_paty/mozilla/url_parse.h
+  ${CRURL_SOURCE_DIR}/third_party/mozilla/url_parse.cc
+  ${CRURL_SOURCE_DIR}/third_party/mozilla/url_parse.h
 )
-source_group("third_paty\\mozilla" FILES ${CRURL_GROUP_SOURCES})
+source_group("third_party\\mozilla" FILES ${CRURL_GROUP_SOURCES})
 list(APPEND CRURL_SOURCES ${CRURL_GROUP_SOURCES})
 
 include_directories(${MINI_CHROMIUM_SOURCE_DIR})

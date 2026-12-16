@@ -1,15 +1,20 @@
 cmake_minimum_required(VERSION 3.12.0)
-project(mini_chromium LANGUAGES C CXX ASM)
+project(mini_chromium LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# compiler options
+if(MSVC)
+  add_compile_options(/permissive- /utf-8)
+  enable_language(ASM_MASM)
+else()
+  enable_language(ASM)
+endif()
+
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
   set(MINI_CHROMIUM_OS_WIN ON)
   set(MINI_CHROMIUM_OS "win")
-  if(MSVC)
-    add_compile_options(/permissive- /utf-8)
-  endif()
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
   set(MINI_CHROMIUM_OS_MAC ON)
   set(MINI_CHROMIUM_OS_POSIX ON)
@@ -23,7 +28,7 @@ else()
   message(FATAL_ERROR "Unsupported platform.")
 endif()
 
-# build options
+# mini_chromium options
 if(COMPONENT_BUILD)
   set(MINI_CHROMIUM_COMPONENT_BUILD ON)
 endif()
