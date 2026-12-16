@@ -1,3 +1,4 @@
 build
+src/cr_nethttp
 workspace/vs2017/.vs
 workspace/vs2017/build
