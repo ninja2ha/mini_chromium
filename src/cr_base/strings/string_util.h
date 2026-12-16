@@ -473,6 +473,18 @@ constexpr inline bool IsAsciiPrintable(Char c) {
   return c >= ' ' && c <= '~';
 }
 
+
+// Returns the integer corresponding to the given hex character. For example:
+//    '4' -> 4
+//    'a' -> 10
+//    'B' -> 11
+// Assumes the input is a valid hex character.
+CRBASE_EXPORT char HexDigitToInt(char c);
+inline char HexDigitToInt(char16_t c) {
+  CR_DCHECK(IsAsciiHexDigit(c));
+  return HexDigitToInt(static_cast<char>(c));
+}
+
 // -- Converter ----------------------------------------------------------------
 
 // Utility functions to access the underlying string buffer as a wide char

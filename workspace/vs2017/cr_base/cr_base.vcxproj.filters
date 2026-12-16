@@ -466,6 +466,24 @@
     <ClInclude Include="..\..\..\src\cr_base\memory\aligned_memory.h">
       <Filter>memory</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\format_macros.h">
+      <Filter>strings</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\random\unguessable_token.h">
+      <Filter>random</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\random\token.h">
+      <Filter>random</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\third_party\cityhash\city.h">
+      <Filter>third_party\cityhash</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\hash\hash.h">
+      <Filter>hash</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_tokenizer.h">
+      <Filter>strings</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc">
@@ -764,6 +782,21 @@
     <ClCompile Include="..\..\..\src\cr_base\memory\aligned_memory.cc">
       <Filter>memory</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\random\unguessable_token.cc">
+      <Filter>random</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\random\token.cc">
+      <Filter>random</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\cityhash\city.cc">
+      <Filter>third_party\cityhash</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\third_party\superfasthash\superfasthash.c">
+      <Filter>third_party\superfasthash</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\src\cr_base\hash\hash.cc">
+      <Filter>hash</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="debug">
@@ -895,6 +928,15 @@
     <Filter Include="net\internal">
       <UniqueIdentifier>{ad200a74-9461-404f-91a2-4887e16f0d31}</UniqueIdentifier>
     </Filter>
+    <Filter Include="hash">
+      <UniqueIdentifier>{38c0468d-515c-4313-b53d-d264bacf7a09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\cityhash">
+      <UniqueIdentifier>{79bc69ac-b3a0-40a8-bd30-0bcf7f2139f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party\superfasthash">
+      <UniqueIdentifier>{85e16a42-52fe-4f8e-8d9a-c6da6cdfa2cf}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE">
@@ -914,6 +956,9 @@
     </None>
     <None Include="..\..\..\src\cr_base\version_info\file_version_info_apple.mm">
       <Filter>version_info</Filter>
+    </None>
+    <None Include="..\..\..\src\cr_base\third_party\superfasthash\LICENSE">
+      <Filter>third_party\superfasthash</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>

@@ -59,16 +59,28 @@ inline bool IsValidCharacter(cr_icu::UChar32 code_point) {
 // (as in a for loop) will take the reader to the next character.
 //
 // Returns true on success. On false, |*code_point| will be invalid.
+CRBASE_EXPORT bool ReadUnicodeCharacter(const char* src,
+                                        size_t src_len,
+                                        size_t* char_index,
+                                        cr_icu::UChar32* code_point_out);
 CRBASE_EXPORT bool ReadUnicodeCharacter(StringPiece src,
                                         size_t* char_index,
                                         cr_icu::UChar32* code_point_out);
 
 // Reads a UTF-16 character. The usage is the same as the 8-bit version above.
+CRBASE_EXPORT bool ReadUnicodeCharacter(const char16_t* src,
+                                        size_t src_len,
+                                        size_t* char_index,
+                                        cr_icu::UChar32* code_point);
 CRBASE_EXPORT bool ReadUnicodeCharacter(StringPiece16 src,
                                         size_t* char_index,
                                         cr_icu::UChar32* code_point);
 
 // Reads UTF-32 character. The usage is the same as the 8-bit version above.
+CRBASE_EXPORT bool ReadUnicodeCharacter(const char32_t* src,
+                                        size_t src_len,
+                                        size_t* char_index,
+                                        cr_icu::UChar32* code_point);
 CRBASE_EXPORT bool ReadUnicodeCharacter(StringPiece32 src,
                                         size_t* char_index,
                                         cr_icu::UChar32* code_point);

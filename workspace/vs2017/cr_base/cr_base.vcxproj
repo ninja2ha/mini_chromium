@@ -218,6 +218,7 @@
     <ClInclude Include="..\..\..\src\cr_base\functional\callback_helpers.h" />
     <ClInclude Include="..\..\..\src\cr_base\functional\callback_internal.h" />
     <ClInclude Include="..\..\..\src\cr_base\functional\cancelable_callback.h" />
+    <ClInclude Include="..\..\..\src\cr_base\hash\hash.h" />
     <ClInclude Include="..\..\..\src\cr_base\internal\template_util.h" />
     <ClInclude Include="..\..\..\src\cr_base\json\internal\json_common.h" />
     <ClInclude Include="..\..\..\src\cr_base\json\internal\json_parser.h" />
@@ -277,7 +278,10 @@
     <ClInclude Include="..\..\..\src\cr_base\process\process_iterator.h" />
     <ClInclude Include="..\..\..\src\cr_base\random\guid.h" />
     <ClInclude Include="..\..\..\src\cr_base\random\rand_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\random\token.h" />
+    <ClInclude Include="..\..\..\src\cr_base\random\unguessable_token.h" />
     <ClInclude Include="..\..\..\src\cr_base\stl_util.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\format_macros.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\internal\strcat_internal.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_number_conversions_internal.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\internal\string_split_internal.h" />
@@ -286,6 +290,7 @@
     <ClInclude Include="..\..\..\src\cr_base\strings\stringprintf.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\string_number_conversions.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\string_split.h" />
+    <ClInclude Include="..\..\..\src\cr_base\strings\string_tokenizer.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\string_util.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\char_traits.h" />
     <ClInclude Include="..\..\..\src\cr_base\strings\string_piece.h" />
@@ -298,6 +303,7 @@
     <ClInclude Include="..\..\..\src\cr_base\synchronization\lock_impl.h" />
     <ClInclude Include="..\..\..\src\cr_base\synchronization\waitable_event.h" />
     <ClInclude Include="..\..\..\src\cr_base\system\cpu_info.h" />
+    <ClInclude Include="..\..\..\src\cr_base\third_party\cityhash\city.h" />
     <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum-dtoa.h" />
     <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum.h" />
     <ClInclude Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\cached-powers.h" />
@@ -359,6 +365,7 @@
     <ClCompile Include="..\..\..\src\cr_base\files\win\file_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\functional\callback_helpers.cc" />
     <ClCompile Include="..\..\..\src\cr_base\functional\callback_internal.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\hash\hash.cc" />
     <ClCompile Include="..\..\..\src\cr_base\json\internal\json_parser.cc" />
     <ClCompile Include="..\..\..\src\cr_base\json\internal\string_escape.cc" />
     <ClCompile Include="..\..\..\src\cr_base\json\json_reader.cc" />
@@ -396,6 +403,8 @@
     <ClCompile Include="..\..\..\src\cr_base\process\win\process_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\random\guid.cc" />
     <ClCompile Include="..\..\..\src\cr_base\random\rand_util.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\random\token.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\random\unguessable_token.cc" />
     <ClCompile Include="..\..\..\src\cr_base\strings\strcat.cc" />
     <ClCompile Include="..\..\..\src\cr_base\strings\stringprintf.cc" />
     <ClCompile Include="..\..\..\src\cr_base\strings\string_number_conversions.cc" />
@@ -412,6 +421,7 @@
     <ClCompile Include="..\..\..\src\cr_base\synchronization\win\lock_impl_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\synchronization\win\waitable_event_win.cc" />
     <ClCompile Include="..\..\..\src\cr_base\system\cpu_info.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\cityhash\city.cc" />
     <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum-dtoa.cc" />
     <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\bignum.cc" />
     <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\cached-powers.cc" />
@@ -421,6 +431,7 @@
     <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\string-to-double.cc" />
     <ClCompile Include="..\..\..\src\cr_base\third_party\double_conversion\double-conversion\strtod.cc" />
     <ClCompile Include="..\..\..\src\cr_base\third_party\nspr\prtime.cc" />
+    <ClCompile Include="..\..\..\src\cr_base\third_party\superfasthash\superfasthash.c" />
     <ClCompile Include="..\..\..\src\cr_base\threading\internal\task_runner_handle_tls.cc" />
     <ClCompile Include="..\..\..\src\cr_base\threading\platform_thread.cc" />
     <ClCompile Include="..\..\..\src\cr_base\threading\platform_thread_types.cc" />
@@ -451,6 +462,7 @@
     <None Include="..\..\..\src\cr_base\third_party\icu\LICENSE" />
     <None Include="..\..\..\src\cr_base\third_party\icu\README.chromium" />
     <None Include="..\..\..\src\cr_base\third_party\nspr\LICENSE" />
+    <None Include="..\..\..\src\cr_base\third_party\superfasthash\LICENSE" />
     <None Include="..\..\..\src\cr_base\version_info\file_version_info_apple.mm" />
   </ItemGroup>
   <ItemGroup>

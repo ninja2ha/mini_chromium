@@ -8,6 +8,10 @@ set(CRURL_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(CRURL_SOURCES 
   ${CRURL_SOURCE_DIR}/gurl.cc
   ${CRURL_SOURCE_DIR}/gurl.h
+  ${CRURL_SOURCE_DIR}/origin.cc
+  ${CRURL_SOURCE_DIR}/origin.h
+  ${CRURL_SOURCE_DIR}/scheme_host_port.cc
+  ${CRURL_SOURCE_DIR}/scheme_host_port.h
   ${CRURL_SOURCE_DIR}/url_canon.cc
   ${CRURL_SOURCE_DIR}/url_canon.h
   ${CRURL_SOURCE_DIR}/url_canon_etc.cc

@@ -494,4 +494,14 @@ bool IsStringUTF8AllowingNoncharacters(StringPiece str) {
   return internal::DoIsStringUTF8<IsValidCodepoint>(str);
 }
 
+// --
+
+char HexDigitToInt(char c) {
+  CR_DCHECK(IsAsciiHexDigit(c));
+  if (c >= '0' && c <= '9')
+    return static_cast<char>(c - '0');
+  return (c >= 'A' && c <= 'F') ? static_cast<char>(c - 'A' + 10)
+    : static_cast<char>(c - 'a' + 10);
+}
+
 }  // namesapce cr

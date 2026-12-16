@@ -167,6 +167,14 @@ set(CRBASE_GROUP_SOURCES
 source_group("functional" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
+# hash
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/hash/hash.cc
+  ${CRBASE_SOURCE_DIR}/hash/hash.h
+)
+source_group("hash" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
 # json
 set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/json/json_reader.cc
@@ -439,6 +447,10 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/random/guid.h
   ${CRBASE_SOURCE_DIR}/random/rand_util.cc
   ${CRBASE_SOURCE_DIR}/random/rand_util.h
+  ${CRBASE_SOURCE_DIR}/random/token.cc
+  ${CRBASE_SOURCE_DIR}/random/token.h
+  ${CRBASE_SOURCE_DIR}/random/unguessable_token.cc
+  ${CRBASE_SOURCE_DIR}/random/unguessable_token.h
 )
 source_group("random" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
@@ -446,6 +458,7 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 # strings
 set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/strings/char_traits.h
+  ${CRBASE_SOURCE_DIR}/strings/format_macros.h
   ${CRBASE_SOURCE_DIR}/strings/strcat.cc
   ${CRBASE_SOURCE_DIR}/strings/strcat.h
   ${CRBASE_SOURCE_DIR}/strings/string_number_conversions.cc
@@ -454,6 +467,7 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/strings/string_piece.h
   ${CRBASE_SOURCE_DIR}/strings/string_split.cc
   ${CRBASE_SOURCE_DIR}/strings/string_split.h
+  ${CRBASE_SOURCE_DIR}/strings/string_tokenizer.h
   ${CRBASE_SOURCE_DIR}/strings/string_util.cc
   ${CRBASE_SOURCE_DIR}/strings/string_util.h
   ${CRBASE_SOURCE_DIR}/strings/string_util_constants.cc
@@ -683,6 +697,14 @@ list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 # ---- THIRD PARTY -----
 
+# third_party\\cityhash
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/third_party/cityhash/city.cc
+  ${CRBASE_SOURCE_DIR}/third_party/cityhash/city.h
+)
+source_group("third_party\\cityhash" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
 # third_party\\double_conversion
 set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/third_party/double_conversion/double-conversion/bignum.cc
@@ -722,6 +744,13 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/third_party/nspr/prtime.h
 )
 source_group("third_party\\nspr" FILES ${CRBASE_GROUP_SOURCES})
+list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
+
+# third_party\\superfasthash
+set(CRBASE_GROUP_SOURCES
+  ${CRBASE_SOURCE_DIR}/third_party/superfasthash/superfasthash.cc
+)
+source_group("third_party\\superfasthash" FILES ${CRBASE_GROUP_SOURCES})
 list(APPEND CRBASE_SOURCES ${CRBASE_GROUP_SOURCES})
 
 include_directories(${MINI_CHROMIUM_SOURCE_DIR})
