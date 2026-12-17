@@ -74,7 +74,6 @@ constexpr T* to_address(T* p) noexcept {
   return p;
 }
 
-
 template <typename Ptr>
 constexpr auto to_address(const Ptr& p) noexcept {
   return to_address(p.operator->());

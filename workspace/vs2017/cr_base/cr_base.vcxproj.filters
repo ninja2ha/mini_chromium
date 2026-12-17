@@ -484,6 +484,9 @@
     <ClInclude Include="..\..\..\src\cr_base\strings\string_tokenizer.h">
       <Filter>strings</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\src\cr_base\containers\heap_array.h">
+      <Filter>containers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\..\src\cr_base\debug\alias.cc">

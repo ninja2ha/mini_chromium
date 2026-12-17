@@ -65,6 +65,7 @@ set(CRBASE_GROUP_SOURCES
   ${CRBASE_SOURCE_DIR}/containers/flat_map.h
   ${CRBASE_SOURCE_DIR}/containers/flat_set.h
   ${CRBASE_SOURCE_DIR}/containers/flat_tree.h
+  ${CRBASE_SOURCE_DIR}/containers/heap_array.h
   ${CRBASE_SOURCE_DIR}/containers/optional.h
   ${CRBASE_SOURCE_DIR}/containers/queue.h
   ${CRBASE_SOURCE_DIR}/containers/span.h

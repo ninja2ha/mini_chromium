@@ -11,6 +11,7 @@
 
 #include "cr_base/containers/span.h"
 #include "cr_base/containers/queue.h"
+#include "cr_base/containers/heap_array.h"
 #include "cr_base/memory/ref_counted.h"
 #include "cr_base/memory/ptr_util.h"
 ///#include "cr_base/buffer/pickle.h"
@@ -120,6 +121,19 @@ class CREVENT_EXPORT IOBuffer : public cr::RefCountedThreadSafe<IOBuffer> {
 
  private:
   cr::Span<uint8_t> span_;
+};
+
+// Class which owns its buffer and manages its destruction.
+class CREVENT_EXPORT IOBufferWithSize : public IOBuffer {
+public:
+  IOBufferWithSize();
+  explicit IOBufferWithSize(size_t size);
+
+protected:
+  ~IOBufferWithSize() override;
+
+private:
+  cr::HeapArray<uint8_t> storage_;
 };
 
 // This is a read only IOBuffer.  The data is stored in a string and

@@ -428,7 +428,61 @@ class Span : public internal::ExtentStorage<Extent> {
     return reverse_iterator(begin());
   }
 
+  // (AI GEN): Maybe unsafe
+  // Performs a deep copy of the elements referenced by `other` to those
+  // referenced by `this`. The spans must be the same size.
+  //
+  // If it's known the spans can not overlap, `copy_from_nonoverlapping()`
+  // provides an unsafe alternative that avoids intermediate copies.
+  //
+  template<typename U = element_type,
+           std::enable_if_t<!std::is_const<U>::value &&
+                            std::is_same<U, element_type>::value>* = nullptr>
+  constexpr void copy_from(Span<const element_type, extent> other) {
+    // Using `<=` to compare pointers to different allocations is UB;
+    // reinterpret_cast is the workaround.
+    if (reinterpret_cast<uintptr_t>(to_address(begin())) <=
+        reinterpret_cast<uintptr_t>(to_address(other.begin()))) {
+      std::copy(other.begin(), other.end(), begin());
+    } else {
+      std::copy_backward(other.begin(), other.end(), end());
+    }
+  }
+  
+  // (AI GEN): Maybe unsafe
+  // Like `copy_from()`, but allows the source to be smaller than this span, and
+  // will only copy as far as the source size, leaving the remaining elements of
+  // this span unwritten.
+  //
+  // (Not in `std::`; allows caller code to elide repeated size information and
+  // makes it easier to preserve fixed-extent spans in the process.)
+  template <
+      typename R,
+      size_t N = internal::Extent<R>,
+      std::enable_if_t<
+          !std::is_const<element_type>::value &&
+              (N <= extent || N == kDynamicExtent) &&
+              std::is_convertible<R&&, cr::Span<const element_type>>::value,
+          int> = 0>
+  constexpr void copy_prefix_from(R&& other) {
+    copy_prefix_from_impl(
+        std::forward<R>(other),
+        std::integral_constant<bool, N == kDynamicExtent>{});
+  }
+
  private:
+  // (AI GEN): Maybe unsafe
+  template <typename R>
+  constexpr void copy_prefix_from_impl(R&& other, std::true_type) {
+    first(other.size()).copy_from(std::forward<R>(other));
+  }
+
+  // (AI GEN): Maybe unsafe
+  template <typename R>
+  constexpr void copy_prefix_from_impl(R&& other, std::false_type) {
+    first<internal::Extent<R>>().copy_from(std::forward<R>(other));
+  }
+
   T* data_;
 };
 

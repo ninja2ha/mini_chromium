@@ -43,6 +43,20 @@ void IOBuffer::ClearSpan() {
   span_ = cr::Span<uint8_t>();
 }
 
+// -- IOBufferWithSize ---------------------------------------------------------
+
+IOBufferWithSize::IOBufferWithSize() = default;
+
+IOBufferWithSize::IOBufferWithSize(size_t buffer_size)
+  : storage_(cr::HeapArray<uint8_t>::Uninit(buffer_size)) {
+  SetSpan(storage_);
+}
+
+IOBufferWithSize::~IOBufferWithSize() {
+  // Clear pointer before this destructor makes it dangle.
+  ClearSpan();
+}
+
 // -- StringIOBuffer -----------------------------------------------------------
 
 StringIOBuffer::StringIOBuffer(std::string s) : string_data_(std::move(s)) {

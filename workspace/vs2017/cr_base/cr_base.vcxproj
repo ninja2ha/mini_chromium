@@ -194,6 +194,7 @@
     <ClInclude Include="..\..\..\src\cr_base\containers\flat_map.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\flat_set.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\flat_tree.h" />
+    <ClInclude Include="..\..\..\src\cr_base\containers\heap_array.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\internal\checked_iterators.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\internal\checked_range.h" />
     <ClInclude Include="..\..\..\src\cr_base\containers\internal\contiguous_iterator.h" />
